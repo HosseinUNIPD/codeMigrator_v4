@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><licence xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="294" xsi:noNamespaceSchemaLocation="license.xsd">
+	<licenceInfo><customer><issuerdn>CN=KOBIL SSMS Root CA, O=KOBIL Systems, C=DE</issuerdn><issuerserial>201302191021435666829643</issuerserial></customer></licenceInfo>
+	
+	<products>
+		<product id="ssms">
+			<components>
+				
+				<component expiresOn="2019-01-31" id="kernel">
+					<restriction id="maxPortals">4</restriction>
+				</component>
+	
+				<component expiresOn="2019-01-31" id="svm">  
+				</component>
+				
+				<component expiresOn="2019-01-31" id="asm">  
+					<restriction id="maxDevices">50</restriction>
+					<restriction id="transactionQueue">2</restriction>    
+ 				</component>
+
+				<component expiresOn="2019-01-31" id="secovid">
+					<restriction id="maxTokens">10</restriction>    
+				</component>
+				
+				<component expiresOn="2019-01-31" id="pam">
+				</component>
+				
+				<component expiresOn="2019-01-31" id="radius">
+				</component>
+						
+			</components>
+		</product>
+	</products>
+<Signature xmlns="http://www.w3.org/2000/09/xmldsig#"><SignedInfo><CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/><SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha512"/><Reference URI=""><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/><Transform Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/></Transforms><DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha512"/><DigestValue>Mzdfokj1mHdXssg90Rux03AGXrlHWcyw33DV1hqabLBO9i5A0XThceObrb6l0cwVzHqzJ9tDvNUv
+Rb1fj3uAZA==</DigestValue></Reference></SignedInfo><SignatureValue>X/L4GeDu0om/wCYl8BIw2pD5Eyk8zK7SOfxWZDTmBcr9qunIw5uAMNbLQrmKcZXbzFtr1oUBZ8WF
+EXv91QStP9CMYutRrql0BhcUWjEKduuUoazkjqH2VgZ2hYZjnvOA1k2c9twCC6FyfL/uOv+ISFOe
+JHTvSh9IOV+ddASINC9KrKJZDe6P9BRS2Ae/6gQuFPwGRWW8ugjK+yKhIKvIOuwb93wLRTbguyRu
++ZFEE7qz9YAregL6EusQxpGhvu7pWyEzzSDc2oLyU6j27RVteqRrlH2MIpnQ2PseK6bddBVxTR9n
+87PTdYw7tSzbniwczSkg6fc2xS6Q3tdkKsCrrw==</SignatureValue></Signature></licence>

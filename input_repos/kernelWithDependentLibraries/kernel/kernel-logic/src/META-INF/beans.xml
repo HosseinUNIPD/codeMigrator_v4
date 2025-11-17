@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://java.sun.com/xml/ns/javaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<interceptors>
+		<class>com.kobil.ssms.kernel.logic.jpa.transaction.EntityTransactionInterceptor
+		</class>
+		<class>com.kobil.ssms.kernel.logic.jgroups.tracing.JgroupsTraceRemoteCallInterceptor
+        </class>
+	</interceptors>
+
+</beans>

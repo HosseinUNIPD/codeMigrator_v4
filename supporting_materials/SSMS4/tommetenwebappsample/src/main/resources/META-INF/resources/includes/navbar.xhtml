@@ -1,0 +1,15 @@
+<ui:component xmlns="http://www.w3.org/1999/xhtml"
+              xmlns:ui="jakarta.faces.facelets"
+              xmlns:h="jakarta.faces.html">
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">KOBIL GmbH</a>
+            <div class="navbar-nav">
+                <h:link outcome="nav_books" value="📚 Books" styleClass="nav-link"/>
+                <h:link outcome="nav_users" value="👥 Users" styleClass="nav-link"/>
+            </div>
+            <button type="button" class="btn btn-secondary" onclick="toggleDarkMode()">🌓</button>
+        </div>
+    </nav>
+</ui:component>

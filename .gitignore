@@ -1,0 +1,11 @@
+.mcp-confluence.env
+node_modules
+arch
+suppurting_materials
+.env
+.codemigrator_temp
+.claude.md
+.claude
+.mcp.json
+.venv
+.playwright

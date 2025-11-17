@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<xs:schema version="1.0" targetNamespace="http://ws.kernel.ssms.kobil.com/" xmlns:tns="http://ws.kernel.ssms.kobil.com/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <xs:element name="KernelServicesWSFault" type="tns:KernelServicesWSFault"/>
+
+  <xs:element name="getNodes" type="tns:getNodes"/>
+
+  <xs:element name="getNodesResponse" type="tns:getNodesResponse"/>
+
+  <xs:element name="getProperties" type="tns:getProperties"/>
+
+  <xs:element name="getPropertiesResponse" type="tns:getPropertiesResponse"/>
+
+  <xs:element name="getProperty" type="tns:getProperty"/>
+
+  <xs:element name="getPropertyResponse" type="tns:getPropertyResponse"/>
+
+  <xs:element name="removeProperty" type="tns:removeProperty"/>
+
+  <xs:element name="removePropertyResponse" type="tns:removePropertyResponse"/>
+
+  <xs:element name="searchUserPropertyStringValues" type="tns:searchUserPropertyStringValues"/>
+
+  <xs:element name="searchUserPropertyStringValuesResponse" type="tns:searchUserPropertyStringValuesResponse"/>
+
+  <xs:element name="searchUserPropertyValues" type="tns:searchUserPropertyValues"/>
+
+  <xs:element name="searchUserPropertyValuesResponse" type="tns:searchUserPropertyValuesResponse"/>
+
+  <xs:element name="setProperty" type="tns:setProperty"/>
+
+  <xs:element name="setPropertyResponse" type="tns:setPropertyResponse"/>
+
+  <xs:complexType name="searchUserPropertyStringValues">
+    <xs:sequence>
+      <xs:element name="key" type="xs:string"/>
+      <xs:element name="value" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="searchUserPropertyStringValuesResponse">
+    <xs:sequence>
+      <xs:element name="return" type="tns:searchResult" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="searchResult">
+    <xs:sequence>
+      <xs:element name="kernelUserList" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="resultcode" type="tns:propertySearchResultCode" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="KernelServicesWSFault">
+    <xs:sequence>
+      <xs:element name="errorCode" type="tns:errorCodes" minOccurs="0"/>
+      <xs:element name="message" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getProperty">
+    <xs:sequence>
+      <xs:element name="propertyParam" type="tns:propertyParam"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="propertyParam">
+    <xs:sequence>
+      <xs:element name="expiresOn" type="xs:dateTime" minOccurs="0"/>
+      <xs:element name="id" type="xs:anyType"/>
+      <xs:element name="key" type="xs:string"/>
+      <xs:element name="owner" type="tns:miniPropertyOwner"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getPropertyResponse">
+    <xs:sequence>
+      <xs:element name="return" type="tns:krnProperty" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="krnProperty">
+    <xs:sequence>
+      <xs:element name="binaryValue" type="xs:base64Binary" minOccurs="0"/>
+      <xs:element name="expiresOn" type="xs:dateTime" minOccurs="0"/>
+      <xs:element name="flags" type="xs:int"/>
+      <xs:element name="id" type="xs:string" minOccurs="0"/>
+      <xs:element name="key" type="xs:string" minOccurs="0"/>
+      <xs:element name="owner" type="tns:miniPropertyOwner" minOccurs="0"/>
+      <xs:element name="reportingDetails" type="xs:string" minOccurs="0"/>
+      <xs:element name="type" type="xs:short"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getNodes">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:complexType name="getNodesResponse">
+    <xs:sequence>
+      <xs:element name="return" type="tns:ssmsNode" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ssmsNode">
+    <xs:sequence>
+      <xs:element name="externalUrl" type="xs:anyURI" minOccurs="0"/>
+      <xs:element name="internalUrl" type="xs:anyURI" minOccurs="0"/>
+      <xs:element name="nodeID" type="xs:string" minOccurs="0"/>
+      <xs:element name="nodeState" type="tns:ssmsNodeState" minOccurs="0"/>
+      <xs:element name="nodeType" type="tns:ssmsNodeType" minOccurs="0"/>
+      <xs:element name="online" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="setProperty">
+    <xs:sequence>
+      <xs:element name="property" type="tns:krnProperty"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="setPropertyResponse">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:complexType name="getProperties">
+    <xs:sequence>
+      <xs:element name="propertyParam" type="tns:propertyParam"/>
+      <xs:element name="range" type="tns:rangeInput" minOccurs="0"/>
+      <xs:element name="order" type="tns:orderInput" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="rangeInput">
+    <xs:sequence>
+      <xs:element name="from" type="xs:int" minOccurs="0"/>
+      <xs:element name="limit" type="xs:int" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="orderInput">
+    <xs:sequence>
+      <xs:element name="ascending" type="xs:boolean"/>
+      <xs:element name="field" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getPropertiesResponse">
+    <xs:sequence>
+      <xs:element name="return" type="tns:krnProperty" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="pagination" type="tns:pagination" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="pagination">
+    <xs:sequence>
+      <xs:element name="order" type="tns:orderResult" minOccurs="0"/>
+      <xs:element name="range" type="tns:rangeResult" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="orderResult">
+    <xs:complexContent>
+      <xs:extension base="tns:orderInput">
+        <xs:sequence/>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="rangeResult">
+    <xs:complexContent>
+      <xs:extension base="tns:rangeInput">
+        <xs:sequence>
+          <xs:element name="moreExist" type="xs:boolean" minOccurs="0"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="searchUserPropertyValues">
+    <xs:sequence>
+      <xs:element name="key" type="xs:string"/>
+      <xs:element name="value" type="xs:base64Binary" nillable="true"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="searchUserPropertyValuesResponse">
+    <xs:sequence>
+      <xs:element name="return" type="tns:searchResult" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="removeProperty">
+    <xs:sequence>
+      <xs:element name="property" type="tns:krnProperty"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="removePropertyResponse">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:simpleType name="propertySearchResultCode">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="OK"/>
+      <xs:enumeration value="TOO_MANY_ENTRIES_FOUND"/>
+      <xs:enumeration value="NO_USERS_FOUND"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="errorCodes">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="UNKNOWN_OWNER_TYPE"/>
+      <xs:enumeration value="BINARY_VALUE_INVALID"/>
+      <xs:enumeration value="KEY_INVALID"/>
+      <xs:enumeration value="PROPERTY_INVALID"/>
+      <xs:enumeration value="PARAMETER_INVALID"/>
+      <xs:enumeration value="USER_DOES_NOT_EXIST"/>
+      <xs:enumeration value="USER_NOT_FOUND"/>
+      <xs:enumeration value="GROUP_DOES_NOT_EXIST"/>
+      <xs:enumeration value="GROUP_NOT_FOUND"/>
+      <xs:enumeration value="GENERAL_ERROR"/>
+      <xs:enumeration value="FLAG_INVALID"/>
+      <xs:enumeration value="REQUESTED_PROPERTY_NOT_FOUND"/>
+      <xs:enumeration value="INVALID_CHARACTERS"/>
+      <xs:enumeration value="PROPERTY_READ_ONLY"/>
+      <xs:enumeration value="TYPE_INVALID"/>
+      <xs:enumeration value="PROPERTY_FLAG_MUST_NOT_CHANGE"/>
+      <xs:enumeration value="STRING_VALUE_INVALID"/>
+      <xs:enumeration value="NO_ACCESS_TO_PROPERTY"/>
+      <xs:enumeration value="INVALID_RANGE"/>
+      <xs:enumeration value="INVALID_ORDER"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="miniPropertyOwner">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="OWNER_USER"/>
+      <xs:enumeration value="OWNER_GROUP"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ssmsNodeState">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="ENABLED"/>
+      <xs:enumeration value="DISABLED"/>
+      <xs:enumeration value="SHUTDOWN"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ssmsNodeType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="MGT"/>
+      <xs:enumeration value="SVC"/>
+      <xs:enumeration value="MIT"/>
+    </xs:restriction>
+  </xs:simpleType>
+</xs:schema>
+

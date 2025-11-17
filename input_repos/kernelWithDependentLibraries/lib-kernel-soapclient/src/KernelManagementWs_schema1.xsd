@@ -1,0 +1,1592 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<xs:schema version="1.0" targetNamespace="http://ws.kernel.ssms.kobil.com/" xmlns:tns="http://ws.kernel.ssms.kobil.com/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <xs:element name="AddRenewEventRequestParams" type="tns:addRenewEventRequestParams"/>
+
+  <xs:element name="EditOperatorParam" type="tns:editOperatorParam"/>
+
+  <xs:element name="KernelManagementWSFault" type="tns:KernelManagementWSFault"/>
+
+  <xs:element name="KernelOperator" type="tns:kernelOperator"/>
+
+  <xs:element name="KernelOperatorRequest" type="tns:kernelOperatorRequest"/>
+
+  <xs:element name="PortalServiceParam" type="tns:portalServiceParam"/>
+
+  <xs:element name="acceptTenantDeactivation" type="tns:acceptTenantDeactivation"/>
+
+  <xs:element name="acceptTenantDeactivationResponse" type="tns:acceptTenantDeactivationResponse"/>
+
+  <xs:element name="activateRole" type="tns:activateRole"/>
+
+  <xs:element name="activateRoleResponse" type="tns:activateRoleResponse"/>
+
+  <xs:element name="activateTenant" type="tns:activateTenant"/>
+
+  <xs:element name="activateTenantResponse" type="tns:activateTenantResponse"/>
+
+  <xs:element name="addGroup" type="tns:addGroup"/>
+
+  <xs:element name="addGroupResponse" type="tns:addGroupResponse"/>
+
+  <xs:element name="addOperator" type="tns:addOperator"/>
+
+  <xs:element name="addOperatorRequest" type="tns:addOperatorRequest"/>
+
+  <xs:element name="addOperatorRequestResponse" type="tns:addOperatorRequestResponse"/>
+
+  <xs:element name="addOperatorResponse" type="tns:addOperatorResponse"/>
+
+  <xs:element name="addPortalService" type="tns:addPortalService"/>
+
+  <xs:element name="addPortalServiceResponse" type="tns:addPortalServiceResponse"/>
+
+  <xs:element name="addRenewCerticicateRequest" type="tns:addRenewCerticicateRequest"/>
+
+  <xs:element name="addRenewCerticicateRequestResponse" type="tns:addRenewCerticicateRequestResponse"/>
+
+  <xs:element name="addRole" type="tns:addRole"/>
+
+  <xs:element name="addRolePermissions" type="tns:addRolePermissions"/>
+
+  <xs:element name="addRolePermissionsResponse" type="tns:addRolePermissionsResponse"/>
+
+  <xs:element name="addRoleResponse" type="tns:addRoleResponse"/>
+
+  <xs:element name="addTenant" type="tns:addTenant"/>
+
+  <xs:element name="addTenantResponse" type="tns:addTenantResponse"/>
+
+  <xs:element name="addTextResourcesKey" type="tns:addTextResourcesKey"/>
+
+  <xs:element name="addTextResourcesKeyResponse" type="tns:addTextResourcesKeyResponse"/>
+
+  <xs:element name="addUser" type="tns:addUser"/>
+
+  <xs:element name="addUserResponse" type="tns:addUserResponse"/>
+
+  <xs:element name="assignGroupToUser" type="tns:assignGroupToUser"/>
+
+  <xs:element name="assignGroupToUserResponse" type="tns:assignGroupToUserResponse"/>
+
+  <xs:element name="createServerSSLCertificate" type="tns:createServerSSLCertificate"/>
+
+  <xs:element name="createServerSSLCertificateResponse" type="tns:createServerSSLCertificateResponse"/>
+
+  <xs:element name="deactivateRole" type="tns:deactivateRole"/>
+
+  <xs:element name="deactivateRoleResponse" type="tns:deactivateRoleResponse"/>
+
+  <xs:element name="deactivateTenant" type="tns:deactivateTenant"/>
+
+  <xs:element name="deactivateTenantResponse" type="tns:deactivateTenantResponse"/>
+
+  <xs:element name="deleteOperator" type="tns:deleteOperator"/>
+
+  <xs:element name="deleteOperatorResponse" type="tns:deleteOperatorResponse"/>
+
+  <xs:element name="deletePortalService" type="tns:deletePortalService"/>
+
+  <xs:element name="deletePortalServiceResponse" type="tns:deletePortalServiceResponse"/>
+
+  <xs:element name="deleteRolePermissions" type="tns:deleteRolePermissions"/>
+
+  <xs:element name="deleteRolePermissionsResponse" type="tns:deleteRolePermissionsResponse"/>
+
+  <xs:element name="deleteTextResourcesKey" type="tns:deleteTextResourcesKey"/>
+
+  <xs:element name="deleteTextResourcesKeyResponse" type="tns:deleteTextResourcesKeyResponse"/>
+
+  <xs:element name="deleteTextResourcesLanguage" type="tns:deleteTextResourcesLanguage"/>
+
+  <xs:element name="deleteTextResourcesLanguageResponse" type="tns:deleteTextResourcesLanguageResponse"/>
+
+  <xs:element name="details" type="tns:eventRequestDetails"/>
+
+  <xs:element name="editOperator" type="tns:editOperator"/>
+
+  <xs:element name="editOperatorResponse" type="tns:editOperatorResponse"/>
+
+  <xs:element name="editTenant" type="tns:editTenant"/>
+
+  <xs:element name="editTenantResponse" type="tns:editTenantResponse"/>
+
+  <xs:element name="exportRolePermissions" type="tns:exportRolePermissions"/>
+
+  <xs:element name="exportRolePermissionsResponse" type="tns:exportRolePermissionsResponse"/>
+
+  <xs:element name="exportTextResources" type="tns:exportTextResources"/>
+
+  <xs:element name="exportTextResourcesResponse" type="tns:exportTextResourcesResponse"/>
+
+  <xs:element name="getAdvancedSetting" type="tns:getAdvancedSetting"/>
+
+  <xs:element name="getAdvancedSettingResponse" type="tns:getAdvancedSettingResponse"/>
+
+  <xs:element name="getAdvancedSettings" type="tns:getAdvancedSettings"/>
+
+  <xs:element name="getAdvancedSettingsResponse" type="tns:getAdvancedSettingsResponse"/>
+
+  <xs:element name="getAuditingItems" type="tns:getAuditingItems"/>
+
+  <xs:element name="getAuditingItemsResponse" type="tns:getAuditingItemsResponse"/>
+
+  <xs:element name="getDiagnostic" type="tns:getDiagnostic"/>
+
+  <xs:element name="getDiagnosticResponse" type="tns:getDiagnosticResponse"/>
+
+  <xs:element name="getEventRequests" type="tns:getEventRequests"/>
+
+  <xs:element name="getEventRequestsResponse" type="tns:getEventRequestsResponse"/>
+
+  <xs:element name="getGroups" type="tns:getGroups"/>
+
+  <xs:element name="getGroupsResponse" type="tns:getGroupsResponse"/>
+
+  <xs:element name="getIamSettings" type="tns:getIamSettings"/>
+
+  <xs:element name="getIamSettingsResponse" type="tns:getIamSettingsResponse"/>
+
+  <xs:element name="getMonitoring" type="tns:getMonitoring"/>
+
+  <xs:element name="getMonitoringResponse" type="tns:getMonitoringResponse"/>
+
+  <xs:element name="getNodes" type="tns:getNodes"/>
+
+  <xs:element name="getNodesResponse" type="tns:getNodesResponse"/>
+
+  <xs:element name="getOperators" type="tns:getOperators"/>
+
+  <xs:element name="getOperatorsResponse" type="tns:getOperatorsResponse"/>
+
+  <xs:element name="getPortalService" type="tns:getPortalService"/>
+
+  <xs:element name="getPortalServiceResponse" type="tns:getPortalServiceResponse"/>
+
+  <xs:element name="getPortalServices" type="tns:getPortalServices"/>
+
+  <xs:element name="getPortalServicesResponse" type="tns:getPortalServicesResponse"/>
+
+  <xs:element name="getRoles" type="tns:getRoles"/>
+
+  <xs:element name="getRolesResponse" type="tns:getRolesResponse"/>
+
+  <xs:element name="getStorageCleanupCombinedStatistic" type="tns:getStorageCleanupCombinedStatistic"/>
+
+  <xs:element name="getStorageCleanupCombinedStatisticResponse" type="tns:getStorageCleanupCombinedStatisticResponse"/>
+
+  <xs:element name="getStorageCleanupNewestStatistic" type="tns:getStorageCleanupNewestStatistic"/>
+
+  <xs:element name="getStorageCleanupNewestStatisticResponse" type="tns:getStorageCleanupNewestStatisticResponse"/>
+
+  <xs:element name="getTenants" type="tns:getTenants"/>
+
+  <xs:element name="getTenantsResponse" type="tns:getTenantsResponse"/>
+
+  <xs:element name="getTextResources" type="tns:getTextResources"/>
+
+  <xs:element name="getTextResourcesResponse" type="tns:getTextResourcesResponse"/>
+
+  <xs:element name="getUserGroup" type="tns:getUserGroup"/>
+
+  <xs:element name="getUserGroupResponse" type="tns:getUserGroupResponse"/>
+
+  <xs:element name="getUsers" type="tns:getUsers"/>
+
+  <xs:element name="getUsersPageable" type="tns:getUsersPageable"/>
+
+  <xs:element name="getUsersPageableResponse" type="tns:getUsersPageableResponse"/>
+
+  <xs:element name="getUsersResponse" type="tns:getUsersResponse"/>
+
+  <xs:element name="importRolePermissions" type="tns:importRolePermissions"/>
+
+  <xs:element name="importRolePermissionsResponse" type="tns:importRolePermissionsResponse"/>
+
+  <xs:element name="isStorageCleanupRunning" type="tns:isStorageCleanupRunning"/>
+
+  <xs:element name="isStorageCleanupRunningResponse" type="tns:isStorageCleanupRunningResponse"/>
+
+  <xs:element name="lockOperator" type="tns:lockOperator"/>
+
+  <xs:element name="lockOperatorResponse" type="tns:lockOperatorResponse"/>
+
+  <xs:element name="modifyGroup" type="tns:modifyGroup"/>
+
+  <xs:element name="modifyGroupResponse" type="tns:modifyGroupResponse"/>
+
+  <xs:element name="modifyRole" type="tns:modifyRole"/>
+
+  <xs:element name="modifyRoleResponse" type="tns:modifyRoleResponse"/>
+
+  <xs:element name="rejectTenantDeactivation" type="tns:rejectTenantDeactivation"/>
+
+  <xs:element name="rejectTenantDeactivationResponse" type="tns:rejectTenantDeactivationResponse"/>
+
+  <xs:element name="removeGroup" type="tns:removeGroup"/>
+
+  <xs:element name="removeGroupResponse" type="tns:removeGroupResponse"/>
+
+  <xs:element name="removeRole" type="tns:removeRole"/>
+
+  <xs:element name="removeRoleResponse" type="tns:removeRoleResponse"/>
+
+  <xs:element name="removeUser" type="tns:removeUser"/>
+
+  <xs:element name="removeUserResponse" type="tns:removeUserResponse"/>
+
+  <xs:element name="renameUser" type="tns:renameUser"/>
+
+  <xs:element name="renameUserResponse" type="tns:renameUserResponse"/>
+
+  <xs:element name="resumeTenant" type="tns:resumeTenant"/>
+
+  <xs:element name="resumeTenantResponse" type="tns:resumeTenantResponse"/>
+
+  <xs:element name="role" nillable="true" type="xs:anyType"/>
+
+  <xs:element name="setAdvancedSetting" type="tns:setAdvancedSetting"/>
+
+  <xs:element name="setAdvancedSettingResponse" type="tns:setAdvancedSettingResponse"/>
+
+  <xs:element name="setAdvancedSettings" type="tns:setAdvancedSettings"/>
+
+  <xs:element name="setAdvancedSettingsResponse" type="tns:setAdvancedSettingsResponse"/>
+
+  <xs:element name="setIamSettings" type="tns:setIamSettings"/>
+
+  <xs:element name="setIamSettingsResponse" type="tns:setIamSettingsResponse"/>
+
+  <xs:element name="startStorageCleanup" type="tns:startStorageCleanup"/>
+
+  <xs:element name="startStorageCleanupResponse" type="tns:startStorageCleanupResponse"/>
+
+  <xs:element name="stopStorageCleanup" type="tns:stopStorageCleanup"/>
+
+  <xs:element name="stopStorageCleanupResponse" type="tns:stopStorageCleanupResponse"/>
+
+  <xs:element name="storeTextResources" type="tns:storeTextResources"/>
+
+  <xs:element name="storeTextResourcesResponse" type="tns:storeTextResourcesResponse"/>
+
+  <xs:element name="suspendTenant" type="tns:suspendTenant"/>
+
+  <xs:element name="suspendTenantResponse" type="tns:suspendTenantResponse"/>
+
+  <xs:element name="tenant" nillable="true" type="xs:anyType"/>
+
+  <xs:element name="unLockOperator" type="tns:unLockOperator"/>
+
+  <xs:element name="unLockOperatorResponse" type="tns:unLockOperatorResponse"/>
+
+  <xs:element name="unassignGroupFromUser" type="tns:unassignGroupFromUser"/>
+
+  <xs:element name="unassignGroupFromUserResponse" type="tns:unassignGroupFromUserResponse"/>
+
+  <xs:element name="updateEventRequestStatus" type="tns:updateEventRequestStatus"/>
+
+  <xs:element name="updateEventRequestStatusResponse" type="tns:updateEventRequestStatusResponse"/>
+
+  <xs:element name="updatePortalService" type="tns:updatePortalService"/>
+
+  <xs:element name="updatePortalServiceResponse" type="tns:updatePortalServiceResponse"/>
+
+  <xs:complexType name="getPortalServices">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:complexType name="getPortalServicesResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="KernelManagementWSFault">
+    <xs:sequence>
+      <xs:element name="errorCode" type="tns:errorCodes" minOccurs="0"/>
+      <xs:element name="message" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getUsersPageable">
+    <xs:sequence>
+      <xs:element name="filter" type="xs:string" minOccurs="0"/>
+      <xs:element name="currentPageNo" type="xs:int"/>
+      <xs:element name="elementsPerPage" type="xs:int"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getUsersPageableResponse">
+    <xs:sequence>
+      <xs:element name="return" type="tns:rangeResponse" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="rangeResponse">
+    <xs:sequence>
+      <xs:element name="order" type="tns:orderResult" minOccurs="0"/>
+      <xs:element name="values" type="xs:anyType" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="orderResult">
+    <xs:complexContent>
+      <xs:extension base="tns:orderInput">
+        <xs:sequence/>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="orderInput">
+    <xs:sequence>
+      <xs:element name="ascending" type="xs:boolean"/>
+      <xs:element name="field" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getAdvancedSetting">
+    <xs:sequence>
+      <xs:element name="settingParam" type="tns:settingParam"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="settingParam">
+    <xs:sequence>
+      <xs:element name="moduleId" type="xs:string"/>
+      <xs:element name="settingName" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getAdvancedSettingResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="setIamSettings">
+    <xs:sequence>
+      <xs:element name="setIamSettingParams" type="tns:setIamSettingParam" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="setIamSettingParam">
+    <xs:sequence>
+      <xs:element name="settingName" type="xs:string"/>
+      <xs:element name="value" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="setIamSettingsResponse">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:complexType name="exportTextResources">
+    <xs:sequence>
+      <xs:element name="moduleId" type="xs:string" minOccurs="0"/>
+      <xs:element name="language" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="exportTextResourcesResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:base64Binary" nillable="true" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="addUser">
+    <xs:sequence>
+      <xs:element name="userID" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="addUserResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="acceptTenantDeactivation">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:complexType name="acceptTenantDeactivationResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getRoles">
+    <xs:sequence>
+      <xs:element name="range" type="tns:rangeInput" minOccurs="0"/>
+      <xs:element name="order" type="tns:orderInput" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="rangeInput">
+    <xs:sequence>
+      <xs:element name="from" type="xs:int" minOccurs="0"/>
+      <xs:element name="limit" type="xs:int" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getRolesResponse">
+    <xs:sequence>
+      <xs:element name="return" type="tns:kernelRoleDto" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="pagination" type="tns:pagination" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="kernelRoleDto">
+    <xs:sequence>
+      <xs:element name="accessToAllUsers" type="xs:boolean"/>
+      <xs:element name="active" type="xs:boolean"/>
+      <xs:element name="role" type="xs:string" minOccurs="0"/>
+      <xs:element name="systemRole" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="pagination">
+    <xs:sequence>
+      <xs:element name="order" type="tns:orderResult" minOccurs="0"/>
+      <xs:element name="range" type="tns:rangeResult" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="rangeResult">
+    <xs:complexContent>
+      <xs:extension base="tns:rangeInput">
+        <xs:sequence>
+          <xs:element name="moreExist" type="xs:boolean" minOccurs="0"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="getGroups">
+    <xs:sequence>
+      <xs:element name="filter" type="xs:string" minOccurs="0"/>
+      <xs:element name="range" type="tns:rangeInput" minOccurs="0"/>
+      <xs:element name="order" type="tns:orderInput" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getGroupsResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="pagination" type="tns:pagination" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getMonitoring">
+    <xs:sequence>
+      <xs:element name="monitoringParam" type="tns:monitoringParam" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="monitoringParam">
+    <xs:sequence>
+      <xs:element name="fromDate" type="xs:dateTime" minOccurs="0"/>
+      <xs:element name="offset" type="xs:int"/>
+      <xs:element name="rowLimit" type="xs:int"/>
+      <xs:element name="toDate" type="xs:dateTime" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getMonitoringResponse">
+    <xs:sequence>
+      <xs:element name="return" type="tns:monitoringResult" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="monitoringResult">
+    <xs:sequence>
+      <xs:element name="moreDateAvailable" type="xs:boolean"/>
+      <xs:element name="motoringDTOs" type="tns:monitoringDto" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="monitoringDto">
+    <xs:sequence>
+      <xs:element name="data" type="xs:string" minOccurs="0"/>
+      <xs:element name="timestamp" type="xs:dateTime" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="rejectTenantDeactivation">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:complexType name="rejectTenantDeactivationResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="deactivateRole">
+    <xs:sequence>
+      <xs:element name="roleName" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="deactivateRoleResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="addPortalService">
+    <xs:sequence>
+      <xs:element name="portalService" type="tns:portalServiceParam"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="portalServiceParam">
+    <xs:sequence>
+      <xs:element name="portalId" type="xs:string"/>
+      <xs:element name="sharedSecret" type="xs:string"/>
+      <xs:element name="comments" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="addPortalServiceResponse">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:complexType name="getUsers">
+    <xs:sequence>
+      <xs:element name="filter" type="xs:string" minOccurs="0"/>
+      <xs:element name="range" type="tns:rangeInput" minOccurs="0"/>
+      <xs:element name="order" type="tns:orderInput" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getUsersResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="pagination" type="tns:pagination" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getIamSettings">
+    <xs:sequence>
+      <xs:element name="settingNames" type="xs:string" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getIamSettingsResponse">
+    <xs:sequence>
+      <xs:element name="return" type="tns:iamSettingDto" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="iamSettingDto">
+    <xs:sequence>
+      <xs:element name="settingName" type="xs:string" minOccurs="0"/>
+      <xs:element name="value" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="removeUser">
+    <xs:sequence>
+      <xs:element name="userID" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="removeUserResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getOperators">
+    <xs:sequence>
+      <xs:element name="operatorFilter" type="tns:operatorFilter" minOccurs="0"/>
+      <xs:element name="order" type="tns:orderInput" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="operatorFilter">
+    <xs:sequence>
+      <xs:element name="fetchLimit" type="xs:int"/>
+      <xs:element name="lastLoginBefore" type="xs:dateTime" minOccurs="0"/>
+      <xs:element name="offset" type="xs:int"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getOperatorsResponse">
+    <xs:sequence>
+      <xs:element name="return" type="tns:operatorDto" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="pagination" type="tns:pagination" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="operatorDto">
+    <xs:sequence>
+      <xs:element name="certSN" type="xs:string" minOccurs="0"/>
+      <xs:element name="failedLogins" type="xs:short"/>
+      <xs:element name="issuerDN" type="xs:string" minOccurs="0"/>
+      <xs:element name="lastLogin" type="xs:dateTime" minOccurs="0"/>
+      <xs:element name="name" type="xs:string" minOccurs="0"/>
+      <xs:element name="notAfter" type="xs:dateTime" minOccurs="0"/>
+      <xs:element name="notBefore" type="xs:dateTime" minOccurs="0"/>
+      <xs:element name="role" type="xs:string" minOccurs="0"/>
+      <xs:element name="state" type="xs:string" minOccurs="0"/>
+      <xs:element name="subjectDN" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="addTextResourcesKey">
+    <xs:sequence>
+      <xs:element name="moduleId" type="xs:string" minOccurs="0"/>
+      <xs:element name="language" type="xs:string" minOccurs="0"/>
+      <xs:element name="key" type="xs:string" minOccurs="0"/>
+      <xs:element name="value" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="addTextResourcesKeyResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="isStorageCleanupRunning">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:complexType name="isStorageCleanupRunningResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="startStorageCleanup">
+    <xs:sequence>
+      <xs:element name="storagePeriod" type="xs:int"/>
+      <xs:element name="dryRun" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="startStorageCleanupResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="deleteTextResourcesLanguage">
+    <xs:sequence>
+      <xs:element name="moduleId" type="xs:string" minOccurs="0"/>
+      <xs:element name="language" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="deleteTextResourcesLanguageResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="createServerSSLCertificate">
+    <xs:sequence>
+      <xs:element name="certificateRequest" type="xs:base64Binary" nillable="true"/>
+      <xs:element name="caPassphrase" type="xs:base64Binary" nillable="true"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="createServerSSLCertificateResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:base64Binary" nillable="true" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="stopStorageCleanup">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:complexType name="stopStorageCleanupResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="editTenant">
+    <xs:sequence>
+      <xs:element name="tenant" type="tns:editKernelTenantParam"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="editKernelTenantParam">
+    <xs:sequence>
+      <xs:element name="tenantLoginId" type="xs:string"/>
+      <xs:element name="newTenantLoginId" type="xs:string" minOccurs="0"/>
+      <xs:element name="shared" type="xs:boolean" default="false"/>
+      <xs:element name="contactEmail" type="xs:string"/>
+      <xs:element name="contactPhone" type="xs:string"/>
+      <xs:element name="defaultTenant" type="xs:boolean" default="false"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="editTenantResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="addRolePermissions">
+    <xs:sequence>
+      <xs:element name="permission" type="xs:string"/>
+      <xs:element name="roleName" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="addRolePermissionsResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getNodes">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:complexType name="getNodesResponse">
+    <xs:sequence>
+      <xs:element name="return" type="tns:ssmsNode" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ssmsNode">
+    <xs:sequence>
+      <xs:element name="externalUrl" type="xs:anyURI" minOccurs="0"/>
+      <xs:element name="internalUrl" type="xs:anyURI" minOccurs="0"/>
+      <xs:element name="nodeID" type="xs:string" minOccurs="0"/>
+      <xs:element name="nodeState" type="tns:ssmsNodeState" minOccurs="0"/>
+      <xs:element name="nodeType" type="tns:ssmsNodeType" minOccurs="0"/>
+      <xs:element name="online" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="deleteOperator">
+    <xs:sequence>
+      <xs:element name="issuerDn" type="xs:string"/>
+      <xs:element name="certSN" type="xs:integer"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="deleteOperatorResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="unLockOperator">
+    <xs:sequence>
+      <xs:element name="issuerDn" type="xs:string"/>
+      <xs:element name="certSN" type="xs:integer"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="unLockOperatorResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="addRole">
+    <xs:sequence>
+      <xs:element name="role" type="tns:addRoleParam"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="addRoleParam">
+    <xs:sequence>
+      <xs:element name="newRoleName" type="xs:string"/>
+      <xs:element name="accessToAllUsers" type="xs:boolean" default="false"/>
+      <xs:element name="permissionsOfRole" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="addRoleResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="activateTenant">
+    <xs:sequence>
+      <xs:element name="subTenantId" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="activateTenantResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getStorageCleanupNewestStatistic">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:complexType name="getStorageCleanupNewestStatisticResponse">
+    <xs:sequence>
+      <xs:element name="return" type="tns:storageCleanupNewestResult" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="storageCleanupNewestResult">
+    <xs:sequence>
+      <xs:element name="newestModuleResults" type="tns:storageCleanupNewestModuleResult" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="storageCleanupNewestModuleResult">
+    <xs:sequence>
+      <xs:element name="amountOfRemovedObjects" type="xs:long"/>
+      <xs:element name="dryRun" type="xs:boolean"/>
+      <xs:element name="moduleId" type="xs:string" minOccurs="0"/>
+      <xs:element name="storagePeriod" type="xs:int"/>
+      <xs:element name="time" type="xs:dateTime" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="importRolePermissions">
+    <xs:sequence>
+      <xs:element name="rolePermissions" type="xs:base64Binary" nillable="true"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="importRolePermissionsResponse">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:complexType name="suspendTenant">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:complexType name="suspendTenantResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getPortalService">
+    <xs:sequence>
+      <xs:element name="portalService" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getPortalServiceResponse">
+    <xs:sequence>
+      <xs:element name="return" type="tns:portalServiceParam" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="lockOperator">
+    <xs:sequence>
+      <xs:element name="issuerDn" type="xs:string"/>
+      <xs:element name="certSN" type="xs:integer"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="lockOperatorResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getTextResources">
+    <xs:sequence>
+      <xs:element name="moduleId" type="xs:string" minOccurs="0"/>
+      <xs:element name="language" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getTextResourcesResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:base64Binary" nillable="true" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="updateEventRequestStatus">
+    <xs:sequence>
+      <xs:element name="requestId" type="xs:string"/>
+      <xs:element name="requestStatus" type="xs:string"/>
+      <xs:element name="signerKeyPass" type="xs:string" minOccurs="0"/>
+      <xs:element name="rejectReason" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="updateEventRequestStatusResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="addTenant">
+    <xs:sequence>
+      <xs:element name="tenant" type="tns:addKernelTenantParam"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="addKernelTenantParam">
+    <xs:sequence>
+      <xs:element name="tenantLoginId" type="xs:string"/>
+      <xs:element name="shared" type="xs:boolean" default="false"/>
+      <xs:element name="commonName" type="xs:string"/>
+      <xs:element name="organization" type="xs:string"/>
+      <xs:element name="countryCode" type="xs:string"/>
+      <xs:element name="contactEmail" type="xs:string"/>
+      <xs:element name="contactPhone" type="xs:string"/>
+      <xs:element name="passPhrase" type="xs:string"/>
+      <xs:element name="confirmPassPhrase" type="xs:string"/>
+      <xs:element name="defaultTenant" type="xs:boolean" default="false"/>
+      <xs:element name="caKeyStorePassphrase" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="addTenantResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="modifyGroup">
+    <xs:sequence>
+      <xs:element name="oldGroupName" type="xs:string" minOccurs="0"/>
+      <xs:element name="newGroupName" type="xs:string" minOccurs="0"/>
+      <xs:element name="removeAutoGroup" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="modifyGroupResponse">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:complexType name="unassignGroupFromUser">
+    <xs:sequence>
+      <xs:element name="userID" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="unassignGroupFromUserResponse">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:complexType name="activateRole">
+    <xs:sequence>
+      <xs:element name="roleName" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="activateRoleResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="renameUser">
+    <xs:sequence>
+      <xs:element name="userID" type="xs:string" minOccurs="0"/>
+      <xs:element name="newUserID" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="renameUserResponse">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:complexType name="updatePortalService">
+    <xs:sequence>
+      <xs:element name="portalService" type="tns:portalServiceParam"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="updatePortalServiceResponse">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:complexType name="resumeTenant">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:complexType name="resumeTenantResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="addGroup">
+    <xs:sequence>
+      <xs:element name="groupName" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="addGroupResponse">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:complexType name="editOperator">
+    <xs:sequence>
+      <xs:element name="operator" type="tns:editOperatorParam"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="editOperatorParam">
+    <xs:sequence>
+      <xs:element name="issuerDn" type="xs:string"/>
+      <xs:element name="certSN" type="xs:integer"/>
+      <xs:element name="email" type="xs:string" minOccurs="0"/>
+      <xs:element name="roleId" type="xs:string" minOccurs="0"/>
+      <xs:element name="oldPassword" type="xs:string" minOccurs="0"/>
+      <xs:element name="newPassword" type="xs:string" minOccurs="0"/>
+      <xs:element name="confirmNewPassword" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="editOperatorResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="deleteRolePermissions">
+    <xs:sequence>
+      <xs:element name="permission" type="xs:string"/>
+      <xs:element name="roleName" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="deleteRolePermissionsResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getAuditingItems">
+    <xs:sequence>
+      <xs:element name="kernelAuditingFilter" type="tns:kernelAuditingFilter" minOccurs="0"/>
+      <xs:element name="order" type="tns:orderInput" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="kernelAuditingFilter">
+    <xs:sequence>
+      <xs:element name="auditAction" type="xs:int" minOccurs="0"/>
+      <xs:element name="auditSubject" type="xs:int" minOccurs="0"/>
+      <xs:element name="details" type="xs:string" minOccurs="0"/>
+      <xs:element name="from" type="xs:dateTime" minOccurs="0"/>
+      <xs:element name="limit" type="xs:int" minOccurs="0"/>
+      <xs:element name="moduleId" type="xs:string" minOccurs="0"/>
+      <xs:element name="offset" type="xs:int" minOccurs="0"/>
+      <xs:element name="operatorName" type="xs:string" minOccurs="0"/>
+      <xs:element name="operatorRoleId" type="xs:int" minOccurs="0"/>
+      <xs:element name="subjectId" type="xs:string" minOccurs="0"/>
+      <xs:element name="to" type="xs:dateTime" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getAuditingItemsResponse">
+    <xs:sequence>
+      <xs:element name="return" type="tns:kernelAuditingInfo" minOccurs="0"/>
+      <xs:element name="pagination" type="tns:pagination" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="kernelAuditingInfo">
+    <xs:sequence>
+      <xs:element name="auditingFilterUsed" type="tns:kernelAuditingFilter" minOccurs="0"/>
+      <xs:element name="auditingInfoItems" type="tns:kernelAuditingInfoItem" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="moreResultsAvailable" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="kernelAuditingInfoItem">
+    <xs:sequence>
+      <xs:element name="auditAction" type="xs:int" minOccurs="0"/>
+      <xs:element name="auditDetails" type="xs:string" minOccurs="0"/>
+      <xs:element name="auditModuleId" type="xs:string" minOccurs="0"/>
+      <xs:element name="auditOperatorName" type="xs:string" minOccurs="0"/>
+      <xs:element name="auditOperatorRole" type="xs:string" minOccurs="0"/>
+      <xs:element name="auditSubject" type="xs:int" minOccurs="0"/>
+      <xs:element name="auditSubjectId" type="xs:string" minOccurs="0"/>
+      <xs:element name="auditTimestamp" type="xs:dateTime" minOccurs="0"/>
+      <xs:element name="id" type="xs:long"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="storeTextResources">
+    <xs:sequence>
+      <xs:element name="moduleId" type="xs:string" minOccurs="0"/>
+      <xs:element name="language" type="xs:string" minOccurs="0"/>
+      <xs:element name="contents" type="xs:base64Binary" nillable="true" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="storeTextResourcesResponse">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:complexType name="getAdvancedSettings">
+    <xs:sequence>
+      <xs:element name="settingParams" type="tns:settingParam" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getAdvancedSettingsResponse">
+    <xs:sequence>
+      <xs:element name="return" type="tns:advancedSettingDto" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="advancedSettingDto">
+    <xs:sequence>
+      <xs:element name="moduleId" type="xs:string" minOccurs="0"/>
+      <xs:element name="settingName" type="xs:string" minOccurs="0"/>
+      <xs:element name="value" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="assignGroupToUser">
+    <xs:sequence>
+      <xs:element name="groupName" type="xs:string" minOccurs="0"/>
+      <xs:element name="userID" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="assignGroupToUserResponse">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:complexType name="exportRolePermissions">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:complexType name="exportRolePermissionsResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:base64Binary" nillable="true" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="setAdvancedSettings">
+    <xs:sequence>
+      <xs:element name="setAdvancedSettingParams" type="tns:setAdvancedSettingParam" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="setAdvancedSettingParam">
+    <xs:sequence>
+      <xs:element name="settingParam" type="tns:settingParam"/>
+      <xs:element name="value" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="setAdvancedSettingsResponse">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:complexType name="getUserGroup">
+    <xs:sequence>
+      <xs:element name="userID" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getUserGroupResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="setAdvancedSetting">
+    <xs:sequence>
+      <xs:element name="setAdvancedSettingParam" type="tns:setAdvancedSettingParam"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="setAdvancedSettingResponse">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:complexType name="getTenants">
+    <xs:sequence>
+      <xs:element name="range" type="tns:rangeInput" minOccurs="0"/>
+      <xs:element name="order" type="tns:orderInput" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getTenantsResponse">
+    <xs:sequence>
+      <xs:element name="return" type="tns:kernelTenantDto" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="pagination" type="tns:pagination" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="kernelTenantDto">
+    <xs:sequence>
+      <xs:element name="contactEmail" type="xs:string" minOccurs="0"/>
+      <xs:element name="contactPhone" type="xs:string" minOccurs="0"/>
+      <xs:element name="deactivateDate" type="xs:dateTime" minOccurs="0"/>
+      <xs:element name="defaultTenant" type="xs:boolean"/>
+      <xs:element name="id" type="xs:string" minOccurs="0"/>
+      <xs:element name="master" type="xs:boolean"/>
+      <xs:element name="shared" type="xs:boolean"/>
+      <xs:element name="status" type="tns:tenantStatus" minOccurs="0"/>
+      <xs:element name="suspended" type="xs:boolean"/>
+      <xs:element name="tenantId" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="addOperatorRequest">
+    <xs:sequence>
+      <xs:element name="operatorRequest" type="tns:kernelOperatorRequest"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="kernelOperatorRequest">
+    <xs:sequence>
+      <xs:element name="email" type="xs:string"/>
+      <xs:element name="roleId" type="xs:int" minOccurs="0"/>
+      <xs:element name="roleName" type="xs:string" minOccurs="0"/>
+      <xs:element name="name" type="xs:string"/>
+      <xs:element name="keyPass" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="addOperatorRequestResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="modifyRole">
+    <xs:sequence>
+      <xs:element name="role" type="tns:modifyRoleParam"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="modifyRoleParam">
+    <xs:sequence>
+      <xs:element name="oldRoleName" type="xs:string"/>
+      <xs:element name="newRoleName" type="xs:string" minOccurs="0"/>
+      <xs:element name="accessToAllUsers" type="xs:boolean" default="false"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="modifyRoleResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="removeRole">
+    <xs:sequence>
+      <xs:element name="ksRole" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="removeRoleResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getEventRequests">
+    <xs:sequence>
+      <xs:element name="filter" type="xs:string"/>
+      <xs:element name="range" type="tns:rangeInput" minOccurs="0"/>
+      <xs:element name="order" type="tns:orderInput" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getEventRequestsResponse">
+    <xs:sequence>
+      <xs:element name="return" type="tns:eventRequestDTO" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="pagination" type="tns:pagination" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="eventRequestDTO">
+    <xs:sequence>
+      <xs:element name="createDate" type="xs:dateTime" minOccurs="0"/>
+      <xs:element name="details" type="tns:eventRequestDetails" minOccurs="0"/>
+      <xs:element name="id" type="xs:string" minOccurs="0"/>
+      <xs:element name="lastUpdate" type="xs:dateTime" minOccurs="0"/>
+      <xs:element name="ownerName" type="xs:string" minOccurs="0"/>
+      <xs:element name="recipientId" type="xs:string" minOccurs="0"/>
+      <xs:element name="status" type="tns:eventRequestStatus" minOccurs="0"/>
+      <xs:element name="type" type="tns:eventRequestType" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="eventRequestDetails">
+    <xs:sequence>
+      <xs:element name="asmUrl" type="xs:string" minOccurs="0"/>
+      <xs:element name="email" type="xs:string" minOccurs="0"/>
+      <xs:element name="isTrustStoreUsed" type="xs:boolean" minOccurs="0"/>
+      <xs:element name="lockOldCert" type="xs:boolean" minOccurs="0"/>
+      <xs:element name="name" type="xs:string" minOccurs="0"/>
+      <xs:element name="password" type="xs:string" minOccurs="0"/>
+      <xs:element name="rejectReason" type="xs:string" minOccurs="0"/>
+      <xs:element name="roleName" type="xs:string" minOccurs="0"/>
+      <xs:element name="secureAsmUrl" type="xs:string" minOccurs="0"/>
+      <xs:element name="webPortalSecureUrl" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getDiagnostic">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:complexType name="getDiagnosticResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:base64Binary" nillable="true" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="deletePortalService">
+    <xs:sequence>
+      <xs:element name="portalService" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="deletePortalServiceResponse">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:complexType name="removeGroup">
+    <xs:sequence>
+      <xs:element name="groupName" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="removeGroupResponse">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:complexType name="addRenewCerticicateRequest">
+    <xs:sequence>
+      <xs:element name="operator" type="tns:addRenewEventRequestParams"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="addRenewEventRequestParams">
+    <xs:sequence>
+      <xs:element name="issuerDn" type="xs:string"/>
+      <xs:element name="certSN" type="xs:integer"/>
+      <xs:element name="lockOldCertificate" type="xs:boolean" default="false"/>
+      <xs:element name="newPassword" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="addRenewCerticicateRequestResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getStorageCleanupCombinedStatistic">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:complexType name="getStorageCleanupCombinedStatisticResponse">
+    <xs:sequence>
+      <xs:element name="return" type="tns:storageCleanupCombinedResult" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="storageCleanupCombinedResult">
+    <xs:sequence>
+      <xs:element name="combinedModuleResults" type="tns:storageCleanupCombinedModuleResult" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="storageCleanupCombinedModuleResult">
+    <xs:sequence>
+      <xs:element name="amountOfRemovedObjects" type="xs:long"/>
+      <xs:element name="moduleId" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="deleteTextResourcesKey">
+    <xs:sequence>
+      <xs:element name="moduleId" type="xs:string" minOccurs="0"/>
+      <xs:element name="language" type="xs:string" minOccurs="0"/>
+      <xs:element name="key" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="deleteTextResourcesKeyResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="addOperator">
+    <xs:sequence>
+      <xs:element name="operator" type="tns:kernelOperator"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="kernelOperator">
+    <xs:sequence>
+      <xs:element name="email" type="xs:string"/>
+      <xs:element name="keyPass" type="xs:string"/>
+      <xs:element name="roleId" type="xs:int" minOccurs="0"/>
+      <xs:element name="roleName" type="xs:string" minOccurs="0"/>
+      <xs:element name="name" type="xs:string"/>
+      <xs:element name="signerKeyPass" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="addOperatorResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="deactivateTenant">
+    <xs:sequence>
+      <xs:element name="subTenantId" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="deactivateTenantResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:simpleType name="errorCodes">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="GENERAL_ERROR"/>
+      <xs:enumeration value="PERMISSION_DENIED"/>
+      <xs:enumeration value="USERID_INVALID"/>
+      <xs:enumeration value="USERID_CHANGE_NOT_ALLOWED"/>
+      <xs:enumeration value="USER_NOT_FOUND"/>
+      <xs:enumeration value="USER_ALREADY_EXISTS"/>
+      <xs:enumeration value="USER_DELETION_PROHIBITED"/>
+      <xs:enumeration value="MISSING_PARAMETER"/>
+      <xs:enumeration value="PARAMETER_INVALID"/>
+      <xs:enumeration value="GROUP_NAME_INVALID"/>
+      <xs:enumeration value="GROUP_NAME_NOT_START_WITH_AUTO_GROUP"/>
+      <xs:enumeration value="GROUP_ALREADY_EXIST"/>
+      <xs:enumeration value="GROUP_NOT_FOUND"/>
+      <xs:enumeration value="SET_AUTO_GROUP_NOT_ALLOWED"/>
+      <xs:enumeration value="USER_ALREADY_ASSIGNED_TO_GROUP"/>
+      <xs:enumeration value="USER_ALREADY_UNASSIGNED_FROM_GROUP"/>
+      <xs:enumeration value="FILTER_INVALID"/>
+      <xs:enumeration value="INVALID_SUBJECT_CN"/>
+      <xs:enumeration value="INVALID_IP_ADDRESS"/>
+      <xs:enumeration value="INVALID_PIN_FOR_CA"/>
+      <xs:enumeration value="INVALID_EVENT_REQUEST_STATUS"/>
+      <xs:enumeration value="CERTIFICATE_SIGNING_REQUEST_INVALID"/>
+      <xs:enumeration value="CERTIFICATE_SIGNING_REQUEST_INVALID_SIGNATURE"/>
+      <xs:enumeration value="CERT_CREATION_FAILED"/>
+      <xs:enumeration value="FAILED_PARSING_DATA"/>
+      <xs:enumeration value="ROLE_PERMISSION_IMPORT_FAILED"/>
+      <xs:enumeration value="ROLE_PERMISSION_EXPORT_FAILED"/>
+      <xs:enumeration value="ROLE_DEACTIVATE_FAILED"/>
+      <xs:enumeration value="ROLE_ACTIVATE_FAILED"/>
+      <xs:enumeration value="INVALID_MODULE_ID"/>
+      <xs:enumeration value="INVALID_FORMAT"/>
+      <xs:enumeration value="LANGUAGE_INVALID"/>
+      <xs:enumeration value="TEXT_RESOURCE_NOT_FOUND"/>
+      <xs:enumeration value="TEXT_RESOURCE_KEY_INVALID"/>
+      <xs:enumeration value="TEXT_RESOURCE_VALUE_INVALID"/>
+      <xs:enumeration value="CONTENTS_INVALID"/>
+      <xs:enumeration value="PORTAL_EXCEEDS_MAX_COUNT_LICENCE"/>
+      <xs:enumeration value="ADD_ROLE_FAILED"/>
+      <xs:enumeration value="EDIT_ROLE_FAILED"/>
+      <xs:enumeration value="EDIT_ROLE_HAS_NOT_CHANGE_SYSTEM_ROLE"/>
+      <xs:enumeration value="INVALID_TENANT_ID"/>
+      <xs:enumeration value="INVALID_NEW_TENANT_ID"/>
+      <xs:enumeration value="TENANT_ALREADY_EXIST"/>
+      <xs:enumeration value="DEFAULT_TENANT_ALREADY_EXIST"/>
+      <xs:enumeration value="TENANT_ALREADY_ACTIVED"/>
+      <xs:enumeration value="TENANT_NOT_FOUND"/>
+      <xs:enumeration value="TENANT_SUSPENDED"/>
+      <xs:enumeration value="ADD_OPERATOR_FAILED"/>
+      <xs:enumeration value="FAILED_OPERATOR_FOUND"/>
+      <xs:enumeration value="FAILED_OPERATOR_REMOVE"/>
+      <xs:enumeration value="FAILED_OPERATOR_ALREADY_LOCKED"/>
+      <xs:enumeration value="FAILED_OPERATOR_ALREADY_UNLOCKED"/>
+      <xs:enumeration value="PORTAL_SERVICE_ALREADY_EXIST"/>
+      <xs:enumeration value="PORTAL_SERVICE_NOT_FOUND"/>
+      <xs:enumeration value="INVALID_COMMON_NAME"/>
+      <xs:enumeration value="INVALID_COUNTRY_CODE"/>
+      <xs:enumeration value="INVALID_ORGANIZATION"/>
+      <xs:enumeration value="INVALID_EMAIL"/>
+      <xs:enumeration value="INVALID_PASS_PHRASE"/>
+      <xs:enumeration value="INVALID_ROLE_ID"/>
+      <xs:enumeration value="INVALID_ROLE_NAME"/>
+      <xs:enumeration value="INVALID_ROLE_ID_OR_ROLE_NAME"/>
+      <xs:enumeration value="PASS_PHRASES_NOT_SAME"/>
+      <xs:enumeration value="INVALID_CA_KEY_STORE"/>
+      <xs:enumeration value="INVALID_CONTACT_PHONE"/>
+      <xs:enumeration value="MODIFY_ROLE_FAILED"/>
+      <xs:enumeration value="REMOVE_ROLE_FAILED"/>
+      <xs:enumeration value="ROLE_NAME_MISSED"/>
+      <xs:enumeration value="PERMISSION_ROLE_MISSED"/>
+      <xs:enumeration value="PERMISSION_ROLE_NOT_FOUND"/>
+      <xs:enumeration value="ROLE_NAME_NOT_FOUND"/>
+      <xs:enumeration value="ROLE_NAME_INVALIED"/>
+      <xs:enumeration value="ROLE_NAME_TOO_SHORT"/>
+      <xs:enumeration value="INVALID_TENANT_ACCESS"/>
+      <xs:enumeration value="NOT_ACTIVE_TENANT_CANNOT_BE_DEFAULT"/>
+      <xs:enumeration value="ROLE_PERMISSION_ADD_FAILED"/>
+      <xs:enumeration value="ROLE_PERMISSION_DELETE_FAILED"/>
+      <xs:enumeration value="ADD_OPERATOR_REQUEST_FAILED"/>
+      <xs:enumeration value="ADD_RENEW_CERTIFICATE_REQUEST_FAILED"/>
+      <xs:enumeration value="ADD_BUNDLE_REQUEST_FAILED"/>
+      <xs:enumeration value="UPDATE_EVENT_REQUEST_STATUS_FAILED"/>
+      <xs:enumeration value="INVALID_REJECT_REASON"/>
+      <xs:enumeration value="EVENT_REQUEST_NOT_FOUND"/>
+      <xs:enumeration value="INVALID_RANGE"/>
+      <xs:enumeration value="INVALID_ORDER"/>
+      <xs:enumeration value="FAILED_DUE_TO_MAX_PORTALS_RESTRICTIONS"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ssmsNodeState">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="ENABLED"/>
+      <xs:enumeration value="DISABLED"/>
+      <xs:enumeration value="SHUTDOWN"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ssmsNodeType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="MGT"/>
+      <xs:enumeration value="SVC"/>
+      <xs:enumeration value="MIT"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="tenantStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="ACTIVE"/>
+      <xs:enumeration value="INACTIVE"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="eventRequestStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="WAITING"/>
+      <xs:enumeration value="APPROVED"/>
+      <xs:enumeration value="REJECTED"/>
+      <xs:enumeration value="EXPIRED"/>
+      <xs:enumeration value="REJECTED_EXPIRED"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="eventRequestType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="OPERATOR_REQUEST"/>
+      <xs:enumeration value="RENEW_CERTIFICATE_REQUEST"/>
+      <xs:enumeration value="BUNDLE_REQUEST"/>
+      <xs:enumeration value="TENANT_DEACTIVATE_REQUEST"/>
+    </xs:restriction>
+  </xs:simpleType>
+</xs:schema>
+

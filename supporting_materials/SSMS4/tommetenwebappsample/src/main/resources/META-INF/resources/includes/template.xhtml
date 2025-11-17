@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets"
+      lang="en"
+      data-bs-theme="light">
+<h:head>
+    <title><ui:insert name="title">Default Title</ui:insert></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <h:outputStylesheet library="css" name="bootstrap.min.css" />
+    <h:outputStylesheet library="css" name="custom-theme.css" />
+</h:head>
+
+<h:body id="bodyRoot" class="light-mode">
+    <ui:insert name="header">
+        <ui:include src="/includes/navbar.xhtml" />
+    </ui:insert>
+    <div class="page-wrapper">
+        <header class="header"><ui:insert name="header"/></header>
+        <main class="main-content"><ui:insert name="content"/></main>
+        <footer class="footer"><ui:insert name="footer"/></footer>
+    </div>
+    <script>
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-bs-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-bs-theme', newTheme);
+        }
+    </script></h:body>
+</html>

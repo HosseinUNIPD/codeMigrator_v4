@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><licence xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="15" xsi:noNamespaceSchemaLocation="license.xsd">
+	<licenceInfo><customer><issuerdn>CN=SSMS Root, O=O, C=DE</issuerdn><issuerserial>200911251406240930298676</issuerserial></customer></licenceInfo>
+	
+	<!-- 
+	Do only adjust the values within the element <products>.
+	The other values will be set automatically.
+	-->  
+	<products>
+		<product id="ssms">
+			<components>
+				
+				<component expiresOn="2010-12-31" id="core">
+				</component>
+				
+				
+				<component expiresOn="2020-12-31" id="som">
+					<restriction id="assignedTokens">1000</restriction>    
+				</component>
+
+		
+				
+			</components>
+		</product>
+	</products>
+<Signature xmlns="http://www.w3.org/2000/09/xmldsig#"><SignedInfo><CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/><SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha512"/><Reference URI=""><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/><Transform Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/></Transforms><DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha512"/><DigestValue>wVecvXTvTJrkou+h4S6r+rk1d8YPjh8Ceh/FMeTjuSCoUOkcayiRwuF7j7bA4Vr6ertH6YZHu5oE
+SUdQcWogqg==</DigestValue></Reference></SignedInfo><SignatureValue>bsQIF3f2AVMp4DN6G2vtd241KykBKSjMow6bXqRfm8FbJ+KxzM5WDpjzHXqohwirgM3I0IwL+QO/
+VUV49fkvQLE9Db3xjlgUG+aIYLtDRLf990LPSJZat4+KGBH8hN0IG5Ie3Y2yDmKXTRzNJ8EGAtZg
+r7ox3f06147icww6I8T869yoL9+Sdr9uzWuXjNx+ppBSVaT3fhfrHynzCu7Ti/Xd3QpNUCMN8fUT
+e5PLzX8lPu1y+sAEhfcYn8xUaYZ38JqLj2LRysaSeP5Xc/3UKua2I9+pshkd7ztMqIVKHYkYisb4
+i1el9hQVj+wdaQzLxDOQmiS9h/qgPZ19fD4ksw==</SignatureValue></Signature></licence>

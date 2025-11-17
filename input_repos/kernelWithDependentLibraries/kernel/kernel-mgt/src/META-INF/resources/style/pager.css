@@ -1,0 +1,80 @@
+.pager_wrapper {
+    float: left !important;
+    background-color: #ffffff !important;
+    margin: 0 !important;
+    padding: 20px 0px 0px 0px !important;
+    border: 0 !important;
+    font-size: 100% !important;
+    font: inherit !important;
+    vertical-align: baseline !important;
+}
+
+.pager_wrapper .pager {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 0 !important;
+    text-align: center !important;
+}
+
+.pager_item {
+    display: inline-block !important;
+    font-size: 13px !important;
+    font-weight: bold !important;
+    vertical-align: top !important;
+}
+
+.pager_link {
+    vertical-align: top !important;
+    position: relative !important;
+    border-radius: 4px !important;
+    display: block !important;
+    text-align: center !important;
+    width: 2.625rem !important;
+    height: 2.625rem !important;
+    line-height: 2.625rem !important;
+    margin-left: -1px !important;
+    color: #2f3640 !important;
+    text-decoration: none !important;
+    -webkit-transition: 0.3s !important;
+    transition: 0.3s !important;
+}
+
+.pager_link_selected {
+    background-color: #e0e0e8 !important;
+    border-color: #e0e0e8 !important;
+    color: #fff !important;
+    text-decoration: none !important;
+    vertical-align: top !important;
+    position: relative !important;
+    border-radius: 4px !important;
+    display: block !important;
+    text-align: center !important;
+    width: 2.625rem !important;
+    height: 2.625rem !important;
+    line-height: 2.625rem !important;
+    margin-left: -1px !important;
+    -webkit-transition: 0.3s !important;
+    transition: 0.3s !important;
+}
+
+svg {
+    overflow: hidden !important;
+    vertical-align: middle !important;
+    margin-top: 16px !important;
+}
+
+.pager_item--prev svg, .pager_item--next svg {
+    width: 8px !important;
+    height: 12px !important;
+}
+
+.pager_item--next .pager_link svg {
+    -webkit-transform: rotate(180deg) !important;
+    transform: rotate(180deg) !important;
+    -webkit-transform-origin: center center !important;
+    transform-origin: center center !important;
+}
+
+.pager:hover li a:hover:not(.pager_link_selected), ul li a:focus:not(.pager_link_selected) {
+    background-color:lightskyblue !important;
+}

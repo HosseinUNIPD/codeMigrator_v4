@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Configuration>
+	<!-- Log4j configuration. Defaults to write application debug output to 
+		log file; defaults to write Hibernate SQL calls to separate log file; can 
+		be changed to write either information to console (see below) -->
+	<Appenders>
+		<!-- Unit / IT test log file; goes to target/logs/unittest.log -->
+		<RollingFile name="TestLogFile" fileName="target/logs/unittests.log"
+			filePattern="target/logs/unittests.log-%d{yyyy-MM-dd}.log">
+			<PatternLayout
+				pattern="%d{yyyy-MM-dd'T'HH:mm:ss.SSSZ} %-5p %X{MDC_MGT}[%t]%X{MDC_SESSIONID}[%C{2}.%M:%L]: %m%n" />
+			<Policies>
+				<TimeBasedTriggeringPolicy interval="1" modulate="true" />
+			</Policies>
+		</RollingFile>
+
+		<!-- Unit / IT test console appender; goes to standard out (not standard 
+			err, which would be synchronized and slower) -->
+		<Console name="TestSysout" target="SYSTEM_OUT">
+			<PatternLayout
+				pattern="%d{yyyy-MM-dd'T'HH:mm:ss.SSSZ} %-5p %X{MDC_MGT}[%t]%X{MDC_SESSIONID}[%C{2}.%M:%L]: %m%n" />
+		</Console>
+
+		<!-- Separate Hibernate log file -->
+		<RollingFile name="Log4JDBC" fileName="target/logs/log4jdbcConnections.log"
+			filePattern="target/logs/log4jdbcConnections.log-%d{yyyy-MM-dd}.log">
+			<PatternLayout pattern="===>; %-5p [%d{yyyy-MM-dd'T'HH:mm:ss.SSSZ} %c]: %m%n" />
+			<Policies>
+				<TimeBasedTriggeringPolicy interval="1" modulate="true" />
+			</Policies>
+		</RollingFile>
+
+
+		<RollingFile name="HibernateLogFile" fileName="target/logs/hibernate.log"
+			filePattern="target/logs/hibernate.log-%d{yyyy-MM-dd}.log">
+			<PatternLayout pattern="===>;%-5p [%d{yyyy-MM-dd'T'HH:mm:ss.SSSZ} %c]: %m%n" />
+			<Policies>
+				<TimeBasedTriggeringPolicy interval="1" modulate="true" />
+			</Policies>
+		</RollingFile>
+
+		<Console name="HibernateSysout" target="SYSTEM_OUT">
+			<PatternLayout pattern="===> %-5p [%d{yyyy-MM-dd'T'HH:mm:ss.SSSZ} %c]: %m%n" />
+		</Console>
+
+		<RollingFile name="Reporting" fileName="target/logs/reports.csv"
+			filePattern="target/logs/reports.csv-%d{yyyy-MM-dd-HH}.log" append="true">
+			<PatternLayout>
+				<pattern>%m%n</pattern>
+			</PatternLayout>
+			<Policies>
+				<SizeBasedTriggeringPolicy size="1GB" />
+				<TimeBasedTriggeringPolicy />
+			</Policies>
+			<DefaultRolloverStrategy max="1000" />
+		</RollingFile>
+
+		<RollingFile name="Log4JDBCTime" fileName="target/logs/log4jdbcTime.log"
+			filePattern="${log-path}/log4jdbcTime-%d{yyyy-MM-dd}.log">
+			<PatternLayout pattern="===>;%-5p [%d{DATE} %c]: %m%n" />
+			<Policies>
+				<TimeBasedTriggeringPolicy interval="1" modulate="true" />
+			</Policies>
+		</RollingFile>
+	</Appenders>
+
+	<Loggers>
+		<Logger name="com.kobil.ssms" level="debug" />
+		<Logger name="com.kobil.ssms.kernel.logic.util.ScriptRunner" level="info" />
+
+		<Logger name="org.jgroups" level="info" />
+
+		<Logger name="reportingLogger" level="info" additivity="false">
+			<AppenderRef ref="Reporting" />
+		</Logger>
+
+		<Logger name="org.hibernate" level="warn" additivity="false">
+			<AppenderRef ref="HibernateLogFile" />
+			<AppenderRef ref="HibernateSysout" level="error" />
+		</Logger>
+
+		<Logger name="org.hibernate.SQL" level="debug" />
+		<Logger name="org.hibernate.type.descriptor.sql" level="info" />
+		<Logger name="org.hibernate.pretty" level="info" />
+		<Logger name="org.hibernate.cache" level="info" />
+		<Logger name="org.hibernate.stat" level="info" />
+		<Logger name="org.hibernate.hql.internal.ast.AST" level="info" />
+		<Logger name="org.hibernate.tool.hbm2ddl" level="info" />
+
+		<Logger name="org.glassfish.jersey" level="debug" />
+		
+		<Logger name="jdbc" level="fatal" additivity="false">
+			<AppenderRef ref="Log4JDBC" />
+		</Logger>
+
+		<Logger name="jdbc.audit" level="fatal" />
+		<Logger name="jdbc.resultset" level="fatal" />
+		<!-- logging JDBC - must be enabled by system property '-Dlog4jdbc=true' -->
+		<Logger name="jdbc.sqlonly" level="fatal" />
+		<Logger name="jdbc.connection" level="fatal" />
+
+		<Logger name="jdbc.sqltiming" level="fatal" additivity="false">
+			<AppenderRef ref="Log4JDBCTime" />
+		</Logger>
+
+		<Root level="info">
+			<AppenderRef ref="TestLogFile" />
+			<AppenderRef ref="TestSysout" />
+		</Root>
+	</Loggers>
+</Configuration>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><licence xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="27" xsi:noNamespaceSchemaLocation="license.xsd">
+  <licenceInfo><customer><issuerdn>CN=KOBIL SSMS Root CA, O=KOBIL Systems, C=DE</issuerdn><issuerserial>201701181638025337799385</issuerserial></customer></licenceInfo>
+  <products>
+    <product id="ssms">
+      <components>
+        <component expiresOn="2025-02-04" id="kernel">
+          <restriction id="maxPortals">4</restriction>
+        </component>
+        <component expiresOn="2025-02-04" id="asm">
+          <restriction id="maxDevices">50</restriction>
+          <restriction id="transactionQueue">2</restriction>
+        </component>
+        <component expiresOn="2025-02-04" id="svm"/>
+        <component expiresOn="2025-02-04" id="secovid">
+          <restriction id="maxTokens">10</restriction>
+        </component>
+        <component expiresOn="2025-02-04" id="pam"/>
+      </components>
+    </product>
+  </products>
+<Signature xmlns="http://www.w3.org/2000/09/xmldsig#"><SignedInfo><CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/><SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha512"/><Reference URI=""><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/><Transform Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/></Transforms><DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha512"/><DigestValue>VYrCuLH6wMZDuLpJO08ge7ZrBUsy9ftrSItHJKwLyiH1ZTV7azeFshaOOGFOoJ4CivvLJNvs4o7u
+qsH05SIj4w==</DigestValue></Reference></SignedInfo><SignatureValue>PeJ5t8Gufk/9YglMS5W/qouxxlAQ3GZepLojNO9dqQlq5dm2F0/qzOjU1g5/mxqZIp3/lUaK3e3G
+dmxNMI655XYqMAGW1AnRcjlcli1x8KFJZOjPOTrCXjYuAykwevmuH+ruiCJdpGGJY3YhSTxGOFvQ
++nxsgr7nZ8J1cJLJDV7TCVh7+sEOMrBhK6g8KzdgyAbn0o7kWRXkerU2j05vYBSyQUhiucTIZoQM
+GD6iRREYLkVWJLIxCOdexo5GkbX8LO48xh2EsY05Jkj9oMULENTT7HZwPWZKLcoy5OXkTxpbMbBm
+751epsnUKuPVNzRPLaIoCg5oHHmrzO4rRpsZ6w==</SignatureValue></Signature></licence>

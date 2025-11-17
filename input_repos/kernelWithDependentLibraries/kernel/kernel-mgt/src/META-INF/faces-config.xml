@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<faces-config xmlns="http://JAVA.sun.com/xml/ns/javaee"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-facesconfig_2_0.xsd"
+	version="2.0">
+	<application>
+		<resource-bundle>
+			<base-name>com.kobil.ssms.kernel.resources.SSMSMessages</base-name>
+			<var>ssms_msg</var>
+		</resource-bundle>
+		<resource-bundle>
+			<base-name>com.kobil.ssms.kernel.resources.TextResourceMessages</base-name>
+			<var>textresource_msg</var>
+		</resource-bundle>
+	</application>
+	
+	<managed-bean>
+    	<managed-bean-name>currentDate</managed-bean-name>
+    	<managed-bean-class>java.util.Date</managed-bean-class>
+    	<managed-bean-scope>request</managed-bean-scope>
+	</managed-bean>
+	
+	<navigation-rule>
+		<from-view-id>/helpdesk/*</from-view-id>
+		<navigation-case>
+			<from-outcome>dialog:infoTenantDialog</from-outcome>
+			<to-view-id>/helpdesk/kernel/infoTenantDialog.jsp</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+		<navigation-rule>
+		<from-view-id>/helpdesk/*</from-view-id>
+		<navigation-case>
+			<from-outcome>dialog:kernelLoginAs</from-outcome>
+			<to-view-id>/helpdesk/kernel/loginAs.jsp</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+	<navigation-rule>
+		<from-view-id>/helpdesk/*</from-view-id>
+		<navigation-case>
+			<from-outcome>dialog:tenantSuspendConfirmation</from-outcome>
+			<to-view-id>/helpdesk/kernel/tenantSuspendConfirmation.jsp</to-view-id>
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>dialog:tenantResumeConfirmation</from-outcome>
+			<to-view-id>/helpdesk/kernel/tenantResumeConfirmation.jsp</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+	<navigation-rule>
+		<from-view-id>/helpdesk/*</from-view-id>
+		<navigation-case>
+			<from-outcome>dialog:licenceConfirmationBean</from-outcome>
+			<to-view-id>/helpdesk/kernel/licenceConfirmation.jsp</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+	<navigation-rule>
+		<from-view-id>/helpdesk/*</from-view-id>
+		<navigation-case>
+			<from-outcome>dialog:confirmation</from-outcome>
+			<to-view-id>/helpdesk/kernel/confirmation.jsp</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+	<navigation-rule>
+		<from-view-id>/helpdesk/*</from-view-id>
+		<navigation-case>
+			<from-outcome>dialog:confirmationWithoutHtmlEscape</from-outcome>
+			<to-view-id>/helpdesk/kernel/confirmationWithoutHtmlEscape.jsp</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+		<navigation-rule>
+		<from-view-id>/helpdesk/*</from-view-id>
+		<navigation-case>
+			<from-outcome>dialog:groupImportConfirmation</from-outcome>
+			<to-view-id>/helpdesk/kernel/groupImportConfirmation.jsp</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+	<navigation-rule>
+		<from-view-id>/helpdesk/*</from-view-id>
+		<navigation-case>
+			<from-outcome>dialog:warning</from-outcome>
+			<to-view-id>/helpdesk/kernel/warning.jsp</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+	<navigation-rule>
+		<from-view-id>/helpdesk/*</from-view-id>
+		<navigation-case>
+			<from-outcome>dialog:advancedSearch</from-outcome>
+			<to-view-id>/helpdesk/kernel/advancedSearch.jsp</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+	<navigation-rule>
+		<from-view-id>/helpdesk/*</from-view-id>
+		<navigation-case>
+			<from-outcome>dialog:certDetail</from-outcome>
+			<to-view-id>/helpdesk/kernel/certDetail.jsp</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+	<navigation-rule>
+		<from-view-id>/helpdesk/*</from-view-id>
+		<navigation-case>
+			<from-outcome>dialog:caPwd</from-outcome>
+			<to-view-id>/helpdesk/kernel/caPwdDialog.jsp</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+	
+	<navigation-rule>
+		<from-view-id>/helpdesk/*</from-view-id>
+		<navigation-case>
+			<from-outcome>dialog:dbTextAddLanguageDialog</from-outcome>
+			<to-view-id>/helpdesk/kernel/dbTextAddLanguageDialog.jsp</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+
+	<navigation-rule>
+		<from-view-id>/helpdesk/*</from-view-id>
+		<navigation-case>
+			<from-outcome>dialog:dbTextAddKeyDialog</from-outcome>
+			<to-view-id>/helpdesk/kernel/dbTextAddKeyDialog.jsp</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+	
+	<navigation-rule>
+		<from-view-id>/helpdesk/*</from-view-id>
+		<navigation-case>
+			<from-outcome>dialog:dbTextDeleteKeyDialog</from-outcome>
+			<to-view-id>/helpdesk/kernel/dbTextDeleteConfirmationDialog.jsp</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+	
+	<navigation-rule>
+		<from-view-id>/helpdesk/*</from-view-id>
+		<navigation-case>
+			<from-outcome>dialog:dbTextDeleteLanguageDialog</from-outcome>
+			<to-view-id>/helpdesk/kernel/dbTextDeleteConfirmationDialog.jsp</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+
+	<navigation-rule>
+		<from-view-id>/helpdesk/*</from-view-id>
+		<navigation-case>
+			<from-outcome>dialog:editOperatorDialog</from-outcome>
+			<to-view-id>/helpdesk/kernel/editOperatorDialog.jsp</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+
+	<navigation-rule>
+		<from-view-id>/helpdesk/*</from-view-id>
+		<navigation-case>
+			<from-outcome>dialog:editRolesDialog</from-outcome>
+			<to-view-id>/helpdesk/kernel/editRolesDialog.jsp</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+	
+	<navigation-rule>
+		<from-view-id>/helpdesk/*</from-view-id>
+		<navigation-case>
+			<from-outcome>dialog:editSsmsCaDialog</from-outcome>
+			<to-view-id>/helpdesk/kernel/editSsmsCaDialog.jsp</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+	
+		<navigation-rule>
+		<from-view-id>/helpdesk/*</from-view-id>
+		<navigation-case>
+			<from-outcome>dialog:diagnosticsDialog</from-outcome>
+			<to-view-id>/helpdesk/kernel/diagnosticsDialog.jsp</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+	
+	<navigation-rule>
+		<from-view-id>/helpdesk/*</from-view-id>
+		<navigation-case>
+			<from-outcome>dialog:userDialog</from-outcome>
+			<to-view-id>/helpdesk/kernel/userDialog.jsp</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+
+	<navigation-rule>
+		<from-view-id>/helpdesk/*</from-view-id>
+		<navigation-case>
+			<from-outcome>dialog:tenantDialog</from-outcome>
+			<to-view-id>/helpdesk/kernel/tenantDialog.jsp</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+
+	<navigation-rule>
+		<from-view-id>/helpdesk/*</from-view-id>
+		<navigation-case>
+			<from-outcome>dialog:processRequestDialog</from-outcome>
+			<to-view-id>/helpdesk/kernel/processRequestDialog.jsp</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+
+	<navigation-rule>
+		<from-view-id>/helpdesk/*</from-view-id>
+		<navigation-case>
+			<from-outcome>dialog:rejectRequestDialog</from-outcome>
+			<to-view-id>/helpdesk/kernel/rejectRequestDialog.jsp</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+
+	<navigation-rule>
+		<from-view-id>/helpdesk/*</from-view-id>
+		<navigation-case>
+			<from-outcome>dialog:infoRequestDialog</from-outcome>
+			<to-view-id>/helpdesk/kernel/infoRequestDialog.jsp</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+
+	<navigation-rule>
+		<from-view-id>/helpdesk/*</from-view-id>
+		<navigation-case>
+			<from-outcome>dialog:userModules</from-outcome>
+			<to-view-id>/helpdesk/kernel/userModulesDialog.jsp</to-view-id>
+		</navigation-case>
+	</navigation-rule>	
+	
+	<navigation-rule>
+		<from-view-id>/helpdesk/*</from-view-id>
+		<navigation-case>
+			<from-outcome>dialog:userDeletionConfirmation</from-outcome>
+			<to-view-id>/helpdesk/kernel/userDeletionConfirmation.jsp</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+
+	<navigation-rule>
+		<from-view-id>/helpdesk/*</from-view-id>
+		<navigation-case>
+			<from-outcome>dialog:tenantDeletionConfirmation</from-outcome>
+			<to-view-id>/helpdesk/kernel/tenantDeactivationConfirmation.jsp</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+	
+	<navigation-rule>
+		<from-view-id>/helpdesk/*</from-view-id>
+		<navigation-case>
+			<from-outcome>dialog:roleAccessAuthorization</from-outcome>
+			<to-view-id>/helpdesk/kernel/userRoleAccessAuth.jsp</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+	
+	<navigation-rule>
+		<from-view-id>/helpdesk/*</from-view-id>
+		<navigation-case>
+			<from-outcome>dialog:assignGroup</from-outcome>
+			<to-view-id>/helpdesk/kernel/groupAssignment.jsp</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+	
+	<navigation-rule>
+		<from-view-id>/helpdesk/*</from-view-id>
+		<navigation-case>
+			<from-outcome>dialog:manageGroup</from-outcome>
+			<to-view-id>/helpdesk/kernel/groupDialog.jsp</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+
+	<navigation-rule>
+		<from-view-id>/helpdesk/*</from-view-id>
+		<navigation-case>
+			<from-outcome>dialog:groupDeletionConfirmation</from-outcome>
+			<to-view-id>/helpdesk/kernel/groupDeletionConfirmation.jsp</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+	
+	<navigation-rule>
+		<from-view-id>/helpdesk/*</from-view-id>
+		<navigation-case>
+			<from-outcome>dialog:createServerSSLCert</from-outcome>
+			<to-view-id>/helpdesk/kernel/createServerSSLCert.jsp</to-view-id>
+		</navigation-case>
+	</navigation-rule>	
+		
+</faces-config>

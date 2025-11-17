@@ -1,0 +1,72 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+	<head>
+		<title>
+			KOBIL smart security management server
+		</title>
+
+        <script language="JavaScript" type="text/javascript" src="javascript/start.js">
+        </script>
+	</head>
+
+    <body bgcolor="#003970">
+		<script type="text/javascript">
+			browsername = navigator.appName;
+			let queryString;
+			if (window.location.search.indexOf('ks_tenantId') > -1) {
+				 queryString = window.location.search.substring(13);
+			}
+			var strVars = window.location.search;
+			strVars = strVars.replace("?","");
+			var splitVars = new Array();
+			var vars = new Array();
+			splitVars = strVars.split("&");
+
+			for(i=0;i<splitVars.length;i++)
+			{
+				var tmp = splitVars[i].split("=");
+				var nname = tmp[0];
+				vars[nname] = tmp[1];
+			}
+			
+			if (vars["lang"] == "en") {
+				typeof queryString !== 'undefined' ? parent.frames.location.href = "logout_en.html?" + queryString :
+						parent.frames.location.href = "logout_en.html";
+			} else if (vars["lang"] == "de") {
+				typeof queryString !== 'undefined' ? parent.frames.location.href = "logout_de.html?" + queryString :
+						parent.frames.location.href = "logout_de.html";
+			} else {
+				switch(browsername) {
+					case "Microsoft Internet Explorer":
+						if (navigator.userLanguage.indexOf("en") > -1) {
+							typeof queryString !== 'undefined' ? parent.frames.location.href = "logout_en.html?" + queryString :
+									parent.frames.location.href = "logout_en.html";
+						} else if (navigator.userLanguage.indexOf("de") > -1) {
+							typeof queryString !== 'undefined' ? parent.frames.location.href = "logout_de.html?" + queryString :
+									parent.frames.location.href = "logout_de.html";
+						} else {
+							typeof queryString !== 'undefined' ? parent.frames.location.href = "logout_en.html?" + queryString :
+									parent.frames.location.href = "logout_en.html";
+						}
+					    break;
+					case "Netscape":
+						if (navigator.language.indexOf("en") > -1) {
+							typeof queryString !== 'undefined' ? parent.frames.location.href = "logout_en.html?" + queryString :
+									parent.frames.location.href = "logout_en.html";
+						} else if (navigator.language.indexOf("de") > -1) {
+							typeof queryString !== 'undefined' ? parent.frames.location.href = "logout_de.html?" + queryString :
+									parent.frames.location.href = "logout_de.html";
+						} else {
+							typeof queryString !== 'undefined' ? parent.frames.location.href = "logout_en.html?" + queryString :
+									parent.frames.location.href = "logout_en.html";
+						}
+					    break;
+					default:
+						typeof queryString !== 'undefined' ? parent.frames.location.href = "logout_en.html?" + queryString :
+								parent.frames.location.href = "logout_en.html";
+				        break;
+				}
+			}
+		</script> 
+	</body>
+</html>

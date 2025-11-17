@@ -1,0 +1,40 @@
+<ui:composition template="/includes/template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <h:head>
+        <h:outputStylesheet library="css" name="bootstrap.min.css"/>
+        <h:outputStylesheet library="css" name="custom-theme.css"/>
+        <title>Users</title>
+    </h:head>
+
+    <ui:define name="title">Books</ui:define>
+
+    <ui:define name="content">
+        <div class="container mt-4">
+            <h:outputText value="Welcome to the books Section" styleClass="display-5"/>
+            <h:form>
+                <div class="row"><h:outputText visible='#{flash.keep.errorMessage!=null}'
+                                               value="#{flash.keep.errorMessage}"/>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <h:outputText value='Enter book title'/>
+                    </div>
+                    <div class="col-md-6">
+                        <h:inputText value='#{bookBean.bookTitle}'/>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <h:outputText value='Add'/>
+                    </div>
+                    <div class="col-md-6">
+                        <h:commandButton action="#{bookBean.add}" value="Add" styleClass="btn btn-secondary"/>
+                    </div>
+                </div>
+            </h:form>
+        </div>
+    </ui:define>
+</ui:composition>

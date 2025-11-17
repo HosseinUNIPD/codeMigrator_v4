@@ -1,0 +1,1246 @@
+{
+  "swagger" : "2.0",
+  "info" : {
+    "description" : "SSMS REST APIs",
+    "version" : "kernel-3.9.2",
+    "title" : "SSMS REST Services",
+    "contact" : {
+      "name" : "KOBIL Systems GmbH",
+      "url" : "https://www.kobil.com"
+    }
+  },
+  "tags" : [ {
+    "name" : "lists",
+    "description" : "synchronizes list information to Address Book Server"
+  }, {
+    "name" : "users",
+    "description" : "synchronizes user data to Address Book Server"
+  } ],
+  "schemes" : [ "https" ],
+  "paths" : {
+    "/absSync/lists/{tenantId}/{listId}" : {
+      "get" : {
+        "tags" : [ "lists" ],
+        "summary" : "Get list",
+        "description" : "This gets the list referenced by tenantId and listId.",
+        "operationId" : "getList",
+        "produces" : [ "application/json" ],
+        "parameters" : [ {
+          "name" : "tenantId",
+          "in" : "path",
+          "description" : "The unique identifier of the Tenant",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "name" : "listId",
+          "in" : "path",
+          "description" : "The unique identifier of the List",
+          "required" : true,
+          "type" : "string"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "List was successfully fetched."
+          },
+          "400" : {
+            "description" : "Invalid input."
+          },
+          "404" : {
+            "description" : "List does not exist at Address Book Server."
+          },
+          "500" : {
+            "description" : "Internal server error on synchronizing data, causes could be Address Book Synchronization is disabled, operation timeout, general error, etc."
+          },
+          "503" : {
+            "description" : "The server is currently unable to handle the request due to a temporary overloading, please try again later."
+          }
+        }
+      },
+      "put" : {
+        "tags" : [ "lists" ],
+        "summary" : "Create/update list",
+        "description" : "This creates or updates the list referenced by tenantId and listId.",
+        "operationId" : "addOrOverwriteList",
+        "consumes" : [ "application/json" ],
+        "produces" : [ "application/json" ],
+        "parameters" : [ {
+          "name" : "tenantId",
+          "in" : "path",
+          "description" : "The unique identifier of the Tenant",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "name" : "listId",
+          "in" : "path",
+          "description" : "The unique identifier of the List",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "in" : "body",
+          "name" : "body",
+          "description" : "The data related to the List",
+          "required" : true,
+          "schema" : {
+            "$ref" : "#/definitions/ListData"
+          }
+        } ],
+        "responses" : {
+          "201" : {
+            "description" : "List is successfully created/updated."
+          },
+          "400" : {
+            "description" : "Invalid input."
+          },
+          "500" : {
+            "description" : "Internal server error on synchronizing data, causes could be Address Book Synchronization is disabled, operation timeout, general error, etc."
+          },
+          "503" : {
+            "description" : "The server is currently unable to handle the request due to a temporary overloading, please try again later."
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ "lists" ],
+        "summary" : "Delete list",
+        "description" : "This deletes list referenced by tenantId and listId.",
+        "operationId" : "deleteList",
+        "produces" : [ "application/json" ],
+        "parameters" : [ {
+          "name" : "tenantId",
+          "in" : "path",
+          "description" : "The unique identifier of the Tenant",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "name" : "listId",
+          "in" : "path",
+          "description" : "The unique identifier of the List",
+          "required" : true,
+          "type" : "string"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "List is successfully deleted."
+          },
+          "400" : {
+            "description" : "Invalid input."
+          },
+          "500" : {
+            "description" : "Internal server error on synchronizing data, causes could be Address Book Synchronization is disabled, operation timeout, general error, etc."
+          },
+          "503" : {
+            "description" : "The server is currently unable to handle the request due to a temporary overloading, please try again later."
+          }
+        }
+      }
+    },
+    "/absSync/lists/{tenantId}/{listId}/accessors" : {
+      "get" : {
+        "tags" : [ "lists" ],
+        "summary" : "Get list of accessors",
+        "description" : "This gets  alist of accessors referenced by tenantId and listId.",
+        "operationId" : "getAccessors",
+        "produces" : [ "application/json" ],
+        "parameters" : [ {
+          "name" : "tenantId",
+          "in" : "path",
+          "description" : "The unique identifier of the Tenant",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "name" : "listId",
+          "in" : "path",
+          "description" : "The unique identifier of the List",
+          "required" : true,
+          "type" : "string"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "List of accessors was successfully fetched."
+          },
+          "400" : {
+            "description" : "Invalid input."
+          },
+          "500" : {
+            "description" : "Internal server error on synchronizing data, causes could be Address Book Synchronization is disabled, operation timeout, general error, etc."
+          },
+          "503" : {
+            "description" : "The server is currently unable to handle the request due to a temporary overloading, please try again later."
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "lists" ],
+        "summary" : "Create/update accessors of list",
+        "description" : "This creates or updates the accessors of list referenced by tenantId and listId.",
+        "operationId" : "addRemoveOrUpdateAccessorsForList",
+        "consumes" : [ "application/json" ],
+        "produces" : [ "application/json" ],
+        "parameters" : [ {
+          "name" : "tenantId",
+          "in" : "path",
+          "description" : "The unique identifier of the Tenant",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "name" : "listId",
+          "in" : "path",
+          "description" : "The unique identifier of the List",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "in" : "body",
+          "name" : "body",
+          "description" : "The accessors data",
+          "required" : true,
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/definitions/UserID"
+            }
+          }
+        }, {
+          "name" : "op",
+          "in" : "query",
+          "description" : "The operation name of Accessors in List",
+          "required" : false,
+          "type" : "string"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Accessors of list is successfully created/updated."
+          },
+          "400" : {
+            "description" : "Invalid input."
+          },
+          "500" : {
+            "description" : "Internal server error on synchronizing data, causes could be Address Book Synchronization is disabled, operation timeout, general error, etc."
+          },
+          "503" : {
+            "description" : "The server is currently unable to handle the request due to a temporary overloading, please try again later."
+          }
+        }
+      },
+      "put" : {
+        "tags" : [ "lists" ],
+        "summary" : "Create/update accessors of list",
+        "description" : "This creates or updates the accessors of list referenced by tenantId and listId.",
+        "operationId" : "addOrOverwriteAccessorsForList",
+        "consumes" : [ "application/json" ],
+        "produces" : [ "application/json" ],
+        "parameters" : [ {
+          "name" : "tenantId",
+          "in" : "path",
+          "description" : "The unique identifier of the Tenant",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "name" : "listId",
+          "in" : "path",
+          "description" : "The unique identifier of the List",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "in" : "body",
+          "name" : "body",
+          "description" : "The accessors data",
+          "required" : true,
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/definitions/UserID"
+            }
+          }
+        } ],
+        "responses" : {
+          "201" : {
+            "description" : "Accessors of list is successfully created/updated."
+          },
+          "400" : {
+            "description" : "Invalid input."
+          },
+          "500" : {
+            "description" : "Internal server error on synchronizing data, causes could be Address Book Synchronization is disabled, operation timeout, general error, etc."
+          },
+          "503" : {
+            "description" : "The server is currently unable to handle the request due to a temporary overloading, please try again later."
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ "lists" ],
+        "summary" : "Delete accessors from list",
+        "description" : "Delete all accessors from list referenced by listId and tenantId.",
+        "operationId" : "deleteAccessorsFromList",
+        "consumes" : [ "application/json" ],
+        "produces" : [ "application/json" ],
+        "parameters" : [ {
+          "name" : "tenantId",
+          "in" : "path",
+          "description" : "The unique identifier of the Tenant",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "name" : "listId",
+          "in" : "path",
+          "description" : "The unique identifier of the List",
+          "required" : true,
+          "type" : "string"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Accessors successfully removed."
+          },
+          "400" : {
+            "description" : "Invalid input."
+          },
+          "500" : {
+            "description" : "Internal server error on synchronizing data, causes could be Address Book Synchronization is disabled, operation timeout, general error, etc."
+          },
+          "503" : {
+            "description" : "The server is currently unable to handle the request due to a temporary overloading, please try again later."
+          }
+        }
+      }
+    },
+    "/absSync/lists/{tenantId}/{listId}/members" : {
+      "get" : {
+        "tags" : [ "lists" ],
+        "summary" : "Get list of members",
+        "description" : "This gets a list of members referenced by tenantId and listId.",
+        "operationId" : "getMembers",
+        "produces" : [ "application/json" ],
+        "parameters" : [ {
+          "name" : "tenantId",
+          "in" : "path",
+          "description" : "The unique identifier of the Tenant",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "name" : "listId",
+          "in" : "path",
+          "description" : "The unique identifier of the List",
+          "required" : true,
+          "type" : "string"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "List of members got successfully."
+          },
+          "400" : {
+            "description" : "Invalid input."
+          },
+          "404" : {
+            "description" : "User does not exist at Address Book Server."
+          },
+          "500" : {
+            "description" : "Internal server error on synchronizing data, causes could be Address Book Synchronization is disabled, operation timeout, general error, etc."
+          },
+          "503" : {
+            "description" : "The server is currently unable to handle the request due to a temporary overloading, please try again later."
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "lists" ],
+        "summary" : "Create/update members of list",
+        "description" : "Initially set or reset the all members of the list referenced by listId and tenantId.",
+        "operationId" : "addRemoveOrUpdateMembersToList",
+        "consumes" : [ "application/json" ],
+        "produces" : [ "application/json" ],
+        "parameters" : [ {
+          "name" : "tenantId",
+          "in" : "path",
+          "description" : "The unique eco system identifier.",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "name" : "listId",
+          "in" : "path",
+          "description" : "The unique identifier of the list.",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "in" : "body",
+          "name" : "body",
+          "description" : "The members of the list.",
+          "required" : true,
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/definitions/UserID"
+            }
+          }
+        }, {
+          "name" : "op",
+          "in" : "query",
+          "description" : "The operation name of Members To List",
+          "required" : false,
+          "type" : "string"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Members where created/updated successfully"
+          },
+          "400" : {
+            "description" : "Invalid input."
+          },
+          "500" : {
+            "description" : "Internal server error on synchronizing data, causes could be Address Book Synchronization is disabled, operation timeout, general error, etc."
+          },
+          "503" : {
+            "description" : "The server is currently unable to handle the request due to a temporary overloading, please try again later."
+          }
+        }
+      },
+      "put" : {
+        "tags" : [ "lists" ],
+        "summary" : "Create/update members of list",
+        "description" : "Initially set or reset the all members of the list referenced by listId and tenantId.",
+        "operationId" : "addOrOverwriteMembersToList",
+        "consumes" : [ "application/json" ],
+        "produces" : [ "application/json" ],
+        "parameters" : [ {
+          "name" : "tenantId",
+          "in" : "path",
+          "description" : "The unique eco system identifier.",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "name" : "listId",
+          "in" : "path",
+          "description" : "The unique identifier of the list.",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "in" : "body",
+          "name" : "body",
+          "description" : "The members of the list.",
+          "required" : true,
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/definitions/UserID"
+            }
+          }
+        } ],
+        "responses" : {
+          "201" : {
+            "description" : "Members where created/updated successfully"
+          },
+          "400" : {
+            "description" : "Invalid input."
+          },
+          "500" : {
+            "description" : "Internal server error on synchronizing data, causes could be Address Book Synchronization is disabled, operation timeout, general error, etc."
+          },
+          "503" : {
+            "description" : "The server is currently unable to handle the request due to a temporary overloading, please try again later."
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ "lists" ],
+        "summary" : "Delete members of list",
+        "description" : "Delete all members from list referenced by listId and tenantId.",
+        "operationId" : "deleteMembersFromList",
+        "consumes" : [ "application/json" ],
+        "produces" : [ "application/json" ],
+        "parameters" : [ {
+          "name" : "tenantId",
+          "in" : "path",
+          "description" : "The unique identifier of the Tenant",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "name" : "listId",
+          "in" : "path",
+          "description" : "The unique identifier of the List",
+          "required" : true,
+          "type" : "string"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Members of list is successfully deleted."
+          },
+          "400" : {
+            "description" : "Invalid input."
+          },
+          "500" : {
+            "description" : "Internal server error on synchronizing data, causes could be Address Book Synchronization is disabled, operation timeout, general error, etc."
+          },
+          "503" : {
+            "description" : "The server is currently unable to handle the request due to a temporary overloading, please try again later."
+          }
+        }
+      }
+    },
+    "/absSync/lists/{tenantId}/{listId}/senders" : {
+      "get" : {
+        "tags" : [ "lists" ],
+        "summary" : "Get list of senders",
+        "description" : "This gets  a list of senders referenced by tenantId and listId.",
+        "operationId" : "getSenders",
+        "produces" : [ "application/json" ],
+        "parameters" : [ {
+          "name" : "tenantId",
+          "in" : "path",
+          "description" : "The unique identifier of the Tenant",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "name" : "listId",
+          "in" : "path",
+          "description" : "The unique identifier of the List",
+          "required" : true,
+          "type" : "string"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "List of senders got successfully."
+          },
+          "400" : {
+            "description" : "Invalid input."
+          },
+          "500" : {
+            "description" : "Internal server error on synchronizing data, causes could be Address Book Synchronization is disabled, operation timeout, general error, etc."
+          },
+          "503" : {
+            "description" : "The server is currently unable to handle the request due to a temporary overloading, please try again later."
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "lists" ],
+        "summary" : "Create/update senders of list",
+        "description" : "This creates or updates the senders of list referenced by tenantId and listId.",
+        "operationId" : "addRemoveOrUpdateSendersForList",
+        "consumes" : [ "application/json" ],
+        "produces" : [ "application/json" ],
+        "parameters" : [ {
+          "name" : "tenantId",
+          "in" : "path",
+          "description" : "The unique identifier of the Tenant",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "name" : "listId",
+          "in" : "path",
+          "description" : "The unique identifier of the List",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "in" : "body",
+          "name" : "body",
+          "description" : "The senders data",
+          "required" : true,
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/definitions/UserID"
+            }
+          }
+        }, {
+          "name" : "op",
+          "in" : "query",
+          "description" : "The operation name of Senders For List",
+          "required" : false,
+          "type" : "string"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Senders of list is successfully created/updated."
+          },
+          "400" : {
+            "description" : "Invalid input."
+          },
+          "500" : {
+            "description" : "Internal server error on synchronizing data, causes could be Address Book Synchronization is disabled, operation timeout, general error, etc."
+          },
+          "503" : {
+            "description" : "The server is currently unable to handle the request due to a temporary overloading, please try again later."
+          }
+        }
+      },
+      "put" : {
+        "tags" : [ "lists" ],
+        "summary" : "Create/update senders of list",
+        "description" : "This creates or updates the senders of list referenced by tenantId and listId.",
+        "operationId" : "addOrOverwriteSendersForList",
+        "consumes" : [ "application/json" ],
+        "produces" : [ "application/json" ],
+        "parameters" : [ {
+          "name" : "tenantId",
+          "in" : "path",
+          "description" : "The unique identifier of the Tenant",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "name" : "listId",
+          "in" : "path",
+          "description" : "The unique identifier of the List",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "in" : "body",
+          "name" : "body",
+          "description" : "The senders data",
+          "required" : true,
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/definitions/UserID"
+            }
+          }
+        } ],
+        "responses" : {
+          "201" : {
+            "description" : "Senders of list is successfully created/updated."
+          },
+          "400" : {
+            "description" : "Invalid input."
+          },
+          "500" : {
+            "description" : "Internal server error on synchronizing data, causes could be Address Book Synchronization is disabled, operation timeout, general error, etc."
+          },
+          "503" : {
+            "description" : "The server is currently unable to handle the request due to a temporary overloading, please try again later."
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ "lists" ],
+        "summary" : "Delete senders from list",
+        "description" : "Delete all senders from list referenced by listId and tenantId.",
+        "operationId" : "deleteSendersFromList",
+        "consumes" : [ "application/json" ],
+        "produces" : [ "application/json" ],
+        "parameters" : [ {
+          "name" : "tenantId",
+          "in" : "path",
+          "description" : "The unique identifier of the Tenant",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "name" : "listId",
+          "in" : "path",
+          "description" : "The unique identifier of the List",
+          "required" : true,
+          "type" : "string"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Senders removed successfully."
+          },
+          "400" : {
+            "description" : "Invalid input."
+          },
+          "500" : {
+            "description" : "Internal server error on synchronizing data, causes could be Address Book Synchronization is disabled, operation timeout, general error, etc."
+          },
+          "503" : {
+            "description" : "The server is currently unable to handle the request due to a temporary overloading, please try again later."
+          }
+        }
+      }
+    },
+    "/absSync/users/{tenantId}/{userId}" : {
+      "get" : {
+        "tags" : [ "users" ],
+        "summary" : "Get user",
+        "description" : "This gets the user referenced by tenantId and userId.",
+        "operationId" : "getUser",
+        "produces" : [ "application/json" ],
+        "parameters" : [ {
+          "name" : "tenantId",
+          "in" : "path",
+          "description" : "The unique identifier of the Tenant",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "name" : "userId",
+          "in" : "path",
+          "description" : "The unique identifier of the User",
+          "required" : true,
+          "type" : "string"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "User successfully fetched."
+          },
+          "400" : {
+            "description" : "Invalid input."
+          },
+          "404" : {
+            "description" : "User does not exist at Address Book Server."
+          },
+          "500" : {
+            "description" : "Internal server error on synchronizing data, causes could be Address Book Synchronization is disabled, operation timeout, general error, etc."
+          },
+          "503" : {
+            "description" : "The server is currently unable to handle the request due to a temporary overloading, please try again later."
+          }
+        }
+      },
+      "put" : {
+        "tags" : [ "users" ],
+        "summary" : "Create/update user",
+        "description" : "This creates or updates the user referenced by tenantId and userId.",
+        "operationId" : "addOrOverwriteUser",
+        "produces" : [ "application/json" ],
+        "parameters" : [ {
+          "name" : "tenantId",
+          "in" : "path",
+          "description" : "The unique identifier of the Tenant",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "name" : "userId",
+          "in" : "path",
+          "description" : "The unique identifier of the User",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "in" : "body",
+          "name" : "body",
+          "description" : "The data related to the User",
+          "required" : true,
+          "schema" : {
+            "$ref" : "#/definitions/UserData"
+          }
+        } ],
+        "responses" : {
+          "201" : {
+            "description" : "User is successfully created/updated."
+          },
+          "400" : {
+            "description" : "Invalid input."
+          },
+          "500" : {
+            "description" : "Internal server error on synchronizing data, causes could be Address Book Synchronization is disabled, operation timeout, general error, etc."
+          },
+          "503" : {
+            "description" : "The server is currently unable to handle the request due to a temporary overloading, please try again later."
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ "users" ],
+        "summary" : "Delete user",
+        "description" : "This deletes user referenced by tenantId and userId.",
+        "operationId" : "deleteUser",
+        "produces" : [ "application/json" ],
+        "parameters" : [ {
+          "name" : "tenantId",
+          "in" : "path",
+          "description" : "The unique identifier of the Tenant",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "name" : "userId",
+          "in" : "path",
+          "description" : "The unique identifier of the User",
+          "required" : true,
+          "type" : "string"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "User was successfully deleted or did not exist."
+          },
+          "400" : {
+            "description" : "Invalid input."
+          },
+          "500" : {
+            "description" : "Internal server error on synchronizing data, causes could be Address Book Synchronization is disabled, operation timeout, general error, etc."
+          },
+          "503" : {
+            "description" : "The server is currently unable to handle the request due to a temporary overloading, please try again later."
+          }
+        }
+      }
+    },
+    "/absSync/users/{tenantId}/{userId}/affiliations" : {
+      "get" : {
+        "tags" : [ "users" ],
+        "summary" : "Get list of user affiliations",
+        "description" : "This gets a list of user affiliations referenced by tenantId and userid.",
+        "operationId" : "getUserAffiliations",
+        "produces" : [ "application/json" ],
+        "parameters" : [ {
+          "name" : "tenantId",
+          "in" : "path",
+          "description" : "The unique identifier of the Tenant",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "name" : "userId",
+          "in" : "path",
+          "description" : "The unique identifier of the User",
+          "required" : true,
+          "type" : "string"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "List of user affiliations successfully fetched."
+          },
+          "400" : {
+            "description" : "Invalid input."
+          },
+          "404" : {
+            "description" : "User does not exist at Address Book Server."
+          },
+          "500" : {
+            "description" : "Internal server error on synchronizing data, causes could be Address Book Synchronization is disabled, operation timeout, general error, etc."
+          },
+          "503" : {
+            "description" : "The server is currently unable to handle the request due to a temporary overloading, please try again later."
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "users" ],
+        "summary" : "Create/update user affiliations list",
+        "description" : "This creates or updates the static list affiliations of user referenced by tenantId and userId. Lists are auto created in case they do not exist. The tenantId, listId, and category can be derived from the request body.",
+        "operationId" : "addRemoveOrUpdateUserAffiliations",
+        "consumes" : [ "application/json" ],
+        "produces" : [ "application/json" ],
+        "parameters" : [ {
+          "name" : "tenantId",
+          "in" : "path",
+          "description" : "The unique identifier of the Tenant",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "name" : "userId",
+          "in" : "path",
+          "description" : "The unique identifier of the User",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "in" : "body",
+          "name" : "body",
+          "description" : "The list of user affiliations",
+          "required" : true,
+          "schema" : {
+            "$ref" : "#/definitions/UserAffiliations"
+          }
+        }, {
+          "name" : "op",
+          "in" : "query",
+          "description" : "The operation name of User Affiliations",
+          "required" : false,
+          "type" : "string"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "User affiliations list is successfully created/updated."
+          },
+          "400" : {
+            "description" : "Invalid input."
+          },
+          "404" : {
+            "description" : "User does not exist at Address Book Server."
+          },
+          "500" : {
+            "description" : "Internal server error on synchronizing data, causes could be Address Book Synchronization is disabled, operation timeout, general error, etc."
+          },
+          "503" : {
+            "description" : "The server is currently unable to handle the request due to a temporary overloading, please try again later."
+          }
+        }
+      },
+      "put" : {
+        "tags" : [ "users" ],
+        "summary" : "Create/update user affiliations list",
+        "description" : "This creates or updates the static list affiliations of user referenced by tenantId and userId. Lists are auto created in case they do not exist. The tenantId, listId, and category can be derived from the request body.",
+        "operationId" : "addOrOverwriteUserAffiliations",
+        "consumes" : [ "application/json" ],
+        "produces" : [ "application/json" ],
+        "parameters" : [ {
+          "name" : "tenantId",
+          "in" : "path",
+          "description" : "The unique identifier of the Tenant",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "name" : "userId",
+          "in" : "path",
+          "description" : "The unique identifier of the User",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "in" : "body",
+          "name" : "body",
+          "description" : "The list of user affiliations",
+          "required" : true,
+          "schema" : {
+            "$ref" : "#/definitions/UserAffiliations"
+          }
+        } ],
+        "responses" : {
+          "201" : {
+            "description" : "User affiliations list is successfully created/updated."
+          },
+          "400" : {
+            "description" : "Invalid input."
+          },
+          "404" : {
+            "description" : "User does not exist at Address Book Server."
+          },
+          "500" : {
+            "description" : "Internal server error on synchronizing data, causes could be Address Book Synchronization is disabled, operation timeout, general error, etc."
+          },
+          "503" : {
+            "description" : "The server is currently unable to handle the request due to a temporary overloading, please try again later."
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ "users" ],
+        "summary" : "Delete user affiliations",
+        "description" : "This deletes user affiliations referenced by tenantId and userId.",
+        "operationId" : "deleteUserAffiliations",
+        "produces" : [ "application/json" ],
+        "parameters" : [ {
+          "name" : "tenantId",
+          "in" : "path",
+          "description" : "The unique identifier of the Tenant",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "name" : "userId",
+          "in" : "path",
+          "description" : "The unique identifier of the User",
+          "required" : true,
+          "type" : "string"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "User affiliations is successfully deleted."
+          },
+          "400" : {
+            "description" : "Invalid input."
+          },
+          "500" : {
+            "description" : "Internal server error on synchronizing data, causes could be Address Book Synchronization is disabled, operation timeout, general error, etc."
+          },
+          "503" : {
+            "description" : "The server is currently unable to handle the request due to a temporary overloading, please try again later."
+          }
+        }
+      }
+    },
+    "/absSync/users/{tenantId}/{userId}/attributes" : {
+      "get" : {
+        "tags" : [ "users" ],
+        "summary" : "Get list of user attributes",
+        "description" : "This gets a list of user attributes referenced by tenantId and userid.",
+        "operationId" : "getUserAttributes",
+        "consumes" : [ "application/json" ],
+        "produces" : [ "application/json" ],
+        "parameters" : [ {
+          "name" : "tenantId",
+          "in" : "path",
+          "description" : "The unique identifier of the Tenant",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "name" : "userId",
+          "in" : "path",
+          "description" : "The unique identifier of the User",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "name" : "attributeType",
+          "in" : "query",
+          "description" : "The data related to user 'static' attributes",
+          "required" : true,
+          "type" : "string"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "List of user attributes was successfully fetched."
+          },
+          "400" : {
+            "description" : "Invalid input."
+          },
+          "404" : {
+            "description" : "Either the user or the attributes could not be found at Address Book Server."
+          },
+          "500" : {
+            "description" : "Internal server error on synchronizing data, causes could be Address Book Synchronization is disabled, operation timeout, general error, etc."
+          },
+          "503" : {
+            "description" : "The server is currently unable to handle the request due to a temporary overloading, please try again later."
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "users" ],
+        "summary" : "Create/update/remove user attributes",
+        "description" : "This creates, updates or removes the static or personal attributes of user referenced by tenantId and userId.",
+        "operationId" : "addRemoveOrUpdateUserAttributes",
+        "consumes" : [ "application/json" ],
+        "produces" : [ "application/json" ],
+        "parameters" : [ {
+          "name" : "tenantId",
+          "in" : "path",
+          "description" : "The unique identifier of the Tenant",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "name" : "userId",
+          "in" : "path",
+          "description" : "The unique identifier of the User",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "name" : "attributeType",
+          "in" : "query",
+          "description" : "The data related to user 'static' attributes",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "name" : "op",
+          "in" : "query",
+          "description" : "The operation name of User Attributes",
+          "required" : false,
+          "type" : "string"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "User attributes is successfully created/updated/removed."
+          },
+          "400" : {
+            "description" : "Invalid input."
+          },
+          "500" : {
+            "description" : "Internal server error on synchronizing data, causes could be Address Book Synchronization is disabled, operation timeout, general error, etc."
+          },
+          "503" : {
+            "description" : "The server is currently unable to handle the request due to a temporary overloading, please try again later."
+          }
+        }
+      },
+      "put" : {
+        "tags" : [ "users" ],
+        "summary" : "Create/update user attributes",
+        "description" : "This creates or updates the static or personal attributes of user referenced by tenantId and userId.",
+        "operationId" : "addOrOverwriteUserAttributes",
+        "consumes" : [ "application/json" ],
+        "produces" : [ "application/json" ],
+        "parameters" : [ {
+          "name" : "tenantId",
+          "in" : "path",
+          "description" : "The unique identifier of the Tenant",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "name" : "userId",
+          "in" : "path",
+          "description" : "The unique identifier of the User",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "name" : "attributeType",
+          "in" : "query",
+          "description" : "The data related to user 'static' attributes",
+          "required" : true,
+          "type" : "string"
+        } ],
+        "responses" : {
+          "201" : {
+            "description" : "User attributes is successfully created/updated."
+          },
+          "400" : {
+            "description" : "Invalid input."
+          },
+          "404" : {
+            "description" : "User does not exist at Address Book Server."
+          },
+          "500" : {
+            "description" : "Internal server error on synchronizing data, causes could be Address Book Synchronization is disabled, operation timeout, general error, etc."
+          },
+          "503" : {
+            "description" : "The server is currently unable to handle the request due to a temporary overloading, please try again later."
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ "users" ],
+        "summary" : "Delete user attributes",
+        "description" : "This deletes user attributes referenced by tenantId and userId.",
+        "operationId" : "deleteUserAttributes",
+        "produces" : [ "application/json" ],
+        "parameters" : [ {
+          "name" : "tenantId",
+          "in" : "path",
+          "description" : "The unique identifier of the Tenant",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "name" : "userId",
+          "in" : "path",
+          "description" : "The unique identifier of the User",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "name" : "attributeType",
+          "in" : "query",
+          "description" : "The data related to user 'static' attributes",
+          "required" : true,
+          "type" : "string"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "User attributes is successfully deleted."
+          },
+          "400" : {
+            "description" : "Invalid input."
+          },
+          "500" : {
+            "description" : "Internal server error on synchronizing data, causes could be Address Book Synchronization is disabled, operation timeout, general error, etc."
+          },
+          "503" : {
+            "description" : "The server is currently unable to handle the request due to a temporary overloading, please try again later."
+          }
+        }
+      }
+    },
+    "/absSync/users/{tenantId}/{userId}/lists" : {
+      "get" : {
+        "tags" : [ "users" ],
+        "summary" : "Get all lists of the user",
+        "description" : "This gets all lists of user referenced by tenantId and userid.",
+        "operationId" : "getUserLists",
+        "produces" : [ "application/json" ],
+        "parameters" : [ {
+          "name" : "tenantId",
+          "in" : "path",
+          "description" : "The unique identifier of the Tenant",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "name" : "userId",
+          "in" : "path",
+          "description" : "The unique identifier of the User",
+          "required" : true,
+          "type" : "string"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Lists of user got successfully."
+          },
+          "400" : {
+            "description" : "Invalid input."
+          },
+          "404" : {
+            "description" : "User does not exist at Address Book Server."
+          },
+          "500" : {
+            "description" : "Internal server error on synchronizing data, causes could be Address Book Synchronization is disabled, operation timeout, general error, etc."
+          },
+          "503" : {
+            "description" : "The server is currently unable to handle the request due to a temporary overloading, please try again later."
+          }
+        }
+      }
+    }
+  },
+  "definitions" : {
+    "ListData" : {
+      "type" : "object",
+      "required" : [ "attributes", "category", "type" ],
+      "properties" : {
+        "type" : {
+          "type" : "string",
+          "example" : "static"
+        },
+        "category" : {
+          "type" : "string",
+          "example" : "'contact', 'chat' or 'broadcast'"
+        },
+        "attributes" : {
+          "type" : "object",
+          "additionalProperties" : {
+            "type" : "string"
+          }
+        }
+      }
+    },
+    "ListID" : {
+      "type" : "object",
+      "properties" : {
+        "ecoId" : {
+          "type" : "string"
+        },
+        "listId" : {
+          "type" : "string"
+        }
+      }
+    },
+    "UserAffiliations" : {
+      "type" : "object",
+      "properties" : {
+        "contactListsMember" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/ListID"
+          }
+        },
+        "contactListsAccessor" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/ListID"
+          }
+        },
+        "chatGroupsMember" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/ListID"
+          }
+        },
+        "broadcastListsMember" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/ListID"
+          }
+        },
+        "broadcastListsSender" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/ListID"
+          }
+        }
+      }
+    },
+    "UserData" : {
+      "type" : "object",
+      "required" : [ "userType" ],
+      "properties" : {
+        "userType" : {
+          "type" : "string",
+          "example" : "'person' or 'robot'"
+        },
+        "staticAttributes" : {
+          "type" : "object",
+          "example" : "'key1':'value1'",
+          "additionalProperties" : {
+            "type" : "string"
+          }
+        }
+      }
+    },
+    "UserID" : {
+      "type" : "object",
+      "properties" : {
+        "userId" : {
+          "type" : "string"
+        },
+        "ecoId" : {
+          "type" : "string"
+        }
+      }
+    }
+  }
+}

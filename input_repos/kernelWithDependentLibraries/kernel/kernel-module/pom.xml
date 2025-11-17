@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<parent>
+		<artifactId>kernel</artifactId>
+		<groupId>com.kobil.ssms</groupId>
+		<version>3.10.0-SNAPSHOT</version>
+	</parent>
+	
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>com.kobil.ssms.kernel</groupId>
+	<artifactId>kernel-module</artifactId>
+	<packaging>pom</packaging>
+
+	<build>
+		<plugins>
+			<plugin>
+				<artifactId>maven-assembly-plugin</artifactId>
+				<configuration>
+					<descriptors>
+						<descriptor>assembly_mif.xml</descriptor>
+					</descriptors>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+
+	<dependencies>
+		<dependency>
+			<groupId>com.kobil.ssms</groupId>
+			<artifactId>${lib_soapclient}</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.kobil.ssms</groupId>
+			<artifactId>${lib_soapclient}</artifactId>
+			<classifier>javadoc</classifier>
+		</dependency>
+		<dependency>
+			<groupId>com.kobil.ssms</groupId>
+			<artifactId>${lib_soapclient}</artifactId>
+			<classifier>sources</classifier>
+		</dependency>
+		<dependency>
+			<groupId>com.kobil.ssms</groupId>
+			<artifactId>lib-kobil-utils</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.kobil.ssms</groupId>
+			<artifactId>lib-kobil-utils</artifactId>
+			<classifier>javadoc</classifier>
+		</dependency>
+		<dependency>
+			<groupId>com.kobil.ssms</groupId>
+			<artifactId>lib-kobil-utils</artifactId>
+			<classifier>sources</classifier>
+		</dependency>
+  		<dependency>
+	    	<groupId>com.kobil.ssms</groupId>
+	    	<artifactId>lib-pam</artifactId>
+  		</dependency>		
+	</dependencies>
+</project>

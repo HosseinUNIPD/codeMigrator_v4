@@ -1,0 +1,59 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<parent>
+		<artifactId>ssms</artifactId>
+		<groupId>com.kobil.ssms</groupId>
+		<version>3.10.0-SNAPSHOT</version>
+	</parent>
+	<modelVersion>4.0.0</modelVersion>
+	<artifactId>lib-codec-iaik</artifactId>
+	<version>MT-1.18.0-SNAPSHOT</version>
+
+	<dependencies>
+		<dependency>
+			<groupId>iaik</groupId>
+			<artifactId>iaik_jce</artifactId>
+			<scope>provided</scope>
+		</dependency>
+	</dependencies>
+
+	<scm>
+		<connection>scm:svn:https://ci.dev.kobil.com/svn/ssms/branches/lib-codec-iaik-mt</connection>
+		<developerConnection>scm:svn:https://ci.dev.kobil.com/svn/ssms/branches/lib-codec-iaik-mt</developerConnection>
+	</scm>
+
+	<build>
+		<plugins>			
+			<!-- JAR plugin: include some test classes as dependency ... -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-jar-plugin</artifactId>
+				<executions>
+					<execution>
+						<phase>package</phase>
+						<goals>
+							<goal>test-jar</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
+				<groupId>org.cyclonedx</groupId>
+				<artifactId>cyclonedx-maven-plugin</artifactId>
+				<executions>
+					<execution>
+						<phase>package</phase>
+						<goals>
+							<goal>makeAggregateBom</goal>
+						</goals>
+					</execution>
+				</executions>
+
+				<configuration>
+					<projectType>library</projectType>
+					<includeTestScope>false</includeTestScope>
+				</configuration>
+			</plugin>
+
+		</plugins>
+	</build>
+</project>

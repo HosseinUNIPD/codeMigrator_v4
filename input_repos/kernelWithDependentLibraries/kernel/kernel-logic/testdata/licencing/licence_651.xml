@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><licence xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="651" xsi:noNamespaceSchemaLocation="license.xsd">
+	<licenceInfo><customer><issuerdn>CN=KOBIL SSMS Root CA, O=KOBIL Systems, C=DE</issuerdn><issuerserial>201701181638025337799385</issuerserial></customer></licenceInfo>
+	
+	<products>
+		<product id="ssms">
+		<components>
+			<component expiresOn="2023-01-31" id="kernel">
+				<restriction id="maxPortals">4</restriction>
+			</component>
+	
+			<component expiresOn="2023-01-31" id="svm">  
+			</component>
+				
+			<component expiresOn="2023-01-31" id="asm">  
+				<restriction id="maxDevices">50</restriction>
+				<restriction id="transactionQueue">2</restriction>    
+ 			</component>
+
+			<component expiresOn="2023-01-31" id="secovid">
+				<restriction id="maxTokens">10</restriction>    
+			</component>
+				
+			<component expiresOn="2023-01-31" id="pam">
+			</component>						
+			</components>
+		</product>
+	</products>
+<Signature xmlns="http://www.w3.org/2000/09/xmldsig#"><SignedInfo><CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/><SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha512"/><Reference URI=""><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/><Transform Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/></Transforms><DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha512"/><DigestValue>KKRBgAj5t2TxfF5VyCcrKIqbdnwWtn2jRan0WkPul1S7ITDxDbzPkQQLOj5usZpbnosQDMHa7zH/
+izZqwHJahQ==</DigestValue></Reference></SignedInfo><SignatureValue>yKak9OOHfYEi3UbAhvLVv0WxgngArnVJCXiUWI3+RRNvoiR8SeAOzyRTAFGAQA3is2trLRw1yETU
+fYERk+ex1EMZdOoVKb6WyeWSZP+z9juj4S9FTwrDpRPCLZVjmtSh9/Xhlv8HxaeudQL7LKPgFfAs
+sqW3jpn2wnhV47fYQifY29SA9YqqBM7VTrpyEyY+gBJMX4u6atYrDy3ZhZUH+qMDbDg3FOt2UxWm
+FPnf0SkfLpcQWUoP5/VcjMIO1IehbwLICJVTa+iBZQRK+XAimtzrOJ/MoucRbY08dX8RAGY3DeAf
+Zuu0u26owhCtUCCFo9Gj+pXd0xFg4DxqzPn7Og==</SignatureValue></Signature></licence>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><licence xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="6" xsi:noNamespaceSchemaLocation="license.xsd">
+	<licenceInfo><customer><issuerdn>CN=KOBIL SSMS Root CA, O=KOBIL Systems, C=DE</issuerdn><issuerserial>201010060953540260263857</issuerserial></customer></licenceInfo>
+	<products>
+		<product id="ssms">
+			<components>
+
+				<component expiresOn="2011-12-31" id="som">
+					<restriction id="assignedTokens">100</restriction>    
+				</component>
+				
+				
+				<component expiresOn="2011-12-31" id="um">  
+					<restriction id="maxDevices">100</restriction>   
+				</component>
+				
+				
+			</components>
+		</product>
+	</products>
+<Signature xmlns="http://www.w3.org/2000/09/xmldsig#"><SignedInfo><CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/><SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha512"/><Reference URI=""><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/><Transform Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/></Transforms><DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha512"/><DigestValue>PjoojUbjKvrmQtuE3zH7NLbOkc56MsGW2d5F4XQDUgVNNxj8lCZqpLHq6halGA8nzzeNAlkXegKF
+Exy3O2t3iw==</DigestValue></Reference></SignedInfo><SignatureValue>NNYQ5tTmVLepUZ28WTU95Lk9YAZNEd12LruPDl8LlpFFvyjtCjg/TmLsMMvEvHkuAqQliDQg0skd
+PLk69M1R6gL0yU0qRVoO8MTOahyGjJpT3QKG2oeCtsBxRBYH/ZWNHsUp6s3M4TNj6EteGwRD8qlH
+U14HXm+7qOmU8JGoAXoJKoro3+Uy9Fcy6oBnoONfmxYtJNW0VUP86yqTr9e/CUd9lnzMfwAN5b7e
+/BhFpMkznTemW86toQHG1HmLsnqgBouR685Xronc1zw8eLsoU+RdolPbs/2WYHCaFjxGRvYo+HmJ
+gUQzd61AWPR/X1MweGqgHKQ70czXVm+X2FAZbg==</SignatureValue></Signature></licence>

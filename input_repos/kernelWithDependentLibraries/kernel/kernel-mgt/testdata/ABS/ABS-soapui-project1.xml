@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:soapui-project id="baafd652-b61d-4eb9-aeef-2629e0058338" activeEnvironment="Default" name="REST Project 2" resourceRoot="" soapui-version="5.2.1" xmlns:con="http://eviware.com/soapui/config"><con:settings/><con:interface xsi:type="con:RestService" id="3d9fcd34-ec61-4698-ab5a-f8be4b02e420" wadlVersion="http://wadl.dev.java.net/2009/02" name="https://localhost:8443" type="rest" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings/><con:definitionCache/><con:endpoints><con:endpoint>https://localhost:8443</con:endpoint></con:endpoints><con:resource name="User1" path="/ssms-gui/rest/absSync/users/master/user1" id="4f768f01-ae18-47d7-9ae2-595e193e9ca3"><con:settings/><con:parameters/><con:method name="User1" id="468ab2b0-d871-4dc5-a473-beb3c227988d" method="PUT"><con:settings/><con:parameters/><con:representation type="REQUEST"><con:mediaType>application/json</con:mediaType><con:params/></con:representation><con:representation type="RESPONSE"><con:mediaType xsi:nil="true"/><con:status>201</con:status><con:params/><con:element>data</con:element></con:representation><con:representation type="FAULT"><con:mediaType>application/json</con:mediaType><con:status>400</con:status><con:params/><con:element xmlns:att="https://localhost/ssms-gui/rest/absSync/users/master/user1/attributes">att:Fault</con:element></con:representation><con:representation type="RESPONSE"><con:mediaType xsi:nil="true"/><con:status>201</con:status><con:params/><con:element>data</con:element></con:representation><con:request name="Request 1" id="55224e8b-1ee9-4b9a-99d1-97cd9489b7aa" mediaType="application/json" postQueryString="false"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:endpoint>https://localhost:8443</con:endpoint><con:request>{"userType":"person"}</con:request><con:originalUri>https://localhost/ssms-gui/rest/absSync/users/master/user1/attributes</con:originalUri><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/><con:parameterOrder/></con:request></con:method></con:resource><con:resource name="attributes" path="/ssms-gui/rest/absSync/users/master/user1/attributes" id="d9edaf08-d3f5-43f0-ada8-d44b63ad41e3"><con:settings/><con:parameters><con:parameter><con:name>attributeType</con:name><con:value>static</con:value><con:style>QUERY</con:style><con:default>static</con:default></con:parameter></con:parameters><con:method name="Method 1" id="d01eb09d-33c9-4bc1-a0a1-db4bffd181b8" method="PUT"><con:settings/><con:parameters/><con:request name="Request 1" id="b9c9d6ad-35bd-4c1f-ab71-efd4e2483e86" mediaType="application/json" postQueryString="false"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:endpoint>https://localhost:8443</con:endpoint><con:request>{"firstName":"abc",
+"lastName":"pqr",
+"address":"xyz",
+"phone":"123324455435"}</con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:request></con:method></con:resource><con:resource name="affiliations" path="/ssms-gui/rest/absSync/users/master/user1/affiliations" id="fd3a88fa-398f-4ad3-9df4-be440c19b82e"><con:settings/><con:parameters/><con:method name="Method 1" id="b4236631-2fae-4a42-870f-e4f213d051c6" method="PUT"><con:settings/><con:parameters/><con:representation type="RESPONSE"><con:mediaType xsi:nil="true"/><con:status>201</con:status><con:params/><con:element>data</con:element></con:representation><con:representation type="REQUEST"><con:mediaType>application/json</con:mediaType><con:params/></con:representation><con:request name="Request 1" id="1a2a0304-274d-45b2-94ca-ae6a7e33c50f" mediaType="application/json" postQueryString="false"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:endpoint>https://localhost:8443</con:endpoint><con:request>{
+  "contactListsMember": [
+    {
+      "listId": "9b197e00-7bbd-4df9-a674-1c90992f15d5",
+      "ecoId": "KOBIL"
+    }
+  ],
+  "contactListsAccessor": [
+    {
+      "listId": "9b197e00-7bbd-4df9-a674-1c90992f15d5",
+      "ecoId": "KOBIL"
+    }
+  ],
+  "chatGroupsMember": [
+    {
+      "listId": "9b197e00-7bbd-4df9-a674-1c90992f15d5",
+      "ecoId": "KOBIL"
+    }
+  ],
+  "broadcastListsMember": [
+    {
+      "listId": "9b197e00-7bbd-4df9-a674-1c90992f15d5",
+      "ecoId": "KOBIL"
+    }
+  ],
+  "broadcastListsSender": [
+    {
+      "listId": "9b197e00-7bbd-4df9-a674-1c90992f15d5",
+      "ecoId": "KOBIL"
+    }
+  ]
+}</con:request><con:originalUri>https://localhost/ssms-gui/rest/absSync/users/master/user1/affiliations</con:originalUri><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:request></con:method></con:resource></con:interface><con:properties/><con:wssContainer/><con:oAuth2ProfileContainer/></con:soapui-project>

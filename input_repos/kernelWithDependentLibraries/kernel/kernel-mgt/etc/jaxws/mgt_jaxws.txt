@@ -1,0 +1,1 @@
+<endpoint name="KernelManagementWs" implementation="com.kobil.ssms.kernel.presentation.b2b.KernelManagementWs" url-pattern="/soap/mgt/kernel/KernelManagementWs"/>

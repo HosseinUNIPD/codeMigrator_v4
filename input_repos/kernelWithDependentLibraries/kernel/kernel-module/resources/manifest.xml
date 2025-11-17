@@ -1,0 +1,34 @@
+<moduleManifest>
+	<moduleId>${project.parent.artifactId}</moduleId>
+	<name>${project.parent.name}</name>
+	<description>${project.parent.description}</description>
+	<version>${project.version}</version>
+	<fileFormatVersion>${ssms.mif.fileFormatVersion}</fileFormatVersion>
+	<svnVersion>${buildNumber}</svnVersion>
+
+	<database>
+		<type>MYSQL</type>
+		<version>${db.version.mysql}</version>
+	</database>
+	<database>
+		<type>MSSQL</type>
+		<version>${db.version.mssql}</version>
+	</database>
+	<database>
+		<type>ORACLE</type>
+		<version>${db.version.oracle}</version>
+	</database>
+	<database>
+		<type>POSTGRESQL</type>
+		<version>${db.version.postgresql}</version>
+	</database>
+
+	<!-- <dependencies> -->
+	<!-- <moduleId></moduleId> -->
+	<!-- <version></version> -->
+	<!-- </dependencies> -->
+	<!-- <incompatibilities> -->
+	<!-- <moduleId></moduleId> -->
+	<!-- <version></version> -->
+	<!-- </incompatibilities> -->
+</moduleManifest>

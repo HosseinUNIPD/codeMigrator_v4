@@ -1,0 +1,34 @@
+# Release Notes
+
+| Title | Release date | Release overview | SSMS Configuration |
+| --- | --- | --- | --- |
+| [Release Notes SSMS 3.9.250808](/confluence/display/SSMS/Release+Notes+SSMS+3.9.250808) | 08.08.2025 | *   Installer<br>*   ssms-svc image<br>*   ssms-mgt image<br>*   ssms-cu image | 3.9.250808 |
+| [Release Notes SSMS 3.7.250731](/confluence/display/SSMS/Release+Notes+SSMS+3.7.250731) | 31.07.2025 | *   Installer<br>*   ssms-svc image<br>*   ssms-mgt image<br>*   ssms-cu image<br>*   gossiprouter image | 3.7.250731 |
+| [Release Notes SSMS 3.7.250708](/confluence/display/SSMS/Release+Notes+SSMS+3.7.250708) | 08.07.2025 | *   Installer<br>*   ssms-svc image<br>*   ssms-mgt image<br>*   ssms-cu image<br>*   gossiprouter image | 3.7.250708 |
+| [Release Notes SSMS 3.9.250514](/confluence/display/SSMS/Release+Notes+SSMS+3.9.250514) | 14.05.2025 | *   Installer<br>*   ssms-svc image<br>*   ssms-mgt image<br>*   ssms-cu image | 3.9.250514 |
+| [Release Notes SSMS 3.9.250221](/confluence/display/SSMS/Release+Notes+SSMS+3.9.250221) | 21.02.2025 | *   Installer<br>*   ssms-svc image<br>*   ssms-mgt image<br>*   ssms-cu image | 3.9.250221 |
+| [Release Notes SSMS 3.7.250430](/confluence/display/SSMS/Release+Notes+SSMS+3.7.250430) | 30.04.2025 | *   Installer<br>*   ssms-svc image<br>*   ssms-mgt image<br>*   ssms-cu image<br>*   gossiprouter image | 3.7.250430 |
+| [Release Notes SSMS 3.8.250207](/confluence/display/SSMS/Release+Notes+SSMS+3.8.250207) | 07.02.2025 | *   Installer<br>*   ssms-svc image<br>*   ssms-mgt image<br>*   ssms-cu image<br>*   gossiprouter image | 3.8.250207 |
+| [Release Notes SSMS 3.7.250131](/confluence/display/SSMS/Release+Notes+SSMS+3.7.250131) | 31.01.2025 | *   Installer<br>*   ssms-svc image<br>*   ssms-mgt image<br>*   ssms-cu image<br>*   gossiprouter image | 3.7.250131 |
+| [Release Notes SSMS 3.8.241108](/confluence/display/SSMS/Release+Notes+SSMS+3.8.241108) | 08.11.2024 | *   Installer<br>*   ssms-svc image<br>*   ssms-mgt image<br>*   ssms-cu image<br>*   gossiprouter image | 3.8.241108 |
+| [Release Notes SSMS 3.7.241101](/confluence/display/SSMS/Release+Notes+SSMS+3.7.241101) | 01.11.2024 | *   Installer<br>*   ssms-svc image<br>*   ssms-mgt image<br>*   ssms-cu image<br>*   gossiprouter image | 3.7.241101 |
+| [Release Notes SSMS 3.8.240830](/confluence/display/SSMS/Release+Notes+SSMS+3.8.240830) | 30.08.2024 | *   Installer<br>*   ssms-svc image<br>*   ssms-mgt image<br>*   ssms-cu image<br>*   gossiprouter image | 3.8.240830 |
+| [Release Notes SSMS 3.7.240815](/confluence/display/SSMS/Release+Notes+SSMS+3.7.240815) | 15.08.2024 | *   Installer<br>*   ssms-svc image<br>*   ssms-mgt image<br>*   ssms-cu image<br>*   gossiprouter image | 3.7.240815 |
+| [Release Notes SSMS 3.7.240605](/confluence/display/SSMS/Release+Notes+SSMS+3.7.240605) | 05.06.2024 | *   Installer<br>*   ssms-svc image<br>*   ssms-mgt image<br>*   ssms-cu image<br>*   gossiprouter image | 3.7.240605 |
+| [Release Notes SSMS 3.8.240621](/confluence/display/SSMS/Release+Notes+SSMS+3.8.240621) | 21.06.2024 | *   Installer<br>*   ssms-svc image<br>*   ssms-mgt image<br>*   ssms-cu image<br>*   gossiprouter image | 3.8.240621 |
+| [Release Notes SSMS 3.8.240508](/confluence/display/SSMS/Release+Notes+SSMS+3.8.240508) | 08.05.2024 | *   Installer<br>*   ssms-svc image<br>*   ssms-mgt image<br>*   ssms-cu image<br>*   gossiprouter image | 3.8.240508 |
+| [Release Notes SSMS 3.7.240503](/confluence/display/SSMS/Release+Notes+SSMS+3.7.240503) | 03.05.2024 | *   Installer<br>*   ssms-svc image<br>*   ssms-mgt image<br>*   ssms-cu image<br>*   gossiprouter image | 3.7.240503 |
+| [Release Notes SSMS 3.8.240126](/confluence/display/SSMS/Release+Notes+SSMS+3.8.240126) | 26.01.2024 | *   Installer<br>*   ssms-svc image<br>*   ssms-mgt image<br>*   ssms-cu image<br>*   gossiprouter image | 3.8.240126 |
+| [Release Notes SSMS 3.7.230831](/confluence/display/SSMS/Release+Notes+SSMS+3.7.230831) | 31.08.2023 | *   Installer<br>*   ssms-svc image<br>*   ssms-mgt  image<br>*   ssms-cu image<br>*   gossiprouter image | 3.7.230831 |
+| [Release Notes SSMS 3.7.231218](/confluence/display/SSMS/Release+Notes+SSMS+3.7.231218) | 18.12.2023 | *   Installer<br>*   ssms-svc image<br>*   ssms-mgt image<br>*   ssms-cu image<br>*   gossiprouter image | 3.7.231218 |
+| [Release Notes SSMS 3.8.240328](/confluence/display/SSMS/Release+Notes+SSMS+3.8.240328) | 28.03.2024 | *   Installer<br>*   ssms-svc image<br>*   ssms-mgt image<br>*   ssms-cu image<br>*   gossiprouter image | 3.8.240328 |
+| [Release Notes SSMS 3.7.240315](/confluence/display/SSMS/Release+Notes+SSMS+3.7.240315) | 15.03.2024 | *   Installer<br>*   ssms-svc image<br>*   ssms-mgt image<br>*   ssms-cu image<br>*   gossiprouter image | 3.7.240315 |
+| [Release Notes SSMS 3.8.231124](/confluence/display/SSMS/Release+Notes+SSMS+3.8.231124) | 24.11.2023 | *   Installer<br>*   ssms-svc image<br>*   ssms-mgt image<br>*   ssms-cu image<br>*   gossiprouter image | 3.8.231124 |
+| [Release Notes SSMS 3.7.230510](/confluence/display/SSMS/Release+Notes+SSMS+3.7.230510) | 10.05.2023 | *   Installer<br>*   ssms-svc image<br>*   ssms-mgt  image<br>*   ssms-cu image<br>*   gossiprouter image | 3.7.230510 |
+| [Release Notes SSMS 3.7.220831](/confluence/display/SSMS/Release+Notes+SSMS+3.7.220831) | 31.08.2022 | *   ssms-svc image<br>*   ssms-mgt  image<br>*   ssms-cu image<br>*   gossiprouter image<br>*   ssms installer | 3.7.220831 |
+| [Release Notes SSMS 3.7.220912](/confluence/display/SSMS/Release+Notes+SSMS+3.7.220912) | 12.09.2022 | *   ssms-svc image<br>*   ssms-mgt  image<br>*   ssms-cu image<br>*   gossiprouter image | 3.7.220912 |
+| [Release Notes SSMS 3.7.221011](/confluence/display/SSMS/Release+Notes+SSMS+3.7.221011) | 11.10.2022 | *   ssms-svc image<br>*   ssms-mgt  image<br>*   ssms-cu image<br>*   gossiprouter image | 3.7.221011 |
+| [Release Notes SSMS 3.7.221031](/confluence/display/SSMS/Release+Notes+SSMS+3.7.221031) | 3110.2022 | *   ssms-svc image<br>*   ssms-mgt  image<br>*   ssms-cu image<br>*   gossiprouter image | 3.7.221031 |
+| [Release Notes SSMS 3.7.221104](/confluence/display/SSMS/Release+Notes+SSMS+3.7.221104) | 04.11.2022 | *   ssms-svc image<br>*   ssms-mgt  image<br>*   ssms-cu image<br>*   gossiprouter image | 3.7.221104 |
+| [Release Notes SSMS 3.7.230116](/confluence/display/SSMS/Release+Notes+SSMS+3.7.230116) | 16.01.2023 | *   Installer<br>*   ssms-svc image<br>*   ssms-mgt  image<br>*   ssms-cu image<br>*   gossiprouter image | 3.7.230116 |
+| [Release Notes SSMS 3.7.220817](/confluence/display/SSMS/Release+Notes+SSMS+3.7.220817) | 18.08.2022 | *   ssms-svc image<br>*   ssms-mgt  image<br>*   ssms-cu image<br>*   gossiprouter image | 3.7.220817 |

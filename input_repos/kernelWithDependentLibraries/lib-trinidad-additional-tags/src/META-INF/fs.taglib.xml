@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<facelet-taglib xmlns="http://java.sun.com/xml/ns/javaee"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-facelettaglibrary_2_0.xsd"
+	version="2.0">
+	<namespace>http://www.flexsecure.de/</namespace>
+	<tag>
+		<tag-name>nbsp</tag-name>
+		<source>facelet/nbsp.xhtml</source>
+	</tag>
+	<tag>
+		<tag-name>copyright</tag-name>
+		<source>facelet/copyright.xhtml</source>
+	</tag>
+	<tag>
+		<tag-name>severityMessageBox</tag-name>
+		<component>
+			<component-type>severityMessageBox</component-type>
+			<renderer-type>severityMessageBox.renderer</renderer-type>
+		</component>
+		<!-- <source>facelet/severitymessagebox.xhtml</source> -->
+		<!-- 
+		<handler-class>org.apache.myfaces.trinidadinternal.facelets.SetActionListenerTag</handler-class>
+		 -->
+		 <!-- 
+		<handler-class>de.flexsecure.myfaces.trinidad.facelets.tags.SeverityMessageBox</handler-class>
+		 -->
+		<attribute>
+			<name>severity</name>
+			<required>true</required>
+		</attribute>
+		<attribute>
+			<name>color</name>
+			<required>true</required>
+		</attribute>
+        <attribute>
+            <name>escape</name>
+            <required>false</required>
+        </attribute>
+	</tag>
+</facelet-taglib>

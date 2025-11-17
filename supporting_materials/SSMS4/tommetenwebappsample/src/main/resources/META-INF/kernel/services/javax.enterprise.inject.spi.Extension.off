@@ -1,0 +1,2 @@
+com.kobil.ssms.kernel.logic.modules.RegisterModulesExtension
+com.kobil.ssms.kernel.logic.jpa.PersistenceContextExtension

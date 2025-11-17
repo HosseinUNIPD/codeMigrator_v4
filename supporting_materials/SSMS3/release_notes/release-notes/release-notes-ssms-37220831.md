@@ -1,0 +1,114 @@
+# Release Notes SSMS 3.7.220831
+
+|     |     |
+| --- | --- |
+| SSMS Configuration | 3.7.220831 |
+| Release date | 31.08.2022 |
+| Release overview | *   ssms-svc image<br>*   ssms-mgt  image<br>*   ssms-cu image<br>*   gossiprouter image<br>*   ssms installer |
+
+# Summary
+
+This is a patch update to SSMS 3.7.220712. Please refer to Release notes section for what has been changed to the ssms-charts.
+
+# Configuration
+
+**Previous configuration: [Release Notes SSMS 3.7.220817](https://documentation.kobil.com/confluence/pages/viewpage.action?pageId=109216350)**
+
+## Docker-based installation
+
+| Component | Tag | Image Hash | Changed |
+| --- | --- | --- | --- |
+| ssms-mgt image | **kobilsystems.azurecr.io/ssms/mgt:3.7.6** | ```<br>sha256:12c2d0cfb8ea396b217a1c72e34572fcd95be9b8a8c2363603eee9e0cf1a39ce<br>``` | ![_tick_](./attachments/_tick_.svg){:height="16px" width="16px"} |
+| ssms-svc image | **kobilsystems.azurecr.io/ssms/svc:3.7.6** | ```<br>sha256:1b2a2891a55efb4cc22089ccead5b7a0032ef8650f7a5f99ae682dabf728a331<br>``` | ![_tick_](./attachments/_tick_.svg){:height="16px" width="16px"} |
+| ssms-cu image | **kobilsystems.azurecr.io/ssms/cu:3.7.6** | ```<br>sha256:4bc66c48aa4650c99890e447cf7544c4f4069ddc7544045fb3ca32daf665828d<br>``` | ![_tick_](./attachments/_tick_.svg){:height="16px" width="16px"} |
+| gossiprouter image | **kobilsystems.azurecr.io/ssms/gossip:4.2.25** | ```<br>sha256:5ce76ca3db8c570131d1b36bc1cd539bc35b06ae38ae58cbcc27d80b43580910<br>``` | ![_tick_](./attachments/_tick_.svg){:height="16px" width="16px"} |
+
+## Installer-based installation
+
+| Component | Current version |     | Changed |
+| --- | --- | --- | --- |
+| ssms-installer | **3.7.4** |     | ![_tick_](./attachments/_tick_.svg){:height="16px" width="16px"} |
+| Tools |     |     |     |
+| ssms-app-configuration | **3.7.5** |     | ![_tick_](./attachments/_tick_.svg){:height="16px" width="16px"} |
+| ssms-app-dbmigration | **3.7.1 **  |     | ![_tick_](./attachments/_tick_.svg){:height="16px" width="16px"} |
+| Modules |     |     |     |
+|     | Version in installer | Latest version  | Changed |
+| kernel | **3.7.4** | 3.7.4 | ![_tick_](./attachments/_tick_.svg){:height="16px" width="16px"} |
+| svm | **3.7.1** | 3.7.1 | ![_tick_](./attachments/_tick_.svg){:height="16px" width="16px"} |
+| asm | **3.7.4** | 3.7.4 | ![_tick_](./attachments/_tick_.svg){:height="16px" width="16px"} |
+| pam | 3.7.0 | 3.7.0 |     |
+| secovid | 3.7.0 | 3.7.0 |     |
+| som | 3.7.0 | 3.7.0 |     |
+
+# Required Environment 
+
+## Operating System
+
+|     |     |
+| --- | --- |
+| Kubernetes |     |
+| Open Shift |     |
+| Linux | *   Redhat Enterprise Linux 7.9 - 64 Bit<br>*   Redhat Enterprise Linux 8.4 - 64 Bit |
+| Windows | *   Microsoft Server 2019 - 64 Bit<br>*   Microsoft Server 2016 - 64 Bit |
+
+## Relational Database Management System
+
+|     |     |
+| --- | --- |
+| Oracle | *   Oracle 19c - compatibility mode 19.0.0  <br>*   Oracle 12c Release 2 - compatibility mode 12.2.0 |
+| MySQL | *   MySQL 5.7<br>*   MySQL 8.0 |
+| MS SQL Server | *   Microsoft SQL-Server 2016<br>*   Microsoft SQL-Server 2019 |
+| PostgreSQL | *   postgreSQL 13.4 |
+
+# Pre-update steps
+
+| Key | Summary | Release Note |
+| --- | --- | --- |
+| [MUL-2155](https://documentation.kobil.com/jira/browse/MUL-2155?src=confmacro) | [Security fix to avoid technical details from beeing leaked in error message](https://documentation.kobil.com/jira/browse/MUL-2155?src=confmacro) | Certain error situations will lead to that SSMS shows stack traces (not including SSMS code places) and tomcat version identifier together with the error message. This has been fixed by adding a valve provided by Tomcat developers. <br><br>**Please note** that respective change will not be applied to server.xml.template automatically in an update, so that custom changes are not silently overwritten. The following Valve definition needs to be put in the Host-Section of the file  server.xml.template.<br><br>```<br><Host ...><br>    <Valve className="org.apache.catalina.valves.ErrorReportValve" showReport="false" showServerInfo="false" /><br></Host><br> <br>```<br><br>*   If you are updating an Installer-based deployment, respective change needs to be done on all nodes. You can find default server.xml.template file at the following location: ${SSMS\_INSTALL\_DIR}/templates/configutil/server.xml.template  <br>    The change will be applied with next deployment being done in SSMS-App-Configuration.<br>*   If you are updating a dockerized environment, please edit / create a configmap for server.xml.template, as described README.md of the ssms-charts. |
+| [MUL-2190](https://documentation.kobil.com/jira/browse/MUL-2190?src=confmacro) | [Breaking change in MSSQL driver 10.2.0.jre8](https://documentation.kobil.com/jira/browse/MUL-2190?src=confmacro) | SSMS has been updated to use MS-SQL driver 10.2.0.jre8. However, this driver enables TLS protection of database connections by default. <br><br>**Please take note of the following**<br><br>*   If you are conducting a fresh installation of SSMS, SSMS Configuration utility disables TLS encryption by default to stay backwards compatibile with previous releases. Please remove (or set to true) the setting "encrypt=false" in Database Configuration -> Additional URL Parameters, if you want to use encryption.<br>*   If you are updating an existing SSMS and TLS was *not* configured for accessing MS SQL Server, you either have to put the setting "encrypt=false" in Database Configuration -> Additional URL Parameters, *or* you have to configure TLS as described in MS SQL Server product documentation (e.g., [https://docs.microsoft.com/de-de/sql/connect/jdbc/connecting-with-ssl-encryption?view=sql-server-ver15](https://docs.microsoft.com/de-de/sql/connect/jdbc/connecting-with-ssl-encryption?view=sql-server-ver15)) <br><br>Please note that you can turn off hostname verification of MS SQL Server certificates by adding the option trustServerCertificate=true. |
+
+[2 issues](https://documentation.kobil.com/jira/secure/IssueNavigator.jspa?reset=true&jqlQuery=project%3DMUL+and+issueType+in+%28story%2Cbug%29+and+fixVersion%3D%22SSMS-3.7.220831%22+AND+labels+%3D%22preUpgrade%22+order+by+key+asc+++++++++++++++&src=confmacro)
+
+# Features / Changes
+
+| Key | Summary | Release Note |
+| --- | --- | --- |
+| [MUL-2135](https://documentation.kobil.com/jira/browse/MUL-2135?src=confmacro) | [Updated db-migration to support SSMS-2.12.8](https://documentation.kobil.com/jira/browse/MUL-2135?src=confmacro) | ssms-app-dbmigration has been adjusted to support database migrations from SSMS-2.12.8 for Oracle, MySQL, and MS-SQL-Server.  |
+
+[1 issue](https://documentation.kobil.com/jira/secure/IssueNavigator.jspa?reset=true&jqlQuery=project%3DMUL+and+issueType%3Dstory+and+fixVersion%3D%22SSMS-3.7.220831%22+AND+NOT+%22Release+Note%22+%7E+%22DEV-internal%22+order+by+key+asc++++++++++++&src=confmacro)
+
+# Known Issues
+
+| Key | Summary | Release Note |
+| --- | --- | --- |
+| [MUL-2194](https://documentation.kobil.com/jira/browse/MUL-2194?src=confmacro) | [Use new ubi-micro based images for dockerized SSMS](https://documentation.kobil.com/jira/browse/MUL-2194?src=confmacro) | Images are now built on ubi-micro images to avoid potentially risky linux commands like awk, head, tail, or curl. |
+| [MUL-2081](https://documentation.kobil.com/jira/browse/MUL-2081?src=confmacro) | [Simple search doesn't work in audit view](https://documentation.kobil.com/jira/browse/MUL-2081?src=confmacro) | While KERNEL Auditing view is showing display names of modules, which the simple search will not accept as search criteria. Please use module ID for searches instead. |
+| [MUL-1946](https://documentation.kobil.com/jira/browse/MUL-1946?src=confmacro) | [Requirements to LOB handling for ORACLE database migration](https://documentation.kobil.com/jira/browse/MUL-1946?src=confmacro) |  This issue only affects migrations on Oracle Database. <br><br>Database migration scripts for Oracle Database of SSMS 2.12 and higher will convert certain LOB types to SECUREFILE LOB type. This requires following:<br><br>*   Please make sure that db\_securefile system parameter is set to PREFERRED. This parameter can be different, when the database system has been migrated from an earlier Oracle DB version like 11g or 12cR1. You can ensure setting with the following command:<br>    <br>    ```<br>    alter system set db_securefile='PREFERRED' scope=both;<br>    ```<br>    <br><br>*   SECUREFILE LOB type requires that targeted tablespace uses Automatic Segment Storage Management (ASSM). Please check that tablespace that contains database objects for SSMS is configured accordingly. You can check with following statement:<br>    <br>    ```<br>    select TABLESPACE_NAME, SEGMENT_SPACE_MANAGEMENT from dba_tablespaces;<br>    ``` |
+| [MUL-1868](https://documentation.kobil.com/jira/browse/MUL-1868?src=confmacro) | [Assign Version-Update - Error are not displayed in red color](https://documentation.kobil.com/jira/browse/MUL-1868?src=confmacro) | Error messages in Assign Version Update dialog are not displayed in red color.  |
+| [MUL-1865](https://documentation.kobil.com/jira/browse/MUL-1865?src=confmacro) | [Disable advanced setting "Enable Operator Credential Authentication" in docker-based installations](https://documentation.kobil.com/jira/browse/MUL-1865?src=confmacro) | SSMS allows operators to authenticate with username and password. This feature can be turned off in SSMS advanced settings. Please make sure to not turn it off in docker-based deployments, as client-certificate based authentication is not supported there. <br><br>### **Workaround for SSMS versions without fix**<br><br>Please make sure to provide proper settings already in deployment parameters. You can revert falsely changed configuration by doing a rolling re-deployment to your cluster.  |
+
+[5 issues](https://documentation.kobil.com/jira/secure/IssueNavigator.jspa?reset=true&jqlQuery=project%3DMUL+and+issueType%3Dbug+and+affectedVersion+in+%28%22SSMS-3.0.0%22%2C+%22SSMS-3.0.1%22%2C%22SSMS-3.1.1%22%2C%22SSMS-3.1.2%22%2C%22SSMS-3.2.0%22%2C%22SSMS-3.2.1%22%2C%22SSMS-3.3.0%22%2C%22SSMS-3.4.0%22%2C%22SSMS-3.4.1%22%2C%22SSMS-3.5.0%22%2C%22SSMS-3.5.1%22%2C%22SSMS-3.5.2%22%2C+%22SSMS-3.5.210920%22%2C+%22SSMS-3.5.211117%22%2C+%22SSMS-3.5.211126%22%2C+%22SSMS-3.6.211130%22%2C+%22SSMS-3.6.211222%22%2C+%22SSMS-3.6.220413%22%2C+%22SSMS-3.6.220419%22%2C%22SSMS-3.7.220425%22%2C%22SSMS-3.7.220510%22%2C%22SSMS-3.7.220607%22%2C%22SSMS-3.7.220712%22%2C+%22SSMS-3.7.220817%22%2C+%22SSMS-3.7.220831%22%29+AND+%28fixVersion+not+in+%28%22SSMS-3.0.0%22%2C+%22SSMS-3.0.1%22%2C%22SSMS-3.1.1%22%2C%22SSMS-3.1.2%22%2C%22SSMS-3.2.0%22%2C%22SSMS-3.2.1%22%2C%22SSMS-3.3.0%22%2C%22SSMS-3.4.0%22%2C%22SSMS-3.4.1%22%2C%22SSMS-3.5.0%22%2C%22SSMS-3.5.1%22%2C%22SSMS-3.5.2%22%2C%22SSMS-3.5.210920%22%2C+%22SSMS-3.5.211117%22%2C+%22SSMS-3.5.211126%22%2C+%22SSMS-3.6.211130%22%2C+%22SSMS-3.6.211222%22%2C+%22SSMS-3.6.220413%22%2C+%22SSMS-3.6.220419%22%2C%22SSMS-3.7.220425%22%2C%22SSMS-3.7.220510%22%2C%22SSMS-3.7.220607%22%2C%22SSMS-3.7.220712%22%2C+%22SSMS-3.7.220817%22%2C+%22SSMS-3.7.220831%22%29+OR+Resolution+%3D+%22Known+Error%22%29+AND+NOT+%22Release+Note%22+%7E+%22DEV-internal%22+order+by+key+desc++++&src=confmacro)
+
+# Bug Fixes
+
+| Key | Summary | Release Note |
+| --- | --- | --- |
+| [MUL-2106](https://documentation.kobil.com/jira/browse/MUL-2106?src=confmacro) | [Dockerized ssms fails to create ASM-CA in fresh installations](https://documentation.kobil.com/jira/browse/MUL-2106?src=confmacro) | Conducting a fresh installation of SSMS will fail, when database.mgtUser is configured differently to database.adminUser *and* the user has not yet been created or already has sufficient privileges on the database tables in the adminUser's scope. <br><br>The master-cu job tries to access svm\_issuercertificates table *before* the grant scripts have been run that would allow such access and therefore fails. You will see error logs similar to the following:<br><br>```<br>com.kobil.ssms.configuration.exception.ConfigurationUtilityException: Could not generate ASM-CA.<br>        at com.kobil.ssms.configuration.headless.helpers.DeploymentStepHelper.generateAsmCa(DeploymentStepHelper.java:235) ~[ssms-app-configuration.jar:3.7.2-SNAPSHOT]<br>        at com.kobil.ssms.configuration.headless.ConfigurationStep$5.perform(ConfigurationStep.java:250) ~[ssms-app-configuration.jar:3.7.2-SNAPSHOT]<br>        at com.kobil.ssms.configuration.headless.HeadlessStarter.performConfiguration(HeadlessStarter.java:156) ~[ssms-app-configuration.jar:3.7.2-SNAPSHOT]<br>        ...<br>```<br><br>### Workaround<br><br>When you encounter this issue in an SSMS version that has not been fixed yet, you can easily work around the issue with the following procedure:<br><br>1.  Make sure that previously run helm install has terminated.<br>2.  For the first installation, make sure that database.mgtUser is configured in deployment values with the *same* name and password that is used for database.adminUser.   <br>    This will make sure that installing ASM-CA does not fail because of missing privileges. <br>3.  Configure deployment values with the real values for database.mgtUser (and database.svcUser, respectively). <br>4.  Redeploy ( helm-upgrade ) the SSMS.<br>5.  If ssms pods are not restarted automatically by kubernetes, please delete them to trigger pod restart. |
+| [MUL-2138](https://documentation.kobil.com/jira/browse/MUL-2138?src=confmacro) | [Add missing index to asm\_reporting table](https://documentation.kobil.com/jira/browse/MUL-2138?src=confmacro) | A missing index in table asm\_reporting may lead to database contention issues under Oracle DB. This may cause bad performance of the cleanup background task of feature "storage period".<br><br>### Workaround for SSMS versions without fix<br><br>The index can be manually created with the following statement:<br><br>```<br>CREATE INDEX ix_asm_reporting_deviceId ON asm_reporting (deviceId);<br>``` |
+| [MUL-2155](https://documentation.kobil.com/jira/browse/MUL-2155?src=confmacro) | [Security fix to avoid technical details from beeing leaked in error message](https://documentation.kobil.com/jira/browse/MUL-2155?src=confmacro) | Certain error situations will lead to that SSMS shows stack traces (not including SSMS code places) and tomcat version identifier together with the error message. This has been fixed by adding a valve provided by Tomcat developers. <br><br>**Please note** that respective change will not be applied to server.xml.template automatically in an update, so that custom changes are not silently overwritten. The following Valve definition needs to be put in the Host-Section of the file  server.xml.template.<br><br>```<br><Host ...><br>    <Valve className="org.apache.catalina.valves.ErrorReportValve" showReport="false" showServerInfo="false" /><br></Host><br> <br>```<br><br>*   If you are updating an Installer-based deployment, respective change needs to be done on all nodes. You can find default server.xml.template file at the following location: ${SSMS\_INSTALL\_DIR}/templates/configutil/server.xml.template  <br>    The change will be applied with next deployment being done in SSMS-App-Configuration.<br>*   If you are updating a dockerized environment, please edit / create a configmap for server.xml.template, as described README.md of the ssms-charts. |
+| [MUL-2157](https://documentation.kobil.com/jira/browse/MUL-2157?src=confmacro) | [List of merged task for asm-mtt](https://documentation.kobil.com/jira/browse/MUL-2157?src=confmacro) | *   MTT can support tenantId and qrCodeLogin<br>*   When an installable appVersion shall be created we must specify an installer. |
+| [MUL-2160](https://documentation.kobil.com/jira/browse/MUL-2160?src=confmacro) | [Improve error logs when TMS fail](https://documentation.kobil.com/jira/browse/MUL-2160?src=confmacro) | Improved if showing error codes from tomcat source. |
+| [MUL-2166](https://documentation.kobil.com/jira/browse/MUL-2166?src=confmacro) | [Java Update and Tomcat installer](https://documentation.kobil.com/jira/browse/MUL-2166?src=confmacro) | *   Update JRE to 8u342<br>*   Update Tomcat to 9.0.65 to fix CVE-2022-1586 |
+| [MUL-2168](https://documentation.kobil.com/jira/browse/MUL-2168?src=confmacro) | [SsmsTaskManager executes One-Shot-Tasks in separate executor](https://documentation.kobil.com/jira/browse/MUL-2168?src=confmacro) | OneShotTasks run by a new separated executor. If the number of these tasks is greater than the size of the executor pool or they will freeze by any reason, this will not affect any other tasks necessary for the correct functioning of SSMS |
+| [MUL-2169](https://documentation.kobil.com/jira/browse/MUL-2169?src=confmacro) | [Connection to MySQL Server failed](https://documentation.kobil.com/jira/browse/MUL-2169?src=confmacro) | With the update to JRE8\_u341 TLSv1.3 is enabled by default for client roles. This can lead to handshake errors, when connecting to MySQL databases systems that are configured to support TLSv1.3. Consequently, TLSv1.3 is disabled in SSMS by default to avoid issues. Please ensure that TLS outbound connections are tested, when enabling this option. |
+| [MUL-2170](https://documentation.kobil.com/jira/browse/MUL-2170?src=confmacro) | [Set SameSite Flag for Cookie JSESSIONID](https://documentation.kobil.com/jira/browse/MUL-2170?src=confmacro) | The Cookie JSESSIONID is set without SameSite Flag. I.e. WebBrowsers are allowed to send the cookie to other servers than Origin. <br><br>This may allow for Cross-Site request forgery attacks (CSRF).<br><br>SameSite-Flag shall be set to "strict". <br><br>More information can be found here: \[[https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie)\]<br><br>**Be aware that :** The Tomcat configuration will not be overwritten during an SSMS update. The new configuration take only place in case of a new SSMS installation. In case a customer is updating SSMS he must adjust the configuration manually.<br><br>**For Update :** edit SSMS\_INSTALLATION\_PATH/tomcat/conf/context.xml and add below line under <Context> tag as below :  <br>*<Context>*  <br>*<CookieProcessor sameSiteCookies="strict" />* |
+| [MUL-2172](https://documentation.kobil.com/jira/browse/MUL-2172?src=confmacro) | [Extend Content-Security-Policy header with 'frame-ancestors 'self';](https://documentation.kobil.com/jira/browse/MUL-2172?src=confmacro) | To avoid certain clickjacking attacks, policy frame-ancestors has been set the 'self'. |
+| [MUL-2181](https://documentation.kobil.com/jira/browse/MUL-2181?src=confmacro) | [Simple search doesn't work at audit view](https://documentation.kobil.com/jira/browse/MUL-2181?src=confmacro) | The simple search doesn't work for the module display name at view Administration->Audit. This issue is fixed. |
+| [MUL-2182](https://documentation.kobil.com/jira/browse/MUL-2182?src=confmacro) | [SSMS creates a new sessionId in case of a successful login](https://documentation.kobil.com/jira/browse/MUL-2182?src=confmacro) | For security reasons (e.g. prevent Session-Fixation), SSMS now creates a new sessionId after a successful GUI / SOAP login. |
+| [MUL-2183](https://documentation.kobil.com/jira/browse/MUL-2183?src=confmacro) | [Upload of licence file failed with MS-SQL-Server](https://documentation.kobil.com/jira/browse/MUL-2183?src=confmacro) | If the transaction isolation level is set to READ COMMITTED and the READ\_COMMITTED\_SNAPSHOT option is set to OFF the upload of the SSMS licence file does not work because of a lock at the database table 'kernel\_config'. In this case the "CA certificate upload" dialog hangs and never finishes.  |
+| [MUL-2184](https://documentation.kobil.com/jira/browse/MUL-2184?src=confmacro) | [REF-3.7 - Country code for SSL client certificate must support ISO 3166](https://documentation.kobil.com/jira/browse/MUL-2184?src=confmacro) | At the "Create Admin's certificate dialog" it is not possible to choose all expected country codes for the creation of the SSL client certificate (superadmin certificate). This issue is fixed. |
+| [MUL-2185](https://documentation.kobil.com/jira/browse/MUL-2185?src=confmacro) | [Use a stronger encryption algorithm for encryption of view state](https://documentation.kobil.com/jira/browse/MUL-2185?src=confmacro) | SSMS now uses a stronger encryption algorithm (AES/CTR/NoPadding) for encryption of view state.  <br>In addition the algorithm, used to calculate the Message Authentication Code that is added to the view state, is now HmacSHA256. |
+| [MUL-2186](https://documentation.kobil.com/jira/browse/MUL-2186?src=confmacro) | [No warning in case of activating or deactivating Mass Reactivation Configuration that is already in target state](https://documentation.kobil.com/jira/browse/MUL-2186?src=confmacro) | No warning message is shown in case of activating / deactivating an active / deactive Mass Reactivation Configuration. This issue is fixed. |
+| [MUL-2190](https://documentation.kobil.com/jira/browse/MUL-2190?src=confmacro) | [Breaking change in MSSQL driver 10.2.0.jre8](https://documentation.kobil.com/jira/browse/MUL-2190?src=confmacro) | SSMS has been updated to use MS-SQL driver 10.2.0.jre8. However, this driver enables TLS protection of database connections by default. <br><br>**Please take note of the following**<br><br>*   If you are conducting a fresh installation of SSMS, SSMS Configuration utility disables TLS encryption by default to stay backwards compatibile with previous releases. Please remove (or set to true) the setting "encrypt=false" in Database Configuration -> Additional URL Parameters, if you want to use encryption.<br>*   If you are updating an existing SSMS and TLS was *not* configured for accessing MS SQL Server, you either have to put the setting "encrypt=false" in Database Configuration -> Additional URL Parameters, *or* you have to configure TLS as described in MS SQL Server product documentation (e.g., [https://docs.microsoft.com/de-de/sql/connect/jdbc/connecting-with-ssl-encryption?view=sql-server-ver15](https://docs.microsoft.com/de-de/sql/connect/jdbc/connecting-with-ssl-encryption?view=sql-server-ver15)) <br><br>Please note that you can turn off hostname verification of MS SQL Server certificates by adding the option trustServerCertificate=true. |
+
+[17 issues](https://documentation.kobil.com/jira/secure/IssueNavigator.jspa?reset=true&jqlQuery=project%3DMUL+and+issueType%3Dbug+and+fixVersion+in+%28%22SSMS-3.7.220831%22%29++AND+resolution%3D%22Done%22+AND+NOT+%22Release+Note%22+%7E+%22DEV-internal%22+order+by+key+asc+++++++++++++++++++++++++&src=confmacro)

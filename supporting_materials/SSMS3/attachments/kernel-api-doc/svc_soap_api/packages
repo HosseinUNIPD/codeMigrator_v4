@@ -1,0 +1,6 @@
+com.kobil.ssms.kernel.logic.auditing
+com.kobil.ssms.kernel.logic.properties
+com.kobil.ssms.kernel.logic.rest
+com.kobil.ssms.kernel.logic.servlet
+com.kobil.ssms.kernel.presentation.b2b
+com.kobil.ssms.kernel.presentation.b2b.validator

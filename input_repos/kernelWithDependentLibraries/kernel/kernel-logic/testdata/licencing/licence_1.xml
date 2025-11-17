@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<licence id="1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="license.xsd">
+	<licenceInfo>
+		<customer>
+			<issuerdn>CN=KOBIL, O=Organization, C=DE</issuerdn>
+			<issuerserial>1</issuerserial>
+		</customer>
+	</licenceInfo>
+	<products>
+		<product id="ssms">
+			<components>
+				
+				<component id="core" expiresOn="2011-12-31">   
+					 
+				</component>
+				
+				<component id="dsm" expiresOn="2011-12-31">
+					  
+				</component>
+				
+				<component id="som" expiresOn="2011-12-31">
+					<restriction id="assignedTokens">1000</restriction>
+				</component>
+				
+				<component id="um" expiresOn="2011-12-31">
+					<restriction id="maxDevices">100000</restriction>
+				</component>
+			</components>
+		</product>
+	</products>
+</licence>

@@ -1,0 +1,114 @@
+{
+  "project": {
+    "name": "CodeMigrator",
+    "version": "0.1.0",
+    "description": "Agentic search-powered, language-agnostic code migration system"
+  },
+  "directories": {
+    "input_codebase": "./input_repos",
+    "output_migration": "./migrated_output",
+    "guidelines": "./guidelines",
+    "reports": "./reports",
+    "temp": "./.codemigrator_temp"
+  },
+  "models": {
+    "default": "sonnet",
+    "main_agent": "claude-sonnet-4-5-20250929",
+    "available_models": [
+      "opus",
+      "sonnet",
+      "haiku"
+    ],
+    "model_aliases": {
+      "opus": "claude-opus-4-1-20250805",
+      "sonnet": "claude-sonnet-4-5-20250929",
+      "haiku": "claude-haiku-4-5-20251001"
+    }
+  },
+  "agent": {
+    "max_turns": 500,
+    "permission_mode": "default",
+    "include_partial_messages": false,
+    "allowed_tools": [
+      "Read",
+      "Grep",
+      "Glob",
+      "Bash",
+      "WebFetch",
+      "WebSearch",
+      "Edit",
+      "Write"
+    ]
+  },
+  "migration": {
+    "default_mode": "advisory",
+    "create_backup": true,
+    "backup_suffix": ".backup",
+    "exclude_patterns": [
+      ".git",
+      ".svn",
+      ".hg",
+      ".venv",
+      "venv",
+      "env",
+      "virtualenv",
+      "node_modules",
+      "bower_components",
+      "__pycache__",
+      "*.pyc",
+      "*.pyo",
+      "*.pyd",
+      ".pytest_cache",
+      ".mypy_cache",
+      ".ruff_cache",
+      "*.class",
+      "*.jar",
+      "*.war",
+      "*.ear",
+      "target",
+      "build",
+      "dist",
+      "out",
+      "bin",
+      "obj",
+      "*.o",
+      "*.so",
+      "*.dylib",
+      "*.dll",
+      "*.exe",
+      ".gradle",
+      ".maven",
+      "vendor",
+      "Pods",
+      ".bundle",
+      ".sass-cache",
+      ".next",
+      ".nuxt",
+      ".cache",
+      ".parcel-cache",
+      "coverage",
+      ".nyc_output",
+      ".vscode",
+      ".idea",
+      ".vs",
+      "*.swp",
+      "*.swo",
+      "*~",
+      ".DS_Store",
+      "Thumbs.db",
+      "desktop.ini"
+    ]
+  },
+  "reporting": {
+    "default_format": "markdown",
+    "include_json": true,
+    "report_filename_pattern": "migration_report_{timestamp}.md",
+    "json_filename_pattern": "migration_report_{timestamp}.json"
+  },
+  "logging": {
+    "level": "INFO",
+    "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    "file": "./logs/codemigrator.log",
+    "console": true
+  }
+}

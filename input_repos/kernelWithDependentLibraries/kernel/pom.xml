@@ -1,0 +1,117 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<parent>
+		<artifactId>ssms</artifactId>
+		<groupId>com.kobil.ssms</groupId>
+		<version>3.10.0-SNAPSHOT</version>
+	</parent>
+	
+	<modelVersion>4.0.0</modelVersion>
+	<artifactId>kernel</artifactId>
+	<version>3.10.0-SNAPSHOT</version>
+	<packaging>pom</packaging>
+	
+	<name>SSMS Kernel Module</name>
+	<description>The kernel module is the base module, which is always present in KOBIL SSMS.</description>
+	<modules>
+		<module>kernel-logic</module>
+		<module>kernel-mgt</module>
+		<module>kernel-svc</module>
+		<module>kernel-module</module>
+	</modules>
+	
+	<properties>
+		<ssms.version>3.10.0-SNAPSHOT</ssms.version>
+		<db.version.mysql>155</db.version.mysql>
+		<db.version.mssql>156</db.version.mssql>
+		<db.version.oracle>157</db.version.oracle>
+		<db.version.postgresql>151</db.version.postgresql>
+		<lib_soapclient>lib-kernel-soapclient</lib_soapclient>
+		<lib_soapclient.version>MT-1.14.0-SNAPSHOT</lib_soapclient.version>
+		<lib_kobil_utils.version>MT-1.16.0-SNAPSHOT</lib_kobil_utils.version>
+		<lib_codec_iaik.version>MT-1.18.0-SNAPSHOT</lib_codec_iaik.version>
+		<lib_pam.version>MT-1.6.0-SNAPSHOT</lib_pam.version>
+		<lib_trinidad_additional_tags.version>1.7.0</lib_trinidad_additional_tags.version>
+	</properties>
+
+	<dependencyManagement>
+		<dependencies>
+			<dependency>
+				<groupId>com.kobil.ssms</groupId>
+				<artifactId>lib-codec-iaik</artifactId>
+				<version>${lib_codec_iaik.version}</version>
+				<scope>provided</scope>
+			</dependency>
+			<dependency>
+				<groupId>com.kobil.ssms</groupId>
+				<artifactId>lib-kobil-utils</artifactId>
+				<version>${lib_kobil_utils.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>com.kobil.ssms</groupId>
+				<artifactId>lib-kobil-utils</artifactId>
+				<version>${lib_kobil_utils.version}</version>
+				<classifier>sources</classifier>
+			</dependency>
+			<dependency>
+				<groupId>com.kobil.ssms</groupId>
+				<artifactId>lib-kobil-utils</artifactId>
+				<version>${lib_kobil_utils.version}</version>
+				<classifier>javadoc</classifier>
+			</dependency>
+			<dependency>
+				<groupId>com.kobil.ssms</groupId>
+				<artifactId>${lib_soapclient}</artifactId>
+				<version>${lib_soapclient.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>com.kobil.ssms</groupId>
+				<artifactId>${lib_soapclient}</artifactId>
+				<version>${lib_soapclient.version}</version>
+				<classifier>sources</classifier>
+			</dependency>
+			<dependency>
+				<groupId>com.kobil.ssms</groupId>
+				<artifactId>${lib_soapclient}</artifactId>
+				<version>${lib_soapclient.version}</version>
+				<classifier>javadoc</classifier>
+			</dependency>
+	  		<dependency>
+		    	<groupId>com.kobil.ssms</groupId>
+		    	<artifactId>lib-pam</artifactId>
+		    	<version>${lib_pam.version}</version>
+	  		</dependency>
+		</dependencies>
+	</dependencyManagement>
+
+	<reporting>
+		<plugins>
+			 <plugin>
+				<groupId>org.owasp</groupId>
+				<artifactId>dependency-check-maven</artifactId>
+				<reportSets>
+					<reportSet>
+						<reports>
+							<report>aggregate</report>
+						</reports>
+					</reportSet>
+				</reportSets>
+				<inherited>false</inherited>
+			</plugin>
+			 <plugin>
+        		<groupId>org.apache.maven.plugins</groupId>
+        		<artifactId>maven-surefire-report-plugin</artifactId>
+        		<version>3.0.0-M7</version>
+        		<configuration>
+        			<aggregate>true</aggregate>
+        			<linkXRef>true</linkXRef>
+        			<outputName>kernel-all-tests</outputName>
+            	</configuration>
+      		</plugin>
+		</plugins>
+	</reporting>
+	
+	<scm>
+		<connection>scm:svn:https://ci.dev.kobil.com/svn/ssms/branches/kernel-mt</connection>
+		<developerConnection>scm:svn:https://ci.dev.kobil.com/svn/ssms/branches/kernel-mt</developerConnection>
+	</scm>
+</project>

@@ -1,0 +1,63 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>KOBIL smart security management server</title>
+<LINK href="../style/kus.css" rel="stylesheet" type="text/css">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+</head>
+
+<body>
+	<div align="center">
+		<table width="100%">
+			<tr>
+				<td><img style="vertical-align: middle; width: 48px; height: 48px" src="../pictures/ssms_48.png" /> &nbsp; <span
+					class="header1" style="vertical-align: middle;"
+				>Smart Security Management Server</span></td>
+				<td style="text-align: right">
+					<div class="header6">
+						<img style="vertical-align: middle" src="../pictures/logo.png" />
+					</div>
+				</td>
+			</tr>
+		</table>
+
+		<table style="width: 100%;" cellpadding="0" cellspacing="0">
+			<tr>
+				<td>
+
+					<div id="layer1" style="width: 100%; position: relative; height: 600px;">
+						<table cellpadding="0" cellspacing="0" border="0" style="width: 600px; margin-top: 150px;" align="center">
+							<tr>
+								<td>
+									<p style="font-family: Arial; font-size: 20px; font-weight: bold; color: black; margin-bottom: 0px; padding-bottom: 0px;">
+										Your session is expired.
+									</p>
+									<br />
+									
+									<br />
+									<form id="logoutForm" action="../faces/helpdesk/index.jsp" method="GET">
+										<input type="submit" value="Re-Login" style="background-color: #4A75B5; background-image: url('../pictures/bg_button_ks.png'); background-position: left top; background-repeat: repeat-x; border: 0px; color: #FFFFFF; font-size: 13px; width: 165px; height: 22px; padding-bottom: 3px;" align="middle" />
+										<input type="hidden" id="ks_tenantId" name="ks_tenantId">
+									</form>
+								</td>
+								<td><img src="../pictures/ssms.png" border="0" /></td>
+							</tr>
+						</table>
+					</div>
+				</td>
+			</tr>
+		</table>
+		<table cellpadding="5" cellspacing="0" border="0" style="width:100%; padding-top: 10px;">
+			<tr>
+				<td style="text-align: center; font-family: arial; font-size: 12px;" class="starttd">KOBIL Systems GmbH</td>
+			</tr>
+		</table>
+	</div>
+	<script type="text/javascript">
+		const queryString = window.location.search;
+		typeof queryString !== 'undefined' ? document.getElementById('ks_tenantId').value = queryString.substring(1) :
+				document.getElementById('ks_tenantId').value = "";
+	</script>
+</body>
+
+</html>

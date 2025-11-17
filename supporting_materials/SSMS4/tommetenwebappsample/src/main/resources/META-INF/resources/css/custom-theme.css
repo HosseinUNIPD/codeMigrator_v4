@@ -1,0 +1,18 @@
+:root {
+    --bs-primary: #004080; /* dark corporate blue */
+    --bs-secondary: #6c757d;
+    --bs-body-bg: #ffffff;
+    --bs-body-color: #212529;
+}
+
+[data-bs-theme="dark"] {
+    --bs-body-bg: #121212;
+    --bs-body-color: #e0e0e0;
+    /* override other colors as needed */
+}
+
+/* Also override bootstrap overrides if needed */
+.navbar, .footer {
+    background-color: var(--bs-primary);
+    color: white;
+}

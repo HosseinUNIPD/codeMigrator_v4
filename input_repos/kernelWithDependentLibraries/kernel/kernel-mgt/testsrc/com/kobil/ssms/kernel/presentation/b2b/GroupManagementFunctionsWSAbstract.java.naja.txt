@@ -1,0 +1,922 @@
+package com.kobil.ssms.kernel.presentation.b2b;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.fail;
+import static org.mockito.Matchers.any;
+import static org.mockito.Matchers.anyInt;
+import static org.mockito.Matchers.anyString;
+import static org.mockito.Mockito.doNothing;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
+
+import java.lang.annotation.Annotation;
+import java.lang.reflect.Field;
+import java.security.Permission;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+
+import javax.enterprise.inject.Instance;
+import javax.enterprise.util.TypeLiteral;
+import javax.inject.Inject;
+import javax.persistence.EntityManager;
+
+import org.jboss.arquillian.junit.Arquillian;
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Ignore;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+
+import com.kobil.ssms.kernel.entity.KernelGroup_;
+import com.kobil.ssms.kernel.entity.KernelRole;
+import com.kobil.ssms.kernel.entity.KernelUser;
+import com.kobil.ssms.kernel.entity.KernelUserGroup;
+import com.kobil.ssms.kernel.entity.KernelUserGroupPK;
+import com.kobil.ssms.kernel.entity.KernelUser_;
+import com.kobil.ssms.kernel.logic.auditing.KernelAuditingLogic;
+import com.kobil.ssms.kernel.logic.auditing.KernelMgtAuditingLogic;
+import com.kobil.ssms.kernel.logic.auditing.SsmsAudit;
+import com.kobil.ssms.kernel.logic.cert.KernelCertificateLogic;
+import com.kobil.ssms.kernel.logic.config.KernelConfigLogic;
+import com.kobil.ssms.kernel.logic.dbenc.DatabaseEncryption;
+import com.kobil.ssms.kernel.logic.filter.FilterType;
+import com.kobil.ssms.kernel.logic.filter.jpa.JPAFilterColumnInfo;
+import com.kobil.ssms.kernel.logic.group.GroupDeletionVeto;
+import com.kobil.ssms.kernel.logic.group.KernelGroupDeletionVeto;
+import com.kobil.ssms.kernel.logic.group.KernelGroupLogic;
+import com.kobil.ssms.kernel.logic.group.KernelUserGroupLogic;
+import com.kobil.ssms.kernel.logic.info.InformationManager;
+import com.kobil.ssms.kernel.logic.jgroups.KernelCommunicationLogic;
+import com.kobil.ssms.kernel.logic.jgroups.communicator.CommunicationManager;
+import com.kobil.ssms.kernel.logic.jgroups.server.MembershipLogic;
+import com.kobil.ssms.kernel.logic.jgroups.server.ServerLogic;
+import com.kobil.ssms.kernel.logic.jgroups.server.core.KernelNodeLogic;
+import com.kobil.ssms.kernel.logic.jgroups.server.core.KernelRemoteLogic;
+import com.kobil.ssms.kernel.logic.jgroups.server.core.ModuleManager;
+import com.kobil.ssms.kernel.logic.jpa.EntityManagerHelper;
+import com.kobil.ssms.kernel.logic.jpa.TransactionLogic;
+import com.kobil.ssms.kernel.logic.jpa.transaction.EntityTransactionInterceptor;
+import com.kobil.ssms.kernel.logic.jpa.transaction.TransactionMethodStackProducer;
+import com.kobil.ssms.kernel.logic.licencing.LicenceLogic;
+import com.kobil.ssms.kernel.logic.licencing.LicenceService;
+import com.kobil.ssms.kernel.logic.locale.LocaleBean;
+import com.kobil.ssms.kernel.logic.permission.KernelAuthorizationRequirements;
+import com.kobil.ssms.kernel.logic.permission.KernelPermissions;
+import com.kobil.ssms.kernel.logic.permission.PermissionEscape;
+import com.kobil.ssms.kernel.logic.permission.RolePermissionAssignment;
+import com.kobil.ssms.kernel.logic.permission.UpdateLoginDate;
+import com.kobil.ssms.kernel.logic.permission.UserSession;
+import com.kobil.ssms.kernel.logic.property.UserPropertyLogic;
+import com.kobil.ssms.kernel.logic.rolecertificatemanagement.RoleCertificateManager;
+import com.kobil.ssms.kernel.logic.rolepermission.KernelRoleLogic;
+import com.kobil.ssms.kernel.logic.rolepermission.RolePermissionLogic;
+import com.kobil.ssms.kernel.logic.settings.KernelSettingsProducer;
+import com.kobil.ssms.kernel.logic.settings.PathProvider;
+import com.kobil.ssms.kernel.logic.settings.config.LocalConfigProvider;
+import com.kobil.ssms.kernel.logic.user.UserManager;
+import com.kobil.ssms.kernel.logic.userrolemgt.UserRoleMgtLogic;
+import com.kobil.ssms.kernel.logic.x509.X509CertificateLogic;
+import com.kobil.ssms.kernel.presentation.b2b.KernelManagementWs.KernelManagementWSFault;
+import com.kobil.ssms.test.EntityManagerProducerTest;
+import com.kobil.ssms.test.UnitTestUtils;
+
+/**
+ * @author Tarana Desai / Joachim Frank
+ *
+ */
+@RunWith(Arquillian.class)
+public abstract class GroupManagementFunctionsWSAbstract {
+	
+	public static Class<?>[] addDependencies(Class<? extends EntityManagerProducerTest> producerClass) {
+		return new Class<?>[] { producerClass, EntityManagerProducerTest.class, EntityTransactionInterceptor.class,
+				TransactionMethodStackProducer.class, KernelNodeLogic.class, UserSession.class,
+				RoleCertificateManager.class, KernelAuthorizationRequirements.class, X509CertificateLogic.class,
+				RolePermissionAssignment.class, PermissionEscape.class, DatabaseEncryption.class,
+				TransactionLogic.class, RolePermissionLogic.class, KernelRoleLogic.class, InformationManager.class,
+				UserPropertyLogic.class, LicenceLogic.class, UserRoleMgtLogic.class, UserManager.class,
+				KernelConfigLogic.class, KernelAuditingLogic.class, KernelCommunicationLogic.class,
+				MembershipLogic.class, KernelSettingsProducer.class, LocalConfigProvider.class,
+				CommunicationManager.class, KernelRemoteLogic.class, ModuleManager.class, PathProvider.class,
+				LicenceService.class, ServerLogic.class, KernelMgtAuditingLogic.class, KernelAuditingBuffer.class,  UpdateLoginDate.class,
+				KernelGroupLogic.class, KernelUserGroupLogic.class};
+	}
+	
+	private KernelManagementWs kernelManagementWs;
+
+	private UserSession userSession;
+
+	@Inject
+	EntityManager em;
+
+	@Inject
+	UserManager userManager;
+
+	@Inject
+	KernelGroupLogic kernelGroupLogic;
+
+//	@Inject
+//	KernelMgtAuditingLogic kernelMgtAuditingLogic;
+
+	private static boolean firstTest = true;
+	
+	@Before
+	public void setUp() throws Exception {
+		if (firstTest == true) {
+			firstTest = false;
+			
+			userSession = mock(UserSession.class);
+			when(userSession.isUserinRole((Permission)any())).thenReturn(true);
+			when(userSession.getRole()).thenReturn(new KernelRole());
+			when(userSession.getName()).thenReturn("userSessionName");
+		}
+
+		kernelManagementWs = setupKernelManagementWs();
+	}
+
+	@After
+	public void tearDown() {
+		EntityManagerHelper.close(em);
+	}
+
+	protected static void setupBeforeDatabaseInitialization() {
+		UnitTestUtils.ensureIaikIsInstalled();
+		UnitTestUtils.setSSMSInstallIfnotSet();
+		UnitTestUtils.setSSMSHomeIfnotSet();
+	}
+	
+	@Test
+	@Ignore
+	public void testGetUsers() throws Exception {
+		
+		em.getTransaction().begin();
+		
+		getKernelManagementWs(true).addGroup("testGroup");
+		
+		getKernelManagementWs(true).addUser("testuser1");
+		getKernelManagementWs(true).addUser("testuser2");
+		getKernelManagementWs(true).addUser("testuser");
+		
+		KernelUser testUser = userManager.getUserByLoginId("testuser");
+		
+		KernelUserGroupPK pk = new KernelUserGroupPK();
+		pk.setGroupId(1);
+		pk.setUid(testUser.getUid());
+		KernelUserGroup userGroup = new KernelUserGroup(pk);
+		em.persist(userGroup);
+		
+		em.getTransaction().commit();
+		
+		List<String> users = getKernelManagementWs(true).getUsers("(groupName=testGroup)");
+
+		assertNotNull(users);
+		assertEquals(1, users.size());
+		assertEquals("testuser", users.get(0));
+		
+		users = getKernelManagementWs(true).getUsers("(userID=testuser)");
+
+		assertNotNull(users);
+		assertEquals(1, users.size());
+		assertEquals("testuser", users.get(0));
+		
+		users = getKernelManagementWs(true).getUsers("(groupName=testGroup1)");
+
+		assertNotNull(users);
+		assertEquals(0, users.size());
+	}	
+	
+	@Test
+	public void addGroup() throws Exception {
+		
+//		em.getTransaction().begin();
+//		getKernelManagementWs(true).addGroup("Hello");
+//		em.getTransaction().commit();
+		
+		String groupName = "addGroup";
+		
+//		validateGroupDoesNotExist(groupName);
+
+		em.getTransaction().begin();
+		kernelManagementWs.addGroup(groupName);
+		em.getTransaction().commit();
+		
+		validateGroupExists(groupName);
+		
+		
+		/**
+		 * case : group already exist
+		 */
+		try {
+			getKernelManagementWs(true).addGroup("testGroup");
+			fail("Exception expected.");
+		} catch (KernelManagementWSFault e) {
+			assertEquals(KernelManagementWs.ErrorCodes.GROUP_ALREADY_EXIST, e.getErrorCode());
+		}
+	}
+
+	private void validateGroupDoesNotExist(String groupName) throws KernelManagementWSFault {
+		List<String> groups = kernelManagementWs.getGroups("(groupName=" + groupName + ")");
+		assertNotNull(groups);
+		assertEquals(0, groups.size());
+	}
+
+	private void validateGroupExists(String groupName) throws KernelManagementWSFault {
+		List<String> groups = kernelManagementWs.getGroups("(groupName=" + groupName + ")");
+		assertNotNull(groups);
+		assertEquals(1, groups.size());
+		assertEquals("testGroup", groups.get(0));
+	}
+	
+	@Test
+	@Ignore
+	public void testModifyGroup() throws Exception {
+		
+		/**
+		 * Insert some Groups
+		 */
+		em.getTransaction().begin();
+		getKernelManagementWs(true).addGroup("testGroup1");
+		getKernelManagementWs(true).addGroup("testGroup2");
+		getKernelManagementWs(true).addGroup("testGroup3");
+		em.getTransaction().commit();
+
+		List<String> groups = getKernelManagementWs(true).getGroups("(groupName=test*)");
+
+		assertNotNull(groups);
+		assertEquals(3, groups.size());
+		
+		/**
+		 * case : No Permission
+		 */
+		try {
+			getKernelManagementWs(false).modifyGroup("testGroup1", "testGroup10", false);
+			fail("Exception expected.");
+		} catch (KernelManagementWSFault e) {
+			assertEquals(KernelManagementWs.ErrorCodes.PERMISSION_DENIED, e.getErrorCode());
+		}
+		
+		/**
+		 * case : old group name is empty
+		 */
+		try {
+			getKernelManagementWs(true).modifyGroup("", "testGroup10", false);
+			fail("Exception expected.");
+		} catch (KernelManagementWSFault e) {
+			assertEquals(KernelManagementWs.ErrorCodes.GROUP_NAME_INVALID, e.getErrorCode());
+		}
+		
+		/**
+		 * case : new Group name is empty
+		 */
+		try {
+			getKernelManagementWs(true).modifyGroup("testGroup1", "", false);
+			fail("Exception expected.");
+		} catch (KernelManagementWSFault e) {
+			assertEquals(KernelManagementWs.ErrorCodes.GROUP_NAME_INVALID, e.getErrorCode());
+		}
+		
+		/**
+		 * case : old group name is null
+		 */
+		try {
+			getKernelManagementWs(true).modifyGroup(null, "testGroup10", false);
+			fail("Exception expected.");
+		} catch (KernelManagementWSFault e) {
+			assertEquals(KernelManagementWs.ErrorCodes.GROUP_NAME_INVALID, e.getErrorCode());
+		}
+		
+		/**
+		 * case : new Group name is null
+		 */
+		try {
+			getKernelManagementWs(true).modifyGroup("testGroup1", null, false);
+			fail("Exception expected.");
+		} catch (KernelManagementWSFault e) {
+			assertEquals(KernelManagementWs.ErrorCodes.GROUP_NAME_INVALID, e.getErrorCode());
+		}
+		
+		/**
+		 * case : Group not found
+		 */
+		try {
+			getKernelManagementWs(true).modifyGroup("Hello", "testGroup10", false);
+			fail("Exception expected.");
+		} catch (KernelManagementWSFault e) {
+			assertEquals(KernelManagementWs.ErrorCodes.GROUP_NOT_FOUND, e.getErrorCode());
+		}
+		
+		/**
+		 * case : success 
+		 */
+		em.getTransaction().begin();
+		getKernelManagementWs(true).modifyGroup("testGroup1", "testGroup10", false);
+		em.getTransaction().commit();
+		
+		groups = getKernelManagementWs(true).getGroups("(groupName=testGroup10)");
+
+		assertNotNull(groups);
+		assertEquals(1, groups.size());
+		assertEquals("testGroup10", groups.get(0));
+		
+		/**
+		 * case : GROUP_NAME_NOT_START_WITH_AUTO_GROUP
+		 */
+		
+		try {
+			getKernelManagementWs(true).modifyGroup("testGroup10", "AUTO_GROUP10", false);
+		} catch (KernelManagementWSFault e) {
+			assertEquals(KernelManagementWs.ErrorCodes.GROUP_NAME_NOT_START_WITH_AUTO_GROUP, e.getErrorCode());
+		}
+
+	}
+	
+	@Test
+	@Ignore
+	public void testAssignGroupToUser() throws Exception {
+		
+		/**
+		 * Insert some Groups and uses
+		 */
+		em.getTransaction().begin();
+		getKernelManagementWs(true).addGroup("testGroup1");
+		getKernelManagementWs(true).addGroup("testGroup2");
+		getKernelManagementWs(true).addGroup("testGroup3");
+		
+		getKernelManagementWs(true).addUser("testuser1");
+		getKernelManagementWs(true).addUser("testuser2");
+		getKernelManagementWs(true).addUser("testuser3");
+		em.getTransaction().commit();
+		
+		List<String> groups = getKernelManagementWs(true).getGroups("(groupName=test*)");
+
+		assertNotNull(groups);
+		assertEquals(3, groups.size());
+		
+		List<String> users = getKernelManagementWs(true).getUsers("(userID=test*)");
+
+		assertNotNull(users);
+		assertEquals(3, users.size());
+		
+		/**
+		 * case : group name is empty
+		 */
+		try {
+			getKernelManagementWs(true).assignGroupToUser("", "testuser1");
+			fail("Exception expected.");
+		} catch (KernelManagementWSFault e) {
+			assertEquals(KernelManagementWs.ErrorCodes.GROUP_NAME_INVALID, e.getErrorCode());
+		}
+		
+		/**
+		 * case : group name is null
+		 */
+		try {
+			getKernelManagementWs(true).assignGroupToUser(null, "testuser1");
+			fail("Exception expected.");
+		} catch (KernelManagementWSFault e) {
+			assertEquals(KernelManagementWs.ErrorCodes.GROUP_NAME_INVALID, e.getErrorCode());
+		}
+		
+		/**
+		 * case : group name not found
+		 */
+		try {
+			getKernelManagementWs(true).assignGroupToUser("Hello", "testuser1");
+			fail("Exception expected.");
+		} catch (KernelManagementWSFault e) {
+			assertEquals(KernelManagementWs.ErrorCodes.GROUP_NOT_FOUND, e.getErrorCode());
+		}
+		
+		/**
+		 * case : UserID is empty
+		 */
+		try {
+			getKernelManagementWs(true).assignGroupToUser("testGroup1", "");
+			fail("Exception expected.");
+		} catch (KernelManagementWSFault e) {
+			assertEquals(KernelManagementWs.ErrorCodes.USERID_INVALID, e.getErrorCode());
+		}
+		
+		/**
+		 * case : UserID is null
+		 */
+		try {
+			getKernelManagementWs(true).assignGroupToUser("testGroup1", null);
+			fail("Exception expected.");
+		} catch (KernelManagementWSFault e) {
+			assertEquals(KernelManagementWs.ErrorCodes.USERID_INVALID, e.getErrorCode());
+		}
+		
+		/**
+		 * case : UserID is not found
+		 */
+		try {
+			getKernelManagementWs(true).assignGroupToUser("testGroup1", "Hello");
+			fail("Exception expected.");
+		} catch (KernelManagementWSFault e) {
+			assertEquals(KernelManagementWs.ErrorCodes.USER_NOT_FOUND, e.getErrorCode());
+		}
+		
+		/**
+		 * case : success
+		 */
+		em.getTransaction().begin();
+		getKernelManagementWs(true).assignGroupToUser("testGroup1", "testuser1");
+		em.getTransaction().commit();
+		
+		users = getKernelManagementWs(true).getUsers("(groupName=testGroup1)");
+
+		assertNotNull(users);
+		assertEquals(1, users.size());
+		assertEquals("testuser1", users.get(0));
+		
+		/**
+		 * case : User already assigned to a group 
+		 */
+		try {
+			getKernelManagementWs(true).assignGroupToUser("testGroup2", "testuser1");
+			fail("Exception expected.");
+		} catch (KernelManagementWSFault e) {
+			assertEquals(KernelManagementWs.ErrorCodes.USER_ALREADY_ASSIGNED_TO_GROUP, e.getErrorCode());
+		}
+	}
+	
+	@Test
+	@Ignore
+	public void testUnassignGroupFromUser() throws Exception {
+		
+		/**
+		 * Insert some Groups and uses
+		 */
+		em.getTransaction().begin();
+		getKernelManagementWs(true).addGroup("testGroup1");
+		getKernelManagementWs(true).addGroup("testGroup2");
+		getKernelManagementWs(true).addGroup("testGroup3");
+		
+		getKernelManagementWs(true).addUser("testuser1");
+		getKernelManagementWs(true).addUser("testuser2");
+		getKernelManagementWs(true).addUser("testuser3");
+		em.getTransaction().commit();
+		
+		List<String> groups = getKernelManagementWs(true).getGroups("(groupName=test*)");
+
+		assertNotNull(groups);
+		assertEquals(3, groups.size());
+		
+		List<String> users = getKernelManagementWs(true).getUsers("(userID=test*)");
+
+		assertNotNull(users);
+		assertEquals(3, users.size());
+		
+		/**
+		 * case : UserID is empty
+		 */
+		try {
+			getKernelManagementWs(true).unassignGroupFromUser(""); 
+			fail("Exception expected.");
+		} catch (KernelManagementWSFault e) {
+			assertEquals(KernelManagementWs.ErrorCodes.USERID_INVALID, e.getErrorCode());
+		}
+		
+		/**
+		 * case : UserID is null
+		 */
+		try {
+			getKernelManagementWs(true).unassignGroupFromUser(null); 
+			fail("Exception expected.");
+		} catch (KernelManagementWSFault e) {
+			assertEquals(KernelManagementWs.ErrorCodes.USERID_INVALID, e.getErrorCode());
+		}
+		
+		/**
+		 * case : UserID is not found
+		 */
+		try {
+			getKernelManagementWs(true).unassignGroupFromUser("Hello"); 
+			fail("Exception expected.");
+		} catch (KernelManagementWSFault e) {
+			assertEquals(KernelManagementWs.ErrorCodes.USER_NOT_FOUND, e.getErrorCode());
+		}
+		
+		/**
+		 * case : User is not assigned to any group yet.
+		 */
+		try {
+			getKernelManagementWs(true).unassignGroupFromUser("testuser1"); 
+			fail("Exception expected.");
+		} catch (KernelManagementWSFault e) {
+			assertEquals(KernelManagementWs.ErrorCodes.USER_ALREADY_UNASSIGNED_FROM_GROUP, e.getErrorCode());
+		}
+		
+		/**
+		 * case : success
+		 */
+		em.getTransaction().begin();
+		getKernelManagementWs(true).assignGroupToUser("testGroup1", "testuser1");
+		em.getTransaction().commit();
+		
+		em.getTransaction().begin();
+		getKernelManagementWs(true).unassignGroupFromUser("testuser1");
+		em.getTransaction().commit();
+		
+		users = getKernelManagementWs(true).getUsers("(groupName=testGroup1)");
+
+		assertNotNull(users);
+		assertEquals(0, users.size());
+	}
+	
+	@Test
+	@Ignore
+	public void testRemoveGroup() throws Exception {
+		
+		/**
+		 * Insert some Groups and uses
+		 */
+		em.getTransaction().begin();
+		getKernelManagementWs(true).addGroup("testGroup1");
+		getKernelManagementWs(true).addGroup("testGroup2");
+		getKernelManagementWs(true).addGroup("testGroup3");
+		
+		getKernelManagementWs(true).addUser("testuser1");
+		getKernelManagementWs(true).addUser("testuser2");
+		getKernelManagementWs(true).addUser("testuser3");
+		em.getTransaction().commit();
+		
+		List<String> groups = getKernelManagementWs(true).getGroups("(groupName=test*)");
+
+		assertNotNull(groups);
+		assertEquals(3, groups.size());
+		
+		List<String> users = getKernelManagementWs(true).getUsers("(userID=test*)");
+
+		assertNotNull(users);
+		assertEquals(3, users.size());
+		
+		em.getTransaction().begin();
+		getKernelManagementWs(true).assignGroupToUser("testGroup1", "testuser1");
+		em.getTransaction().commit();
+		
+		/**
+		 * case : Group name is empty
+		 */
+		try {
+			getKernelManagementWs(true).removeGroup(""); 
+			fail("Exception expected.");
+		} catch (KernelManagementWSFault e) {
+			assertEquals(KernelManagementWs.ErrorCodes.GROUP_NAME_INVALID, e.getErrorCode());
+		}
+		
+		/**
+		 * case : Group name is null
+		 */
+		try {
+			getKernelManagementWs(true).removeGroup(null); 
+			fail("Exception expected.");
+		} catch (KernelManagementWSFault e) {
+			assertEquals(KernelManagementWs.ErrorCodes.GROUP_NAME_INVALID, e.getErrorCode());
+		}
+		
+		/**
+		 * case : Group not found
+		 */
+		try {
+			getKernelManagementWs(true).removeGroup("abc"); 
+			fail("Exception expected.");
+		} catch (KernelManagementWSFault e) {
+			assertEquals(KernelManagementWs.ErrorCodes.GROUP_NOT_FOUND, e.getErrorCode());
+		}
+		
+		/**
+		 * case : success
+		 */
+		em.getTransaction().begin();
+		getKernelManagementWs(true).removeGroup("testGroup1"); 
+		em.getTransaction().commit();
+		
+		groups = getKernelManagementWs(true).getGroups("(groupName=test*)");
+
+		assertNotNull(groups);
+		assertEquals(2, groups.size());
+	}
+	
+	@Test
+	@Ignore
+	public void testGetUserGroup() throws Exception {
+		
+		/**
+		 * Insert some Groups and uses
+		 */
+		em.getTransaction().begin();
+		getKernelManagementWs(true).addGroup("testGroup1");
+		getKernelManagementWs(true).addGroup("testGroup2");
+		getKernelManagementWs(true).addGroup("testGroup3");
+		
+		getKernelManagementWs(true).addUser("testuser1");
+		getKernelManagementWs(true).addUser("testuser2");
+		getKernelManagementWs(true).addUser("testuser3");
+		em.getTransaction().commit();
+		
+		List<String> groups = getKernelManagementWs(true).getGroups("(groupName=test*)");
+
+		assertNotNull(groups);
+		assertEquals(3, groups.size());
+		
+		List<String> users = getKernelManagementWs(true).getUsers("(userID=test*)");
+
+		assertNotNull(users);
+		assertEquals(3, users.size());
+		
+		em.getTransaction().begin();
+		getKernelManagementWs(true).assignGroupToUser("testGroup1", "testuser1");
+		getKernelManagementWs(true).assignGroupToUser("testGroup3", "testuser3");
+		em.getTransaction().commit();
+		
+		/**
+		 * case : userID is empty
+		 */
+		try {
+			getKernelManagementWs(true).getUserGroup(""); 
+			fail("Exception expected.");
+		} catch (KernelManagementWSFault e) {
+			assertEquals(KernelManagementWs.ErrorCodes.USERID_INVALID, e.getErrorCode());
+		}
+		
+		/**
+		 * case : userID is null
+		 */
+		try {
+			getKernelManagementWs(true).getUserGroup(null); 
+			fail("Exception expected.");
+		} catch (KernelManagementWSFault e) {
+			assertEquals(KernelManagementWs.ErrorCodes.USERID_INVALID, e.getErrorCode());
+		}
+		
+		/**
+		 * case : no group assinged to given user 
+		 */
+
+		assertNull(getKernelManagementWs(true).getUserGroup("testuser2")); 
+		
+		/**
+		 * case : success
+		 */
+		assertEquals("testGroup1", getKernelManagementWs(true).getUserGroup("testuser1")); 
+	}
+
+	@Test
+	@Ignore
+	public void testGetGroup() throws Exception {
+		
+		/**
+		 * Insert some Groups and uses
+		 */
+		em.getTransaction().begin();
+		getKernelManagementWs(true).addGroup("testGroup1");
+		getKernelManagementWs(true).addGroup("testGroup2");
+		getKernelManagementWs(true).addGroup("testGroup3");
+		
+		getKernelManagementWs(true).addUser("testuser1");
+		getKernelManagementWs(true).addUser("testuser2");
+		getKernelManagementWs(true).addUser("testuser3");
+		em.getTransaction().commit();
+		
+		/**
+		 * case : No Permission
+		 */
+		try {
+			getKernelManagementWs(false).getGroups("(groupName=test*)");		
+			fail("Exception expected.");
+		} catch (KernelManagementWSFault e) {
+			assertEquals(KernelManagementWs.ErrorCodes.PERMISSION_DENIED, e.getErrorCode());
+		}
+
+		List<String> groups = getKernelManagementWs(true).getGroups("(groupName=test*)");
+
+		assertNotNull(groups);
+		assertEquals(3, groups.size());		
+	}
+
+	private KernelManagementWs setupKernelManagementWs() throws Exception {
+		KernelManagementWs kernelManagementWs = new KernelManagementWs();
+		kernelManagementWs.userSession = userSession;
+
+		X509CertificateLogic x509CertificateLogic = new X509CertificateLogic();
+		Field field = X509CertificateLogic.class.getDeclaredField("em");
+		field.setAccessible(true);
+		field.set(x509CertificateLogic, em);
+		
+		KernelCertificateLogic kernelCertificateLogic = new KernelCertificateLogic();
+		field = KernelCertificateLogic.class.getDeclaredField("x509CertificateLogic");
+		field.setAccessible(true);
+		field.set(kernelCertificateLogic, x509CertificateLogic);
+		
+		kernelManagementWs.kernelCertificateLogic = kernelCertificateLogic;
+		kernelManagementWs.userManager = userManager;
+		kernelManagementWs.kernelGroupLogic = kernelGroupLogic;
+		
+//		SsmsAudit ssmsAudit = new KernelMgtAuditingLogic(); // kernelMgtAuditingLogic
+//		field = KernelMgtAuditingLogic.class.getDeclaredField("em");
+//		field.setAccessible(true);
+//		field.set(ssmsAudit, em);
+//
+//		field = KernelMgtAuditingLogic.class.getDeclaredField("userSession");
+//		field.setAccessible(true);
+//		field.set(ssmsAudit, kernelManagementWs.userSession);
+//		
+//		field = KernelGroupLogic.class.getDeclaredField("ssmsAudit");
+//		field.setAccessible(true);
+//		field.set(kernelManagementWs.kernelGroupLogic, ssmsAudit);
+		
+		
+		KernelMgtAuditingLogic ssmsAudit = mock(KernelMgtAuditingLogic.class);
+		doNothing().when(ssmsAudit).doAudit(anyInt(), anyInt(), anyString(), anyString(), anyString());
+//		field = KernelGroupLogic.class.getDeclaredField("ssmsAudit");
+//		field.setAccessible(true);
+//		field.set(kernelManagementWs.kernelGroupLogic, kernelMgtAuditingLogic);
+		
+		KernelGroupLogic kernelGroupLogic = new KernelGroupLogic();
+		field = KernelGroupLogic.class.getDeclaredField("em");
+		field.setAccessible(true);
+		field.set(kernelGroupLogic, em);
+
+//		field = KernelGroupLogic.class.getDeclaredField("groupDeletionVetos");
+//		field.setAccessible(true);
+//		field.set(kernelGroupLogic, getGroupDeletionVeto(kernelUserGroupLogic));
+		
+		field = KernelGroupLogic.class.getDeclaredField("ssmsAudit");
+		field.setAccessible(true);
+		field.set(kernelGroupLogic, ssmsAudit);
+
+		kernelManagementWs.kernelGroupLogic = kernelGroupLogic;
+
+		return kernelManagementWs;
+	}
+
+	private KernelManagementWs getKernelManagementWs(boolean withAllPermissions) throws Exception {
+		KernelManagementWs kernelManagementWs =new KernelManagementWs();
+		
+		UserSession userSession = mock(UserSession.class);
+		
+		kernelManagementWs.userSession = userSession;
+		
+		if(withAllPermissions) {
+			when(kernelManagementWs.userSession.isUserinRole(KernelPermissions.SSMS_USER_VIEW)).thenReturn(true);
+			when(kernelManagementWs.userSession.isUserinRole(KernelPermissions.SSMS_GROUP_VIEW)).thenReturn(true);
+			when(kernelManagementWs.userSession.isUserinRole(KernelPermissions.SSMS_GROUP_MANAGE)).thenReturn(true);
+			when(kernelManagementWs.userSession.isUserinRole(KernelPermissions.SSMS_USER_MANAGE)).thenReturn(true);
+		}
+		
+		Map<String, JPAFilterColumnInfo> allowedFilters = new HashMap<String, JPAFilterColumnInfo>();
+		allowedFilters.put("userID", new JPAFilterColumnInfo(KernelUser_.userLoginId, FilterType.STRING));
+		allowedFilters.put("groupName", new JPAFilterColumnInfo(KernelGroup_.groupName, FilterType.STRING));
+		kernelManagementWs.allowedFilters = allowedFilters;
+
+		KernelUserGroupLogic kernelUserGroupLogic = new KernelUserGroupLogic();
+
+		SsmsAudit ssmsAudit = new KernelMgtAuditingLogic();
+		Field field = KernelMgtAuditingLogic.class.getDeclaredField("em");
+		field.setAccessible(true);
+		field.set(ssmsAudit, em);
+
+		field = KernelMgtAuditingLogic.class.getDeclaredField("userSession");
+		field.setAccessible(true);
+		field.set(ssmsAudit, userSession);
+		
+		KernelGroupLogic kernelGroupLogic = new KernelGroupLogic();
+		field = KernelGroupLogic.class.getDeclaredField("em");
+		field.setAccessible(true);
+		field.set(kernelGroupLogic, em);
+
+		field = KernelGroupLogic.class.getDeclaredField("groupDeletionVetos");
+		field.setAccessible(true);
+		field.set(kernelGroupLogic, getGroupDeletionVeto(kernelUserGroupLogic));
+		
+		field = KernelGroupLogic.class.getDeclaredField("ssmsAudit");
+		field.setAccessible(true);
+		field.set(kernelGroupLogic, ssmsAudit);
+
+		kernelManagementWs.kernelGroupLogic = kernelGroupLogic;
+		
+		Map<String, JPAFilterColumnInfo> allowedGroupFilters = new HashMap<String, JPAFilterColumnInfo>();
+		allowedGroupFilters.put("groupName", new JPAFilterColumnInfo(KernelGroup_.groupName, FilterType.STRING));
+		kernelManagementWs.allowedGroupFilters = allowedGroupFilters;
+		
+		UserManager userManager = new UserManager();
+		field = UserManager.class.getDeclaredField("entityManager");
+		field.setAccessible(true);
+		field.set(userManager, em);
+		
+		field = UserManager.class.getDeclaredField("userSession");
+		field.setAccessible(true);
+		field.set(userManager, userSession);
+		when(userSession.getName()).thenReturn("testOperator");
+		KernelRole role = new KernelRole();
+		role.setId(1);
+		role.setRole("tester");
+		role.setAccessToAllUsers(true);
+		when(userSession.getRole()).thenReturn(role);
+		
+		field = UserManager.class.getDeclaredField("ssmsAudit");
+		field.setAccessible(true);
+		field.set(userManager, ssmsAudit);
+		
+		kernelManagementWs.userManager = userManager;
+		
+		field = KernelUserGroupLogic.class.getDeclaredField("em");
+		field.setAccessible(true);
+		field.set(kernelUserGroupLogic, em);
+		
+		field = KernelUserGroupLogic.class.getDeclaredField("kernelGroupLogic");
+		field.setAccessible(true);
+		field.set(kernelUserGroupLogic, kernelGroupLogic);
+		
+		field = KernelUserGroupLogic.class.getDeclaredField("userManager");
+		field.setAccessible(true);
+		field.set(kernelUserGroupLogic, userManager);
+		
+		field = KernelUserGroupLogic.class.getDeclaredField("ssmsAudit");
+		field.setAccessible(true);
+		field.set(kernelUserGroupLogic, ssmsAudit);
+
+		kernelManagementWs.kernelUserGroupLogic = kernelUserGroupLogic;
+
+		return kernelManagementWs;
+	}
+	
+	private Instance<GroupDeletionVeto> getGroupDeletionVeto(KernelUserGroupLogic kernelUserGroupLogic) throws Exception {
+
+		LocaleBean localeBean = new LocaleBean();
+		localeBean.setLocale(Locale.ENGLISH);
+		
+		KernelGroupDeletionVeto kernelGroupDeletionVeto = new KernelGroupDeletionVeto();
+		
+		Field field = KernelGroupDeletionVeto.class.getDeclaredField("kernelUserGroupLogic");
+		field.setAccessible(true);
+		field.set(kernelGroupDeletionVeto, kernelUserGroupLogic);
+		
+		field = KernelGroupDeletionVeto.class.getDeclaredField("localeBean");
+		field.setAccessible(true);
+		field.set(kernelGroupDeletionVeto, localeBean);
+		
+		final List<GroupDeletionVeto> groupDeletionVetoList = new ArrayList<GroupDeletionVeto>();
+		groupDeletionVetoList.add(kernelGroupDeletionVeto);
+		
+		Instance<GroupDeletionVeto> groupDeletionVetos = new Instance<GroupDeletionVeto>() {
+			
+			@Override
+			public GroupDeletionVeto get() {
+				// TODO Auto-generated method stub
+				return null;
+			}
+			
+			@Override
+			public Iterator<GroupDeletionVeto> iterator() {
+				return groupDeletionVetoList.iterator();
+			}
+			
+			@Override
+			public <U extends GroupDeletionVeto> Instance<U> select(TypeLiteral<U> arg0, Annotation... arg1) {
+				// TODO Auto-generated method stub
+				return null;
+			}
+			
+			@Override
+			public <U extends GroupDeletionVeto> Instance<U> select(Class<U> arg0, Annotation... arg1) {
+				// TODO Auto-generated method stub
+				return null;
+			}
+			
+			@Override
+			public Instance<GroupDeletionVeto> select(Annotation... arg0) {
+				// TODO Auto-generated method stub
+				return null;
+			}
+			
+			@Override
+			public boolean isUnsatisfied() {
+				// TODO Auto-generated method stub
+				return false;
+			}
+			
+			@Override
+			public boolean isAmbiguous() {
+				// TODO Auto-generated method stub
+				return false;
+			}
+
+			@Override
+			public void destroy(GroupDeletionVeto arg0) {
+				// TODO Auto-generated method stub
+				
+			}
+		};
+		
+		return groupDeletionVetos;
+	}
+
+}

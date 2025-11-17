@@ -1,0 +1,94 @@
+<?xml version="1.0"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<artifactId>ssms</artifactId>
+		<groupId>com.kobil.ssms</groupId>
+		<version>3.10.0-SNAPSHOT</version>
+	</parent>
+	
+	<artifactId>lib-kernel-soapclient</artifactId>
+	<version>MT-1.14.0-SNAPSHOT</version>
+	<name>lib-kernel-soapclient</name>
+	<url>http://maven.apache.org</url>
+	
+	<properties>
+		<lib_kobil_utils.version>MT-1.16.0-SNAPSHOT</lib_kobil_utils.version>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+	</properties>
+	
+	<dependencies>
+		<dependency>
+			<groupId>com.sun.xml.ws</groupId>
+			<artifactId>jaxws-rt</artifactId>
+		</dependency>
+		
+		<dependency>
+			<groupId>com.kobil.ssms</groupId>
+			<artifactId>lib-kobil-utils</artifactId>
+			<version>${lib_kobil_utils.version}</version>
+		</dependency>
+	</dependencies>
+
+	<scm>
+		<connection>scm:svn:https://ci.dev.kobil.com/svn/ssms/branches/lib-kernel-soapclient-mt</connection>
+		<developerConnection>scm:svn:https://ci.dev.kobil.com/svn/ssms/branches/lib-kernel-soapclient-mt</developerConnection>
+	</scm>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<configuration>
+					<source>1.7</source>
+					<target>1.7</target>
+					<includes>
+						<include>
+							**/*.java
+						</include>
+					</includes>
+				</configuration>
+			</plugin>
+
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>jaxws-maven-plugin</artifactId>
+				<executions>
+                	<execution>
+						<id>ManagementWs</id>
+						<goals>
+							<goal>wsimport</goal>
+						</goals>
+						<configuration>
+							<packageName>com.kobil.ssms.kernel.webservices.kernelmanagementws.jaxws</packageName>
+							<vmArgs>
+			           			<vmArg>-Duser.language=en</vmArg>
+			       			</vmArgs>	
+			       			<wsdlDirectory>${basedir}/src</wsdlDirectory>
+							<wsdlFiles>
+								<wsdlFile>KernelManagementWs.wsdl</wsdlFile>
+							</wsdlFiles>
+						</configuration>
+					</execution>
+					<execution>
+						<id>ServicesWs</id>
+						<goals>
+							<goal>wsimport</goal>
+						</goals>
+						<configuration>
+							<packageName>com.kobil.ssms.kernel.webservices.kernelservicesws.jaxws</packageName>
+							<vmArgs>
+			           			<vmArg>-Duser.language=en</vmArg>
+			       			</vmArgs>				
+							<wsdlDirectory>${basedir}/src</wsdlDirectory>
+							<wsdlFiles>
+								<wsdlFile>KernelServicesWs.wsdl</wsdlFile>
+							</wsdlFiles>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+</project>

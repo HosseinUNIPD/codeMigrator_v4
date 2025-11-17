@@ -1,0 +1,72 @@
+<ui:composition template="/includes/template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="jakarta.faces.core"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <ui:define name="title">Users</ui:define>
+
+    <ui:define name="content">
+        <div class="container mt-4">
+            <h:outputText value="Welcome to the users Section" styleClass="display-5"/>
+            <div class="row">
+                <div class="col-md-6">
+                    <h:messages visible='#{flash.keep.errorMessage!=null}' value="#{flash.keep.errorMessage}"/>
+                    <br/>
+                    <h:outputText value="#{TenantContext.tenantId}"/>
+                    <br/>
+                    <h:form>
+                        <div class="mb-3">
+                            <div class="row">
+                                <h:dataTable id="users"
+                                             summary="Users"
+                                             value="#{usersBean.users}"
+                                             border="1"
+                                             var="user"
+                                             styleClass="table table-striped table-bordered"
+                                             headerClass="text-center"
+                                             columnClasses="text-start">
+
+                                    <h:column>
+                                        <f:facet name="header">
+                                            <h:outputText value="KS_UID"/>
+                                        </f:facet>
+                                        <h:outputText value="#{user.uid}"/>
+                                    </h:column>
+                                    <h:column>
+                                        <f:facet name="header">
+                                            <h:outputText value="User Login ID"/>
+                                        </f:facet>
+                                        <h:outputText value="#{user.userLoginId}" style="white-space: nowrap;"/>
+                                    </h:column>
+                                    <h:column>
+                                        <f:facet name="header">
+                                            <h:outputText value="Tenant ID"/>
+                                        </f:facet>
+                                        <h:outputText value="#{user.ksTid}" style="white-space: nowrap;"/>
+                                    </h:column>
+                                </h:dataTable>
+                            </div>
+                            <div class="row">
+                                <div class="col-1">
+                                    <h:outputText value="Node:"/>
+                                </div>
+                                <div class="col-2">
+                                    <h:outputText value="#{usersBean.node}"/>
+                                </div>
+                                <div class="row">
+                                </div>
+                                <div class="col-1">
+                                    <h:outputText value="Counter:"/>
+                                </div>
+                                <div class="col-2">
+                                    <h:outputText value="#{usersBean.invocations}"/>
+                                </div>
+                            </div>
+                        </div>
+                    </h:form>
+                </div>
+            </div>
+        </div>
+    </ui:define>
+</ui:composition>

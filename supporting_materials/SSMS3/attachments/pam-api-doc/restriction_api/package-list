@@ -1,0 +1,12 @@
+com.kobil.ssms.pam.api
+com.kobil.ssms.pam.entity
+com.kobil.ssms.pam.logic
+com.kobil.ssms.pam.logic.auditing
+com.kobil.ssms.pam.logic.permissions
+com.kobil.ssms.pam.logic.pwd
+com.kobil.ssms.pam.logic.reporting
+com.kobil.ssms.pam.logic.settings
+com.kobil.ssms.pam.logic.storage.period
+com.kobil.ssms.pam.logic.users
+com.kobil.ssms.pam.monitor
+com.kobil.ssms.pam.resources

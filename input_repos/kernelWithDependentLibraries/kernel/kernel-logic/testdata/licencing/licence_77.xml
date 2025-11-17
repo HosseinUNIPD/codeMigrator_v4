@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><licence xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="77" xsi:noNamespaceSchemaLocation="license.xsd">
+	<licenceInfo><customer><issuerdn>CN=KOBIL SSMS Root CA, O=KOBIL Systems, C=DE</issuerdn><issuerserial>201202151403159913253607</issuerserial></customer></licenceInfo>
+	  
+	<products>
+		<product id="ssms">
+			<components>
+				
+				<component expiresOn="2022-12-31" id="kernel">
+				</component>
+				
+				<component expiresOn="2022-12-31" id="dsm">
+				</component>
+				
+				<component expiresOn="2022-12-31" id="som">
+					<restriction id="assignedTokens">10000</restriction>    
+				</component>
+				
+				<component expiresOn="2022-12-31" id="um">  
+					<restriction id="maxDevices">10000</restriction>   
+				</component>
+				
+				<component expiresOn="2022-12-31" id="secovid">  
+					<restriction id="maxTokens">10000</restriction>
+				</component>
+				
+				<component expiresOn="2022-12-31" id="svm">  
+				</component>
+				
+				<component expiresOn="2022-12-31" id="asm">  
+					<restriction id="maxDevices">10000000</restriction>   
+				</component>
+				
+			</components>
+		</product>
+	</products>
+<Signature xmlns="http://www.w3.org/2000/09/xmldsig#"><SignedInfo><CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/><SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha512"/><Reference URI=""><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/><Transform Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/></Transforms><DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha512"/><DigestValue>DWMqLXfW4oCPCxNWqzTH1GYfSfcjQZW/t15AENlQIBMEOKETI2729W11He5rYtWLRqq8a3IQBRAw
+y7aER7yIWA==</DigestValue></Reference></SignedInfo><SignatureValue>d5vxRrN9+aXRIkn0jEJPcnsgDTkGseY0cMWuU7rGItFGlqqevwnYG6kVn5PClk1aEvNNLyX0+uWC
+3YwnQJuQbg/3dkEWToUcC8Xi11+wrkN5agY6hqmgMGj1jCIifR0yCpI2S0o1o78OQ4KNmDbvexHL
+w7HQiNtn9MN3/mjaONqLSnwrYB+EGuFTjsW/bgb4/7MvvFLA5yBUvqkMzyCRH//1tsbstMKSgeiU
+krmI9pOHTWH18xhjRXLrJFVpMMJxj39JKgZ52JEicYXSSWfblfaHLN9Am3dF1NUVegmn7F85wLzb
+128WKHnkFcZgWcYWhxBY0/v2yDblqCck4+nTUA==</SignatureValue></Signature></licence>

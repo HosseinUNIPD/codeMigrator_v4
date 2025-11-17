@@ -1,0 +1,142 @@
+plan_rule_01.md
+	### 2. Build Configuration Migration
+		<maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+			-> Java Version should be **21 LTS**
+
+plan_rule_02.md
+	### 1. Update Java Version in Maven
+		Take **21 LTS**
+
+plan_rule_03.md
+	### 1. Replace Apache MyFaces Trinidad with MyFaces Core 4.x
+			-> Go for quarkus
+	### 3. Update Hibernate to Latest Stable Version
+			-> Go for quarkus
+	### 4. Update Weld CDI Implementation
+			-> Go for quarkus
+
+plan_rule_04.md
+	### 4. Remove JGroups Cluster Communication Code
+			In current code the jgroups package in kernel can be found at com.kobil.ssms.kernel.logic.jgroups
+			In new code jgroups package in kernel can be found at com.kobil.ssms.kernel.logic.logic.jgroups (after new package structure is applied)
+			Remove all classes from package com.kobil.ssms.kernel.logic.logic.jgroups except the following classes:
+				com.kobil.ssms.kernel.logic.logic.jgroups.server.core.KernelNodeLogic
+				com.kobil.ssms.kernel.logic.logic.jgroups.server.core.ModuleManager
+				com.kobil.ssms.kernel.logic.logic.jgroups.KernelCommunicationLogic
+					This class must only have three methodes which are not yet implemented. There must be a comment for each method like '// TODO out POC-JGROUPS'.
+						getDiagnostics
+						getNodeSystemInformations
+						getNodes
+			The following classes depend on jgroups, comment out the jgroups related code and mark the places with a comment like '// TODO out POC-JGROUPS':
+				com.kobil.ssms.kernel.logic.logic.modules.ModuleControl
+				com.kobil.ssms.kernel.logic.logic.modules.KernelModuleControl
+			
+			Generally:
+			-> Do not remove existing jgroups cluster calls
+			-> Comment out the code and add a marker '// TODO out POC-JGROUPS'
+			-> Add placeholder for new cluster notification mechanism
+
+plan_rule_06.md
+	### 1. Directory Structure Consolidation
+			-> In SSMS 4 the main project should be called 'ssms-webapp'
+			-> The pkitool sources will be moved from package com.kobil.ssms.pkitool of kernel-logic to com.kobil.ssms.kernel.pkitool
+			ssms-webapp/
+					├── pom.xml                    			# Consolidated single-module POM
+					├── src/
+					│   ├── main/
+					│   │   └── java/
+					│   │       └── com/kobil/ssms/
+					│   │           └── kernel/
+					│   │               ├── logic/
+					│   │               │   └── logic/     	# Content of package com.kobil.ssms.kernel.logic of former sub-project kernel-logic
+					│   │               ├── mgt/           	# Former kernel-mgt content (if exists)
+					│   │               ├── svc/           	# Former kernel-svc content (if exists)
+					│	│				│
+					│	│				└── pkitool/		# Former package com.kobil.ssms.pkitool of kernel-logic
+					│	│
+					│	│
+					│	│
+					│   │
+					│   └── test/
+					│       └── java/
+					└── testdata/
+		
+	### 3. Consolidated POM Configuration
+		<maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+			-> Java Version must be **21 LTS**
+
+plan_rule_07.md
+	### 1. Maven Module Structure Consolidation
+			-> The goal is to have a single-module (maven) project containing all relevant source codes
+	### 2. Move the source code of lib-kobil-utils to package com.kobil.ssms.utils (ignore the prefix com.kobil from lib-kobil-utils)
+			-> Integrate the source code of lib-kobil-utils into the main project called 'ssms-webapp'
+			-> No maven-sub-module desired
+	### 3. Move the source code of lib-pam to package com.kobil.ssms.paminterface (ignore the prefix com.kobil.ssms from lib-pam)
+			-> Integrate the source code of lib-pam into the main project called 'ssms-webapp'
+			-> No maven-sub-module desired
+	### 4. The source code of lib-trinidad-additional-tags must no longer be used.
+			Use standard components instead of the components implemented in lib-trinidad-additional-tags
+			-> No maven-sub-module desired
+	### 5. Update Dependency References in Consuming Modules
+			-> No internal (sub) modules required for kernel-utils, kernel-pam and kernel-trinidad-tags
+	### 6. Update Module pom.xml Files
+			-> Dependencies for kernel-utils, and kernel-pam are not required
+	## Actions
+			-> Update actions accordingly
+	Package structure should look as follows
+	ssms-webapp/
+	├── pom.xml                    				# Consolidated single-module POM
+	├── src/
+	│   ├── main/
+	│   │   └── java/
+	│   │       └── com/kobil/ssms/
+	│   │           ├── kernel/
+	│   │           │   ├── logic/
+	│   │           │   │   └── logic/     		# Content of package com.kobil.ssms.kernel.logic of former sub-project kernel-logic
+	│   │           │   ├── mgt/           		# Former kernel-mgt content (if exists)
+	│	│			│	│
+	│   │           │   ├── svc/           		# Former kernel-svc content (if exists)
+	│	│			│	│
+	│	│			│	└── pkitool/			# Former package com.kobil.ssms.pkitool of kernel-logic
+	│	│			│	
+	│	│			│	
+	│	│			│
+	│   │           ├── utils/					# Former lib-kobil-utils
+	│   │           │
+	│   │           └── paminterface/			# Former lib-pam
+	│   │           
+	│   └── test/
+	│       └── java/
+	└── testdata/
+	```
+
+plan_rule_08.md
+	### 4. ID Generation Strategy with Sequences
+			-> Use same values for allocationSize as before. Where allocationSize is 1 it must remain.
+	### 6. Hibernate Filter Annotations
+			Current source code contains @FilterDef in entities. The filter is used to find the data related to a tenantId (automated additional WHERE clause for each query).
+			Some queries need data from all tenants (e.g. master context), therefore they use no filter.
+			If no filter is set we really want to have ALL DATA from all tenants.
+			Because the query cache does not work with a filter (data from wrong tenant could be retrieved) we added the WHERE clause ecplicitly to such queries.
+			Now we like to remove the @FilterDef at all. Find the queries which still use the filter and add the WHERE clause for such queries.
+			To find the related queries verify the regarding entity. If the entity contains the field ks_tid the WHERE clause is required.
+
+plan_rule_13.md
+	### 6. Named Datasources (Multi-Database)
+			-> The goal is to no longer have separate pools for MGT and SVC databases
+			-> There is no longer a separation between MGT and SVC nodes
+			-> We take SVC configuration
+
+plan_rule_27.md
+	### 7. File Extension and Location
+			-> There must be sub folders for each prior module (kernel, svm, asm, secovid, pam and som)
+				-> e.g.: src/main/resources/META-INF/kernel/
+
+plan_rule_29.md
+	### 5. Integrate Custom Components into Codebase
+			-> There is no sub project kernel-mgt any longer
+			-> Adjust the wrong path accordingly: kernel/kernel-mgt/src/main/java/com/kobil/ssms/kernel/presentation/jsf/components/
+			-> Adjust the wrong path accordingly: kernel/kernel-mgt/src/main/resources/META-INF/
+			-> See plan_rule_07.md ### 4. The source code of lib-trinidad-additional-tags must no longer be used.

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<licence id="2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="license.xsd">
+	<licenceInfo>
+		<customer>
+			<issuerdn>CN=KOBIL, O=Organization, C=DE</issuerdn>
+			<issuerserial>2</issuerserial>
+		</customer>
+	</licenceInfo>
+	<products>
+		<product id="ssms">
+			<components>
+				
+				<component id="core" expiresOn="2011-12-31">   
+					
+				</component>
+				
+				<component id="dsm" expiresOn="2011-12-31">
+					     
+				</component>
+				
+				<component id="som" expiresOn="2011-12-31">
+					<restriction id="assignedTokens">1000</restriction>
+				</component>
+				
+				<component id="um" expiresOn="2011-12-31">
+					<restriction id="maxDevices">100000</restriction>
+				</component>
+			</components>
+		</product>
+	</products>
+	<Signature ><SignedInfo><CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/><SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha512"/><Reference URI=""><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/><Transform Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/></Transforms><DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha512"/><DigestValue>VJQD1IEuUQVjjP7QobFxOr6JaMgqe/b6uK1UyzJwZRS27xY8fkUowjADPf4iCyM2CnpqBFyxzjH0
+		rY90QCz4zw==</DigestValue></Reference></SignedInfo><SignatureValue>R02HX7PtAImfKNyz+UHvPIozSx9zXQPwrZmADoHMSgAzGag+pTPWWtwhETvTBlkt7M+iJWl6OrgW
+		5dE6Gr1EfIgQhc27qAdJQoUoiSoQc6B4+7agLGA3Q59YChv1itNZgnltq9FEN0Y0sSg4R5sTXdOV
+		X3oaWX4iisPf7ISecvXy38oWZOSyRsXW+TEyDO9HWPAl6wt6+Od3aZ7Hn/KGVbbKHbTPhSXXTwAO
+		JsFU9T0tGgoj0OSYd+Ztz5jhbH3k+CpaP1sDgl49RcjOp0tTy12UhnDNl6Se/If4EGVgJn9hRUdY
+		1AOr+19VlGRTj9ecwB9F1dmSfqu9eX9kcoNGUQ==</SignatureValue>
+	</Signature>
+</licence>

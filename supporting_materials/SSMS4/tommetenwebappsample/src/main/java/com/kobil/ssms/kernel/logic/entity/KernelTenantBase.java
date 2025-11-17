@@ -1,0 +1,29 @@
+package com.kobil.ssms.kernel.logic.entity;
+
+import com.kobil.ssms.kernel.logic.logic.tenant.TenantEntityListener;
+import org.hibernate.annotations.FilterDef;
+import org.hibernate.annotations.ParamDef;
+
+import jakarta.persistence.*;
+import java.io.Serializable;
+import java.util.UUID;
+
+@MappedSuperclass
+@Access(AccessType.PROPERTY)
+@FilterDef(name = "tenantFilter", parameters = { @ParamDef(name = "ks_tid", type = java.util.UUID.class) })
+@EntityListeners(value = TenantEntityListener.class)
+public abstract class KernelTenantBase implements Serializable, KernelTenantBaseInterface {
+
+	private static final long serialVersionUID = -7799249129975151784L;
+
+	private UUID ksTid;
+
+	@Column(name = "ks_tid")
+	public UUID getKsTid() {
+		return ksTid;
+	}
+
+	public void setKsTid(UUID ksTid) {
+		this.ksTid = ksTid;
+	}
+}
